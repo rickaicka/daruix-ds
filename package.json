@@ -16,7 +16,6 @@
     "release:minor": "npm run validate && npm --prefix projects/ui version minor -m \"chore(release): v%s\"",
     "release:major": "npm run validate && npm --prefix projects/ui version major -m \"chore(release): v%s\""
   },
-  "private": true,
   "packageManager": "npm@11.13.0",
   "dependencies": {
     "@angular/common": "^21.2.0",
