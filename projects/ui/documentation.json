@@ -825,7 +825,7 @@
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Record<string, Type<unknown>>",
-                "defaultValue": "{\n  dashboard: LucideLayoutGrid,\n  lucideLayout: LucideLayoutGrid,\n\n  proposta: LucideFileText,\n  description: LucideFileText,\n\n  po: LucideFileText,\n  request_quote: LucideFileText,\n\n  obra: LucideBuilding2,\n  engineering: LucideBuilding2,\n\n  financeiro: LucideWallet,\n  payments: LucideWallet,\n\n  relatorio: LucideChartBar,\n  bar_chart: LucideChartBar,\n  home: LucideHouse,\n  user_profile: LucideUser,\n\n  admin: LucideSettings,\n  admin_panel_settings: LucideShieldCheck,\n  'log-out': LucideLogOut,\n  favorito: LucideStar,\n  'chevron-down': LucideChevronDown,\n  'chevron-up': LucideChevronUp,\n  'chevron-right': LucideChevronRight,\n}"
+                "defaultValue": "{\n  dashboard: LucideLayoutGrid,\n  lucideLayout: LucideLayoutGrid,\n\n  proposta: LucideFileText,\n  description: LucideFileText,\n\n  po: LucideFileText,\n  request_quote: LucideFileText,\n\n  obra: LucideBuilding2,\n  engineering: LucideBuilding2,\n\n  financeiro: LucideWallet,\n  payments: LucideWallet,\n\n  relatorio: LucideChartBar,\n  bar_chart: LucideChartBar,\n  home: LucideHouse,\n  user_profile: LucideUser,\n\n  admin: LucideSettings,\n  admin_panel_settings: LucideShieldCheck,\n  'log-out': LucideLogOut,\n  favorito: LucideStar,\n  'chevron-down': LucideChevronDown,\n  'chevron-up': LucideChevronUp,\n  'chevron-right': LucideChevronRight,\n  'file-upload': LucideFileArchive,\n  'cloud-upload': LucideCloudUpload,\n  'eye-outline': LucideEye,\n  'trash-outline': LucideTrash,\n  'send-outline': LucideSend,\n  'save': LucideSave,\n}"
             },
             {
                 "name": "meta",
@@ -841,21 +841,21 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/ui/src/lib/card-square/card-square.component.stories.ts",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Meta<CardSquareComponent>",
-                "defaultValue": "{\n  title: 'Components/Card Square',\n  component: CardSquareComponent,\n  tags: ['autodocs'],\n\n  decorators: [\n    applicationConfig({\n      providers: [provideRouter([])],\n    }),\n  ],\n\n  argTypes: {\n    nome: {\n      control: 'text',\n      description: 'Nome apresentado no cabeçalho do card.',\n      table: {\n        category: 'Conteúdo',\n        type: {\n          summary: 'string',\n        },\n      },\n    },\n\n    icone: {\n      control: 'text',\n      description: 'Nome do ícone registrado no HubIconComponent.',\n      table: {\n        category: 'Conteúdo',\n        type: {\n          summary: 'string',\n        },\n      },\n    },\n\n    rota: {\n      control: 'text',\n      description: 'Rota acessada pelo cabeçalho e pelo rodapé.',\n      table: {\n        category: 'Comportamento',\n        type: {\n          summary: 'string',\n        },\n      },\n    },\n\n    color: {\n      control: 'color',\n      description: 'Cor utilizada no ícone do módulo.',\n      table: {\n        category: 'Aparência',\n        type: {\n          summary: 'string',\n        },\n      },\n    },\n\n    textFooter: {\n      control: 'text',\n      description: 'Texto do rodapé quando o card não possui filhos.',\n      table: {\n        category: 'Conteúdo',\n        type: {\n          summary: 'string',\n        },\n      },\n    },\n\n    children: {\n      control: 'object',\n      description: 'Itens filhos. A quantidade é apresentada no texto “Ver todos”.',\n      table: {\n        category: 'Dados',\n        type: {\n          summary: 'unknown[]',\n        },\n      },\n    },\n\n    modulos: {\n      control: 'object',\n      description: 'Lista de módulos associada ao card.',\n      table: {\n        category: 'Dados',\n        type: {\n          summary: 'unknown[]',\n        },\n      },\n    },\n  },\n\n  args: {\n    nome: 'Propostas',\n    icone: 'propostas',\n    rota: '/propostas',\n    color: '#C00D0E',\n    textFooter: 'Acessar módulo',\n    children: [],\n    modulos: [],\n  },\n}"
-            },
-            {
-                "name": "meta",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/ui/src/lib/card/card.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Meta<CardComponent>",
                 "defaultValue": "{\n  title: 'Components/Card',\n  component: CardComponent,\n  tags: ['autodocs'],\n\n  argTypes: {\n    size: {\n      control: 'select',\n      options: ['small', 'medium', 'large'],\n    },\n\n    moduloColor: {\n      control: 'color',\n    },\n\n    favorite: {\n      control: 'boolean',\n      table: {\n        category: 'Estado',\n      },\n    },\n\n    favoritable: {\n      control: 'boolean',\n      table: {\n        category: 'Comportamento',\n      },\n    },\n\n    navigable: {\n      control: 'boolean',\n      table: {\n        category: 'Comportamento',\n      },\n    },\n\n    navigate: {\n      control: false,\n      description: 'Emitido quando a navegação é acionada.',\n      table: {\n        category: 'Eventos',\n        type: {\n          summary: '() => void',\n        },\n      },\n    },\n\n    favoriteChange: {\n      control: false,\n      description: 'Emitido quando o favorito é alterado.',\n      table: {\n        category: 'Eventos',\n        type: {\n          summary: '(favorite: boolean) => void',\n        },\n      },\n    },\n\n    icon: {\n      control: 'text',\n    },\n\n    title: {\n      control: 'text',\n    },\n\n    description: {\n      control: 'text',\n    },\n\n    platform: {\n      control: 'object',\n    },\n  },\n\n  args: {\n    size: 'medium',\n    moduloColor: '#C00D0E',\n    icon: '',\n    title: 'Card',\n    description: '',\n    platform: [],\n\n    favorite: false,\n    favoritable: true,\n    navigable: true,\n\n    navigate: fn().mockName('navigate'),\n    favoriteChange: fn().mockName('favoriteChange'),\n  },\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/ui/src/lib/card-square/card-square.component.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<CardSquareComponent>",
+                "defaultValue": "{\n  title: 'Components/Card Square',\n  component: CardSquareComponent,\n  tags: ['autodocs'],\n\n  decorators: [\n    applicationConfig({\n      providers: [provideRouter([])],\n    }),\n  ],\n\n  argTypes: {\n    nome: {\n      control: 'text',\n      description: 'Nome apresentado no cabeçalho do card.',\n      table: {\n        category: 'Conteúdo',\n        type: {\n          summary: 'string',\n        },\n      },\n    },\n\n    icone: {\n      control: 'text',\n      description: 'Nome do ícone registrado no HubIconComponent.',\n      table: {\n        category: 'Conteúdo',\n        type: {\n          summary: 'string',\n        },\n      },\n    },\n\n    rota: {\n      control: 'text',\n      description: 'Rota acessada pelo cabeçalho e pelo rodapé.',\n      table: {\n        category: 'Comportamento',\n        type: {\n          summary: 'string',\n        },\n      },\n    },\n\n    color: {\n      control: 'color',\n      description: 'Cor utilizada no ícone do módulo.',\n      table: {\n        category: 'Aparência',\n        type: {\n          summary: 'string',\n        },\n      },\n    },\n\n    textFooter: {\n      control: 'text',\n      description: 'Texto do rodapé quando o card não possui filhos.',\n      table: {\n        category: 'Conteúdo',\n        type: {\n          summary: 'string',\n        },\n      },\n    },\n\n    children: {\n      control: 'object',\n      description: 'Itens filhos. A quantidade é apresentada no texto “Ver todos”.',\n      table: {\n        category: 'Dados',\n        type: {\n          summary: 'unknown[]',\n        },\n      },\n    },\n\n    modulos: {\n      control: 'object',\n      description: 'Lista de módulos associada ao card.',\n      table: {\n        category: 'Dados',\n        type: {\n          summary: 'unknown[]',\n        },\n      },\n    },\n  },\n\n  args: {\n    nome: 'Propostas',\n    icone: 'propostas',\n    rota: '/propostas',\n    color: '#C00D0E',\n    textFooter: 'Acessar módulo',\n    children: [],\n    modulos: [],\n  },\n}"
             },
             {
                 "name": "Playground",
@@ -891,21 +891,21 @@
                 "name": "Primary",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/ui/src/lib/card-square/card-square.component.stories.ts",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Story",
-                "defaultValue": "{\n  args: {\n    nome: 'Propostas',\n    icone: 'propostas',\n    rota: '/propostas',\n    color: '#C00D0E',\n    textFooter: 'Acessar módulo',\n  },\n}"
-            },
-            {
-                "name": "Primary",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/ui/src/lib/card/card.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Story",
                 "defaultValue": "{\n  args: {\n    size: 'small',\n    title: 'Primary Card',\n    favoritable: true,\n    favorite: true,\n  },\n}"
+            },
+            {
+                "name": "Primary",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/ui/src/lib/card-square/card-square.component.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n  args: {\n    nome: 'Propostas',\n    icone: 'propostas',\n    rota: '/propostas',\n    color: '#C00D0E',\n    textFooter: 'Acessar módulo',\n  },\n}"
             },
             {
                 "name": "Secondary",
@@ -1091,8 +1091,8 @@
                 "name": "Story",
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
-                "rawtype": "StoryObj<CardSquareComponent>",
-                "file": "projects/ui/src/lib/card-square/card-square.component.stories.ts",
+                "rawtype": "StoryObj<CardComponent>",
+                "file": "projects/ui/src/lib/card/card.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "description": "",
@@ -1102,8 +1102,8 @@
                 "name": "Story",
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
-                "rawtype": "StoryObj<CardComponent>",
-                "file": "projects/ui/src/lib/card/card.stories.ts",
+                "rawtype": "StoryObj<CardSquareComponent>",
+                "file": "projects/ui/src/lib/card-square/card-square.component.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "description": "",
@@ -1257,7 +1257,7 @@
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "Record<string, Type<unknown>>",
-                    "defaultValue": "{\n  dashboard: LucideLayoutGrid,\n  lucideLayout: LucideLayoutGrid,\n\n  proposta: LucideFileText,\n  description: LucideFileText,\n\n  po: LucideFileText,\n  request_quote: LucideFileText,\n\n  obra: LucideBuilding2,\n  engineering: LucideBuilding2,\n\n  financeiro: LucideWallet,\n  payments: LucideWallet,\n\n  relatorio: LucideChartBar,\n  bar_chart: LucideChartBar,\n  home: LucideHouse,\n  user_profile: LucideUser,\n\n  admin: LucideSettings,\n  admin_panel_settings: LucideShieldCheck,\n  'log-out': LucideLogOut,\n  favorito: LucideStar,\n  'chevron-down': LucideChevronDown,\n  'chevron-up': LucideChevronUp,\n  'chevron-right': LucideChevronRight,\n}"
+                    "defaultValue": "{\n  dashboard: LucideLayoutGrid,\n  lucideLayout: LucideLayoutGrid,\n\n  proposta: LucideFileText,\n  description: LucideFileText,\n\n  po: LucideFileText,\n  request_quote: LucideFileText,\n\n  obra: LucideBuilding2,\n  engineering: LucideBuilding2,\n\n  financeiro: LucideWallet,\n  payments: LucideWallet,\n\n  relatorio: LucideChartBar,\n  bar_chart: LucideChartBar,\n  home: LucideHouse,\n  user_profile: LucideUser,\n\n  admin: LucideSettings,\n  admin_panel_settings: LucideShieldCheck,\n  'log-out': LucideLogOut,\n  favorito: LucideStar,\n  'chevron-down': LucideChevronDown,\n  'chevron-up': LucideChevronUp,\n  'chevron-right': LucideChevronRight,\n  'file-upload': LucideFileArchive,\n  'cloud-upload': LucideCloudUpload,\n  'eye-outline': LucideEye,\n  'trash-outline': LucideTrash,\n  'send-outline': LucideSend,\n  'save': LucideSave,\n}"
                 }
             ],
             "projects/ui/src/lib/button/button.stories.ts": [
@@ -1435,19 +1435,6 @@
                     "kind": 184
                 }
             ],
-            "projects/ui/src/lib/card-square/card-square.component.stories.ts": [
-                {
-                    "name": "Story",
-                    "ctype": "miscellaneous",
-                    "subtype": "typealias",
-                    "rawtype": "StoryObj<CardSquareComponent>",
-                    "file": "projects/ui/src/lib/card-square/card-square.component.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "description": "",
-                    "kind": 184
-                }
-            ],
             "projects/ui/src/lib/card/card.stories.ts": [
                 {
                     "name": "Story",
@@ -1455,6 +1442,19 @@
                     "subtype": "typealias",
                     "rawtype": "StoryObj<CardComponent>",
                     "file": "projects/ui/src/lib/card/card.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
+            "projects/ui/src/lib/card-square/card-square.component.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "rawtype": "StoryObj<CardSquareComponent>",
+                    "file": "projects/ui/src/lib/card-square/card-square.component.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "description": "",

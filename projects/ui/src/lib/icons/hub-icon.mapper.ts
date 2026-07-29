@@ -17,6 +17,14 @@ import {
   LucideChevronDown,
   LucideChevronUp,
   LucideChevronRight,
+  LucideFileArchive,
+  LucideCloudUpload,
+  LucideEye,
+  LucideTrash,
+  LucideSendHorizonal,
+  LucideSend,
+  LucideSendHorizontal,
+  LucideSave,
 } from '@lucide/angular';
 
 export const HUB_ICON_MAP: Record<string, Type<unknown>> = {
@@ -47,6 +55,12 @@ export const HUB_ICON_MAP: Record<string, Type<unknown>> = {
   'chevron-down': LucideChevronDown,
   'chevron-up': LucideChevronUp,
   'chevron-right': LucideChevronRight,
+  'file-upload': LucideFileArchive,
+  'cloud-upload': LucideCloudUpload,
+  'eye-outline': LucideEye,
+  'trash-outline': LucideTrash,
+  'send-outline': LucideSend,
+  'save': LucideSave,
 };
 
 export function getHubIcon(iconName?: string | null): Type<unknown> {
