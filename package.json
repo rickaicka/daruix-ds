@@ -14,7 +14,8 @@
     "pack": "npm run build && npm pack ./dist/ui",
     "release:patch": "npm run validate && npm --prefix projects/ui version patch -m \"chore(release): v%s\"",
     "release:minor": "npm run validate && npm --prefix projects/ui version minor -m \"chore(release): v%s\"",
-    "release:major": "npm run validate && npm --prefix projects/ui version major -m \"chore(release): v%s\""
+    "release:major": "npm run validate && npm --prefix projects/ui version major -m \"chore(release): v%s\"",
+    "publish:ui": "npm run validate && npm publish ./dist/ui --access public"
   },
   "packageManager": "npm@11.13.0",
   "dependencies": {
