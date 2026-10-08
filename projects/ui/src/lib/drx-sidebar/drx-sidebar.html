@@ -1,0 +1,211 @@
+<aside
+  class="drx-sidebar"
+  [class.is-collapsed]="collapsed()"
+  (mouseleave)="closeFlyout()"
+>
+  <header class="drx-sidebar__header">
+    <button
+      type="button"
+      class="drx-sidebar__brand"
+      aria-label="Ir para o início"
+      (click)="selectBrand()"
+    >
+      @if (!collapsed() && logoSrc()) {
+        <img [src]="logoSrc()" [alt]="logoAlt()" />
+      } @else if (compactLogoSrc()) {
+        <img [src]="compactLogoSrc()" [alt]="logoAlt()" />
+      }
+    </button>
+  </header>
+
+  <nav class="drx-sidebar__navigation" aria-label="Menu principal">
+    <ul class="drx-sidebar__modules">
+      @for (module of items(); track trackModule($index, module)) {
+        <li
+          class="drx-sidebar__module"
+          [class.is-expanded]="isModuleExpanded(module)"
+        >
+          <button
+            type="button"
+            class="drx-sidebar__module-button"
+            [class.is-active]="isModuleActive(module)"
+            [attr.aria-expanded]="
+              module.categories.length > 0
+                ? isModuleExpanded(module)
+                : null
+            "
+            (click)="toggleModule(module)"
+            (mouseenter)="openFlyout(module)"
+          >
+            <span class="drx-sidebar__module-icon" aria-hidden="true">
+              @if (iconTemplate(); as template) {
+                <ng-container
+                  [ngTemplateOutlet]="template"
+                  [ngTemplateOutletContext]="{
+                    $implicit: module.icon,
+                    label: module.label
+                  }"
+                />
+              } @else {
+                <app-hub-icon [name]="module.icon" />
+              }
+            </span>
+
+            @if (!collapsed()) {
+              <span class="drx-sidebar__module-label gothic-ss">
+                {{ module.label }}
+              </span>
+
+              @if (module.categories.length > 0) {
+                <span class="drx-sidebar__chevron" aria-hidden="true">
+                  <app-hub-icon name="chevron-down" />
+                </span>
+              }
+            }
+          </button>
+
+          @if (
+            !collapsed() &&
+            module.categories.length > 0 &&
+            isModuleExpanded(module)
+            ) {
+            <ng-container
+              [ngTemplateOutlet]="categoryTree"
+              [ngTemplateOutletContext]="{ $implicit: module }"
+            />
+          }
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <footer class="drx-sidebar__footer">
+    <button
+      type="button"
+      class="drx-sidebar__logout"
+      (click)="logoutSelected.emit()"
+    >
+      <span class="drx-sidebar__logout-icon " aria-hidden="true">
+        @if (iconTemplate(); as template) {
+          <ng-container
+            [ngTemplateOutlet]="template"
+            [ngTemplateOutletContext]="{
+              $implicit: 'log-out',
+              label: logoutLabel()
+            }"
+          />
+        } @else {
+          <app-hub-icon name="log-out" />
+        }
+      </span>
+
+      @if (!collapsed()) {
+        <span class="drx-button--font-gothic bolder-font">{{ logoutLabel() }}</span>
+      }
+    </button>
+  </footer>
+
+  @if (collapsed() && flyoutModule(); as module) {
+    <section
+      class="drx-sidebar__flyout"
+      [attr.aria-label]="module.label"
+      (mouseenter)="openFlyout(module)"
+    >
+      <strong class="drx-sidebar__flyout-title">{{ module.label }}</strong>
+
+      <ng-container
+        [ngTemplateOutlet]="categoryTree"
+        [ngTemplateOutletContext]="{ $implicit: module }"
+      />
+    </section>
+  }
+</aside>
+
+<ng-template #categoryTree let-module>
+  <ul class="drx-sidebar__categories">
+    @for (
+      category of module.categories;
+      track trackCategory($index, category)
+      ) {
+      <li
+        class="drx-sidebar__category"
+        [class.is-expanded]="isCategoryExpanded(category)"
+      >
+        <button
+          type="button"
+          class="drx-sidebar__category-button"
+          [attr.aria-expanded]="isCategoryExpanded(category)"
+          (click)="toggleCategory(module, category)"
+        >
+          <span class="drx-sidebar__category-content">
+            @if (category.icon) {
+              <span class="drx-sidebar__category-icon" aria-hidden="true">
+                @if (iconTemplate(); as template) {
+                  <ng-container
+                    [ngTemplateOutlet]="template"
+                    [ngTemplateOutletContext]="{
+                      $implicit: category.icon,
+                      label: category.label
+                    }"
+                  />
+                } @else {
+                  <app-hub-icon [name]="category.icon" />
+                }
+              </span>
+            }
+
+            <span class="drx-sidebar__category-label drx-button--font-quicksand">
+              {{ category.label }}
+            </span>
+          </span>
+
+          <span class="drx-sidebar__category-chevron" aria-hidden="true">
+            <app-hub-icon name="chevron-down" />
+          </span>
+        </button>
+
+        @if (isCategoryExpanded(category)) {
+          <ul class="drx-sidebar__features">
+            @for (
+              feature of category.features;
+              track trackFeature($index, feature)
+              ) {
+              <li>
+                <button
+                  type="button"
+                  class="drx-sidebar__feature-button"
+                  [class.is-active]="isFeatureActive(feature)"
+                  [disabled]="feature.disabled"
+                  [attr.aria-current]="
+                    isFeatureActive(feature) ? 'page' : null
+                  "
+                  (click)="selectFeature(module, category, feature)"
+                >
+                  @if (feature.icon) {
+                    <span class="drx-sidebar__feature-icon" aria-hidden="true">
+                      @if (iconTemplate(); as template) {
+                        <ng-container
+                          [ngTemplateOutlet]="template"
+                          [ngTemplateOutletContext]="{
+                            $implicit: feature.icon,
+                            label: feature.label
+                          }"
+                        />
+                      } @else {
+                        <app-hub-icon [name]="feature.icon" />
+                      }
+                    </span>
+                  }
+
+                  <span class="drx-sidebar__feature-label drx-button--font-quicksand">
+                    {{ feature.label }}
+                  </span>
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </li>
+    }
+  </ul>
+</ng-template>

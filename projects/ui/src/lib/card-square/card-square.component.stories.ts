@@ -95,7 +95,7 @@ const meta: Meta<CardSquareComponent> = {
 
   args: {
     nome: 'Propostas',
-    icone: 'propostas',
+    icone: 'proposta',
     rota: '/propostas',
     color: '#C00D0E',
     textFooter: 'Acessar módulo',
@@ -111,7 +111,7 @@ type Story = StoryObj<CardSquareComponent>;
 export const Primary: Story = {
   args: {
     nome: 'Propostas',
-    icone: 'propostas',
+    icone: 'proposta',
     rota: '/propostas',
     color: '#C00D0E',
     textFooter: 'Acessar módulo',
@@ -121,7 +121,7 @@ export const Primary: Story = {
 export const WithChildren: Story = {
   args: {
     nome: 'Obras',
-    icone: 'obras',
+    icone: 'obra',
     rota: '/obras',
     color: '#2563EB',
     children: [
@@ -180,7 +180,7 @@ export const WithoutChildren: Story = {
 export const CustomColor: Story = {
   args: {
     nome: 'Memorando de Remessas',
-    icone: 'memorando',
+    icone: 'file-text',
     rota: '/remessas',
     color: '#7C3AED',
     children: [
@@ -199,7 +199,7 @@ export const CustomColor: Story = {
 export const Playground: Story = {
   args: {
     nome: 'Aplicativos',
-    icone: 'aplicativos',
+    icone: 'dashboard',
     rota: '/dashboard',
     color: '#C00D0E',
     children: [],

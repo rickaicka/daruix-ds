@@ -1,0 +1,138 @@
+:host {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.drx-input {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  width: 100%;
+  min-width: 0;
+
+  &__label {
+    display: inline-flex;
+    align-items: center;
+
+    width: fit-content;
+
+    margin: 0;
+
+    color: var(--drx-color-text-primary);
+
+    font-family: var(--drx-font-family-brand);
+    font-size: var(--drx-font-size-body-sm);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  &__required {
+    margin-left: 2px;
+
+    color: var(--drx-brand-primary);
+  }
+
+  &__field {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+
+    padding: 8px;
+
+    box-sizing: border-box;
+
+    color: var(--drx-color-text-primary);
+    background-color: var(--ex-gray-scale-100, #fff);
+
+    border: 1px solid var(--drx-brand-secondary-hover);
+    border-radius: 8px;
+
+    outline: none;
+
+    font-family: var(--drx-font-family-base);
+    font-size: var(--drx-font-size-body-sm);
+
+    transition:
+      border-color 150ms ease,
+      box-shadow 150ms ease;
+
+    &::placeholder {
+      color: var(--ex-gray-scale-600);
+    }
+
+    &:hover:not(:disabled):not(:focus) {
+      border-color: var(--drx-brand-secondary);
+    }
+
+    &:focus {
+      border-color: var(--drx-brand-primary);
+
+      box-shadow: 0 0 0 2px
+      color-mix(
+        in srgb,
+        var(--drx-brand-primary) 15%,
+        transparent
+      );
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+
+      opacity: 0.6;
+    }
+
+    &:read-only {
+      cursor: default;
+    }
+  }
+
+  &--invalid {
+    .drx-input__field {
+      border-color: var(--drx-brand-primary);
+
+      &:focus {
+        box-shadow: 0 0 0 2px
+        color-mix(
+          in srgb,
+          var(--drx-brand-primary) 15%,
+          transparent
+        );
+      }
+    }
+  }
+
+  &__errors {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__error {
+    margin: 0;
+
+    color: var(--drx-brand-primary);
+
+    font-family: var(--drx-font-family-base);
+    font-size: var(--drx-font-size-caption);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+}
+
+.drx-input__field {
+  &:read-only {
+    cursor: default;
+    background-color: var(--ex-gray-scale-400);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    background-color: var(--ex-gray-scale-400);
+    opacity: 1;
+  }
+}

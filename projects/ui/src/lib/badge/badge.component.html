@@ -1,0 +1,10 @@
+<span
+  class="drx-badge"
+  [class]="'drx-badge drx-badge--' + tone() + ' drx-badge--' + size()"
+>
+  @if (icon()) {
+    <app-hub-icon class="drx-badge__icon" [name]="icon() ?? ''" />
+  }
+
+  <span class="gothic-sm bolder-font">{{ label() }}</span>
+</span>

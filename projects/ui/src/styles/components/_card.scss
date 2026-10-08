@@ -26,7 +26,7 @@
   }
 
   &.drx-card--small {
-    min-height: 64px;
+    min-height: 32px;
   }
 
   &.drx-card--large {
@@ -137,7 +137,7 @@ app-hub-icon{
   cursor: pointer;
 
   app-hub-icon {
-    --hub-icon-size: 18px;
+    --hub-icon-size: 14px;
     color: unset;
     background-color: unset;
   }
@@ -171,4 +171,8 @@ app-hub-icon{
     color: var(--drx-brand-dark);
     background-color: unset;
   }
+}
+
+.card-routing-navigate{
+  cursor: pointer;
 }

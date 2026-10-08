@@ -1,0 +1,502 @@
+<section
+  class="drx-editable-table"
+  [attr.aria-busy]="busy()"
+  [attr.data-responsive-layout]="responsiveLayout()"
+>
+  <ng-template #editorCellsTemplate>
+    @for (column of columns(); track column.key) {
+      <td
+        class="drx-editable-table__editor-cell"
+        [attr.data-label]="column.label"
+        [attr.data-column-key]="column.key"
+        [class]="'drx-editable-table__cell--' + (column.align ?? 'left')"
+        [class.drx-editable-table__editor-cell--invalid]="
+          visibleColumnErrors(column.key).length > 0
+        "
+        (focusout)="markColumnTouched(column.key, $event)"
+      >
+        <div class="drx-editable-table__field">
+          @if (editorTemplate(column.key); as definition) {
+            <ng-container
+              [ngTemplateOutlet]="definition.template"
+              [ngTemplateOutletContext]="{
+                $implicit: draft(),
+                draft: draft(),
+                column: column,
+                errors: visibleColumnErrors(column.key),
+                patch: patchDraftContext,
+              }"
+            />
+          } @else {
+            @switch (column.editor ?? 'text') {
+              @case ('none') {}
+
+              @case ('readonly') {
+                <input
+                  readonly
+                  tabindex="-1"
+                  [attr.aria-label]="column.label"
+                  [value]="draftValue(column)"
+                />
+              }
+
+              @default {
+                <input
+                  [type]="column.inputType ?? column.editor ?? 'text'"
+                  [placeholder]="column.placeholder ?? ''"
+                  [attr.aria-label]="column.label"
+                  [attr.aria-invalid]="
+                    visibleColumnErrors(column.key).length > 0
+                  "
+                  [attr.inputmode]="column.inputMode ?? null"
+                  [attr.min]="column.min ?? null"
+                  [attr.max]="column.max ?? null"
+                  [attr.step]="column.step ?? null"
+                  [attr.drxEditableAutofocus]="
+                    isFirstEditableColumn(column) ? '' : null
+                  "
+                  [attr.drxEditableCommitOnEnter]="
+                    isLastEditableColumn(column) ? '' : null
+                  "
+                  [attr.drxEditableNextOnEnter]="
+                    !isLastEditableColumn(column) ? '' : null
+                  "
+                  [value]="draftValue(column)"
+                  (input)="updateDefaultEditor(column, $event)"
+                />
+              }
+            }
+          }
+
+          @for (
+            error of visibleColumnErrors(column.key);
+            track error
+            ) {
+            <small
+              class="drx-editable-table__field-error"
+              role="alert"
+            >
+              {{ error }}
+            </small>
+          }
+        </div>
+      </td>
+    }
+  </ng-template>
+
+  <ng-template #editorActionsTemplate>
+    @if (showActions()) {
+      <td
+        data-label="Ações"
+        class="drx-editable-table__row-actions"
+      >
+        <button
+          type="button"
+          class="
+            drx-editable-table__action
+            drx-editable-table__action--commit
+          "
+          [attr.aria-label]="
+            isEditing()
+              ? saveLabel()
+              : addLabel()
+          "
+          [title]="
+            isEditing()
+              ? saveLabel()
+              : addLabel()
+          "
+          [disabled]="!canCommit()"
+          (click)="commitDraft()"
+        >
+          <app-hub-icon
+            [name]="
+              isEditing()
+                ? 'save-pen'
+                : 'circle-plus'
+            "
+          />
+        </button>
+
+        @if (
+          isEditing() ||
+          draftDirty()
+          ) {
+          <button
+            type="button"
+            class="
+              drx-editable-table__action
+              drx-editable-table__action--cancel-edit
+            "
+            aria-label="Cancelar edição"
+            title="Cancelar edição"
+            [disabled]="busy()"
+            (click)="cancelEditing()"
+          >
+            <app-hub-icon
+              name="circle-slash"
+            />
+          </button>
+        }
+      </td>
+    }
+  </ng-template>
+
+  <div
+    class="drx-editable-table__scroll"
+  >
+    <table>
+      <caption
+        class="drx-editable-table__caption"
+      >
+        {{ ariaLabel() }}
+      </caption>
+
+      <colgroup>
+        @for (
+          column of columns();
+          track column.key
+          ) {
+          <col
+            [style.width]="
+              column.width ?? null
+            "
+          />
+        }
+
+        @if (showActions()) {
+          <col
+            class="
+              drx-editable-table__actions-column
+            "
+          />
+        }
+      </colgroup>
+
+      <thead>
+      <tr>
+        @for (
+          column of columns();
+          track column.key
+          ) {
+          <th
+            scope="col"
+            [class]="
+                'drx-editable-table__cell--' +
+                (column.align ?? 'left')
+              "
+          >
+            {{ column.label }}
+          </th>
+        }
+
+        @if (showActions()) {
+          <th
+            scope="col"
+            class="
+                drx-editable-table__actions-heading
+              "
+          >
+            {{ actionsLabel() }}
+          </th>
+        }
+      </tr>
+      </thead>
+
+      <tbody>
+        @for (
+          row of rows();
+          track rowKey()(row)
+          ) {
+          @if (
+            isEditingRow(row)
+            ) {
+            <tr
+              #draftRow
+              class="
+                drx-editable-table__draft
+                drx-editable-table__draft--editing
+              "
+              [attr.data-state]="
+                rowState()(row)
+              "
+              (keydown)="
+                handleDraftKeydown($event)
+              "
+            >
+              <ng-container
+                [ngTemplateOutlet]="
+                  editorCellsTemplate
+                "
+              />
+
+              <ng-container
+                [ngTemplateOutlet]="
+                  editorActionsTemplate
+                "
+              />
+            </tr>
+          } @else {
+            <tr
+              [attr.data-state]="
+                rowState()(row)
+              "
+            >
+              @for (
+                column of columns();
+                track column.key
+                ) {
+                <td
+                  [attr.data-label]="
+                    column.label
+                  "
+                  [class]="
+                    'drx-editable-table__cell--' +
+                    (column.align ?? 'left')
+                  "
+                >
+                  <div [class.drx-editable-table__tree-cell]="rowChildren() && isTreeColumn(column.key)">
+                    @if (isTreeColumn(column.key) && canExpand(row)) {
+                      <button type="button" class="drx-editable-table__expand"
+                        [class.is-expanded]="isRowExpanded(row)"
+                        [attr.aria-expanded]="isRowExpanded(row)"
+                        [attr.aria-label]="(isRowExpanded(row) ? 'Recolher ' : 'Expandir ') + treeRowLabel()(row)"
+                        (click)="toggleRowExpansion(row, $event)">
+                        <app-hub-icon name="chevron-right" />
+                      </button>
+                    }
+                    <span class="drx-editable-table__cell-content">
+                  @if (
+                    cellTemplate(
+                      column.key
+                    );
+                    as definition
+                    ) {
+                    <ng-container
+                      [ngTemplateOutlet]="
+                        definition.template
+                      "
+                      [ngTemplateOutletContext]="{
+                        $implicit: row,
+                        row: row,
+                        column: column,
+                      }"
+                    />
+                  } @else {
+                    {{
+                      displayValue(
+                        row,
+                        column
+                      )
+                    }}
+                  }
+                    </span>
+                  </div>
+                </td>
+              }
+
+              @if (showActions()) {
+                <td
+                  data-label="Ações"
+                  class="
+                    drx-editable-table__row-actions
+                  "
+                >
+                  @if (
+                    rowActionsTemplate();
+                    as definition
+                    ) {
+                    <ng-container
+                      [ngTemplateOutlet]="
+                        definition.template
+                      "
+                      [ngTemplateOutletContext]="{
+                        $implicit: row,
+                        row: row,
+                        columnCount:
+                          renderedColumnCount(),
+                      }"
+                    />
+                  } @else {
+                    <button
+                      type="button"
+                      class="
+                        drx-editable-table__action
+                        drx-editable-table__action--edit
+                      "
+                      aria-label="Editar item"
+                      title="Editar item"
+                      [disabled]="
+                        !editable() ||
+                        busy() ||
+                        !canEditRow()(row)
+                      "
+                      (click)="
+                        startEditing(row)
+                      "
+                    >
+                      <app-hub-icon
+                        name="pencil"
+                      />
+                    </button>
+
+                    <button
+                      type="button"
+                      class="
+                        drx-editable-table__action
+                        drx-editable-table__action--remove
+                      "
+                      aria-label="Excluir item"
+                      title="Excluir item"
+                      [disabled]="
+                        !editable() ||
+                        busy() ||
+                        !canRemoveRow()(row)
+                      "
+                      (click)="remove(row)"
+                    >
+                      <app-hub-icon
+                        name="trash"
+                      />
+                    </button>
+                  }
+                </td>
+              }
+            </tr>
+
+            @if (rowChildren()) {
+              @if (isRowExpanded(row)) {
+                @if (rowChildrenStatus()(row); as status) {
+                  <tr class="drx-editable-table__tree-status">
+                    <td [attr.colspan]="renderedColumnCount()" role="status">{{ status }}</td>
+                  </tr>
+                }
+                @for (entry of visibleTreeRows().get(rowKey()(row)) ?? []; track entry.key) {
+                  <tr class="drx-editable-table__tree-row" [attr.data-state]="entry.node.state ?? null">
+                    @for (column of columns(); track column.key) {
+                      <td [attr.data-label]="column.label"
+                        [class]="'drx-editable-table__cell--' + (column.align ?? 'left')">
+                        <div [class.drx-editable-table__tree-cell]="isTreeColumn(column.key)"
+                          [style.padding-inline-start.px]="isTreeColumn(column.key) ? entry.depth * 16 : null">
+                          @if (isTreeColumn(column.key) && canExpandTreeNode(entry.node)) {
+                            <button type="button" class="drx-editable-table__expand"
+                              [class.is-expanded]="isTreeNodeExpanded(entry.key)"
+                              [attr.aria-expanded]="isTreeNodeExpanded(entry.key)"
+                              [attr.aria-label]="(isTreeNodeExpanded(entry.key) ? 'Recolher ' : 'Expandir ') + entry.node.label"
+                              (click)="toggleTreeExpansion(row, entry, $event)">
+                              <app-hub-icon name="chevron-right" />
+                            </button>
+                          }
+                          <span class="drx-editable-table__cell-content">
+                            @if (treeCellTemplate(column.key); as definition) {
+                              <ng-container [ngTemplateOutlet]="definition.template"
+                                [ngTemplateOutletContext]="{ $implicit: entry.node, node: entry.node, row: row,
+                                  depth: entry.depth, columnKey: column.key }" />
+                            } @else {
+                              {{ entry.node.cells[column.key] ?? '—' }}
+                            }
+                          </span>
+                        </div>
+                      </td>
+                    }
+                    @if (showActions()) {
+                      <td data-label="Ações" class="drx-editable-table__row-actions">
+                        @if (treeCellTemplate('$actions'); as definition) {
+                          <ng-container [ngTemplateOutlet]="definition.template"
+                            [ngTemplateOutletContext]="{ $implicit: entry.node, node: entry.node, row: row,
+                              depth: entry.depth, columnKey: '$actions' }" />
+                        }
+                      </td>
+                    }
+                  </tr>
+                  @if (isTreeNodeExpanded(entry.key) && entry.node.status) {
+                    <tr class="drx-editable-table__tree-status">
+                      <td [attr.colspan]="renderedColumnCount()" role="status">{{ entry.node.status }}</td>
+                    </tr>
+                  }
+                }
+              }
+            } @else {
+            @if (
+              rowDetailsTemplate();
+              as definition
+              ) {
+              <ng-container
+                [ngTemplateOutlet]="
+                  definition.template
+                "
+                [ngTemplateOutletContext]="{
+                  $implicit: row,
+                  row: row,
+                  columnCount:
+                    renderedColumnCount(),
+                }"
+              />
+            }
+            }
+
+          }
+        } @empty {
+          <tr>
+            <td
+              class="
+                drx-editable-table__empty
+                quicksand-sm
+              "
+              [attr.colspan]="
+                columns().length +
+                (showActions() ? 1 : 0)
+              "
+            >
+              {{ emptyText() }}
+            </td>
+          </tr>
+        }
+
+        @if (
+          editable() &&
+          !isEditing()
+          ) {
+          <tr
+            #draftRow
+            class="
+              drx-editable-table__draft
+            "
+            (keydown)="
+              handleDraftKeydown($event)
+            "
+          >
+            <ng-container
+              [ngTemplateOutlet]="
+                editorCellsTemplate
+              "
+            />
+
+            <ng-container
+              [ngTemplateOutlet]="
+                editorActionsTemplate
+              "
+            />
+          </tr>
+        }
+
+        @if (tableError()) {
+          <tr>
+            <td
+              class="
+                drx-editable-table__table-error
+              "
+              role="alert"
+              [attr.colspan]="
+                columns().length +
+                (showActions() ? 1 : 0)
+              "
+            >
+              {{ tableError() }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

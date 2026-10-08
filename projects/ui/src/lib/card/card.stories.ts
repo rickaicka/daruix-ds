@@ -81,7 +81,7 @@ const meta: Meta<CardComponent> = {
   args: {
     size: 'medium',
     moduloColor: '#C00D0E',
-    icon: '',
+    icon: 'clipboard-list',
     title: 'Card',
     description: '',
     platform: [],

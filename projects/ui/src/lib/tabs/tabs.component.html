@@ -1,0 +1,73 @@
+<nav
+  class="drx-tabs"
+  [class.drx-tabs--small]="size() === 'small'"
+  [class.drx-tabs--stretch]="stretch()"
+  [class.drx-tabs--steps]="variant() === 'steps'"
+  role="tablist"
+  [attr.aria-label]="ariaLabel()"
+>
+  @for (
+    tab of tabs();
+    track tab.id;
+    let index = $index
+    ) {
+    <button
+      type="button"
+      class="drx-tabs__tab"
+      role="tab"
+      [class.drx-tabs__tab--active]="isActive(tab)"
+      [class.drx-tabs__tab--completed]="isCompleted(tab)"
+      [disabled]="tab.disabled"
+      [attr.aria-selected]="isActive(tab)"
+      [attr.aria-controls]="panelId(tab)"
+      [attr.tabindex]="isActive(tab) ? 0 : -1"
+      (click)="select(tab)"
+      (keydown)="handleKeydown($event, index)"
+    >
+      @if (
+        variant() === 'steps' &&
+        tab.prefix !== undefined &&
+        tab.prefix !== null
+        ) {
+        <span
+          class="drx-tabs__prefix"
+          aria-hidden="true"
+        >
+          {{ tab.prefix }}
+        </span>
+      }
+
+      @if (tab.icon) {
+        <app-hub-icon
+          class="drx-tabs__icon"
+          [name]="tab.icon"
+          aria-hidden="true"
+        />
+      }
+
+      <span class="drx-tabs__label">
+        {{ tab.label }}
+      </span>
+
+      @if (
+        variant() === 'steps' &&
+        isCompleted(tab)
+        ) {
+        <app-hub-icon
+          class="drx-tabs__completed-icon"
+          name="check"
+          aria-hidden="true"
+        />
+      }
+
+      @if (
+        tab.badge !== undefined &&
+        tab.badge !== null
+        ) {
+        <span class="drx-tabs__badge">
+          {{ tab.badge }}
+        </span>
+      }
+    </button>
+  }
+</nav>

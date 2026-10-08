@@ -1,0 +1,58 @@
+<div
+  class="drx-calendar"
+  [class.drx-calendar--invalid]="invalid()"
+  [class.drx-calendar--disabled]="disabled()"
+  [class.drx-calendar--readonly]="readonly()"
+>
+  @if (label()) {
+    <label class="drx-calendar__label" [for]="resolvedId">
+      {{ label() }}
+
+      @if (required()) {
+        <span class="drx-calendar__required" aria-hidden="true">*</span>
+      }
+    </label>
+  }
+
+  <div class="drx-calendar__control quicksand-sm">
+    <input
+      #inputElement
+      class="drx-calendar__field"
+      [id]="resolvedId"
+      [name]="name()"
+      type="date"
+      [value]="value()"
+      [placeholder]="placeholder()"
+      [disabled]="disabled()"
+      [readonly]="readonly()"
+      [required]="required()"
+      [attr.min]="minDate()"
+      [attr.max]="maxDate()"
+      [attr.aria-invalid]="invalid()"
+      (input)="handleInput($event)"
+      (blur)="handleBlur()"
+    />
+
+    <button
+      type="button"
+      class="drx-calendar__button"
+      aria-label="Abrir calendário"
+      [disabled]="disabled() || readonly()"
+      (click)="openCalendar()"
+    >
+      <app-hub-icon [name]="'calendar-days'" />
+    </button>
+  </div>
+
+  @if (hint() && !(invalid() && errors().length > 0)) {
+    <p class="drx-calendar__hint">{{ hint() }}</p>
+  }
+
+  @if (invalid() && errors().length > 0) {
+    <div class="drx-calendar__errors" role="alert">
+      @for (error of errors(); track $index) {
+        <p class="drx-calendar__error">{{ error.message }}</p>
+      }
+    </div>
+  }
+</div>

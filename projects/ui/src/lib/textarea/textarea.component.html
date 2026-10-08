@@ -1,0 +1,56 @@
+<div
+  class="drx-textarea"
+  [class.drx-textarea--invalid]="showValidation()"
+>
+  @if (label()) {
+    <label
+      class="drx-textarea__label"
+      [for]="resolvedTextareaId"
+    >
+      {{ label() }}
+
+      @if (required()) {
+        <span
+          class="drx-textarea__required"
+          aria-hidden="true"
+        >
+          *
+        </span>
+      }
+    </label>
+  }
+
+  <textarea
+    #textareaElement
+    class="drx-textarea__field"
+    [id]="resolvedTextareaId"
+    [name]="name()"
+    [value]="value()"
+    [placeholder]="placeholder()"
+    [autocomplete]="autocomplete()"
+    [disabled]="disabled()"
+    [readonly]="readonly()"
+    [required]="required()"
+    [rows]="rows()"
+    [wrap]="wrap()"
+    [style.resize]="resize()"
+    [attr.minlength]="minLength()"
+    [attr.maxlength]="maxLength()"
+    [attr.aria-invalid]="showValidation()"
+    (input)="handleInput($event)"
+    (blur)="handleBlur()"
+  ></textarea>
+
+  @if (showValidation() && errors().length > 0) {
+    <div
+      class="drx-textarea__errors"
+      role="alert"
+    >
+      @for (error of errors(); track $index) {
+        <p class="drx-textarea__error">
+          {{ error.message }}
+        </p>
+      }
+    </div>
+  }
+</div>

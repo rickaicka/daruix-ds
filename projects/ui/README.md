@@ -62,3 +62,12 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Tabelas
+
+- `drx-data-table`: listagens com busca, filtros, ordenação e paginação;
+- `drx-editable-table`: inclusão e edição de itens em linha, com validação,
+  duplicidades e navegação por Enter.
+
+Consulte `src/lib/editable-table/README.md` para exemplos com inputs simples e
+autocomplete.

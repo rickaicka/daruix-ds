@@ -1,0 +1,59 @@
+<div
+  class="drx-select"
+  [class.drx-select--invalid]="invalid()"
+  [class.drx-select--disabled]="disabled()"
+>
+  @if (label()) {
+    <label class="drx-select__label" [for]="resolvedId">
+      {{ label() }}
+
+      @if (required()) {
+        <span class="drx-select__required" aria-hidden="true">*</span>
+      }
+    </label>
+  }
+
+  <div class="drx-select__control">
+    <select
+      #selectElement
+      class="drx-select__field quicksand-sm"
+      [id]="resolvedId"
+      [name]="name()"
+      [value]="value()"
+      [disabled]="disabled() || readonly()"
+      [required]="required()"
+      [attr.aria-invalid]="invalid()"
+      (change)="handleChange($event)"
+      (blur)="handleBlur()"
+    >
+      @if (placeholder()) {
+        <option value="" [disabled]="required()">
+          {{ placeholder() }}
+        </option>
+      }
+
+      @for (option of options(); track option.value) {
+        <option
+          [value]="option.value"
+          [disabled]="option.disabled ?? false"
+        >
+          {{ option.label }}
+        </option>
+      }
+    </select>
+
+    <app-hub-icon class="drx-select__chevron" [name]="'chevron-down'"/>
+  </div>
+
+  @if (hint() && !(invalid() && errors().length > 0)) {
+    <p class="drx-select__hint">{{ hint() }}</p>
+  }
+
+  @if (invalid() && errors().length > 0) {
+    <div class="drx-select__errors" role="alert">
+      @for (error of errors(); track $index) {
+        <p class="drx-select__error">{{ error.message }}</p>
+      }
+    </div>
+  }
+</div>

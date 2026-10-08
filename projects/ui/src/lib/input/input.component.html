@@ -1,0 +1,55 @@
+<div
+  class="drx-input"
+  [class.drx-input--invalid]="showValidation()"
+>
+  @if (label()) {
+    <label
+      class="drx-input__label"
+      [for]="resolvedInputId"
+    >
+      {{ label() }}
+
+      @if (required()) {
+        <span
+          class="drx-input__required"
+          aria-hidden="true"
+        >
+          *
+        </span>
+      }
+    </label>
+  }
+
+  <input
+    #inputElement
+    class="drx-input__field"
+    [id]="resolvedInputId"
+    [name]="name()"
+    [type]="type()"
+    [value]="value()"
+    [placeholder]="placeholder()"
+    [autocomplete]="autocomplete()"
+    [disabled]="disabled()"
+    [readonly]="readonly()"
+    [required]="required()"
+    [attr.inputmode]="inputMode()"
+    [attr.minlength]="minLength()"
+    [attr.maxlength]="maxLength()"
+    [attr.aria-invalid]="showValidation()"
+    (input)="handleInput($event)"
+    (blur)="handleBlur()"
+  />
+
+  @if (showValidation() && errors().length > 0) {
+    <div
+      class="drx-input__errors"
+      role="alert"
+    >
+      @for (error of errors(); track $index) {
+        <p class="drx-input__error">
+          {{ error.message }}
+        </p>
+      }
+    </div>
+  }
+</div>

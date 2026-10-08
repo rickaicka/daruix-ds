@@ -1,0 +1,11 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 2px;
+}

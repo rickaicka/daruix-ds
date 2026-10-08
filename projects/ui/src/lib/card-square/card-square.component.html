@@ -1,45 +1,76 @@
-<article class="all__card">
-  <header class="all__card-header">
-    <button
-      type="button"
-      class="all__module"
-      (click)="navigateRoute(rota())"
-    >
-      @if(icone()){
+<article
+  class="card"
+  [class.card--interactive]="headerClickable() || showFooter()"
+  [style.min-height]="minHeight()"
+>
+  <header class="card__header">
 
-        <span
-          class="all__module-icon"
-          [style.--module-icon-color]="iconColor(color())"
-        >
-        <app-hub-icon [name]="icone()" />
-      </span>
+    @if (headerClickable()) {
+      <button
+        type="button"
+        class="card__module card__module--clickable"
+        (click)="handleHeaderAction()"
+      >
+        @if (icone()) {
+          <span
+            class="card__module-icon"
+            [style.--module-icon-color]="iconColor(color())"
+          >
+            <app-hub-icon [name]="icone()!" />
+          </span>
+        }
 
-        <span class="all__module-info">
-        <strong class="quicksand-m bolder-font">
-          {{ nome() }}
-        </strong>
-      </span>
-      }
-    </button>
+        <span class="card__module-info">
+          <strong class="quicksand-m bolder-font">
+            {{ nome() }}
+          </strong>
+        </span>
+      </button>
+    } @else {
+      <div class="card__module">
+        @if (icone()) {
+          <span
+            class="card__module-icon"
+            [style.--module-icon-color]="iconColor(color())"
+          >
+            <app-hub-icon [name]="icone()!" />
+          </span>
+        }
+
+        <span class="card__module-info">
+          <strong class="quicksand-m bolder-font">
+            {{ nome() }}
+          </strong>
+        </span>
+      </div>
+    }
+
+    <div class="card__header-actions">
+      <ng-content select="[card-header-action]" />
+    </div>
   </header>
 
-  <div class="all__children">
-    <ng-content></ng-content>
+  <div
+    class="card__content"
+    [class.card__content--outlined]="contentVariant() === 'outlined'"
+    [class.card__content--soft]="contentVariant() === 'soft'"
+  >
+    <ng-content />
   </div>
 
-  <footer class="all__footer">
-    <button
-      type="button"
-      class="all__see-all quicksand-sm bolder-font"
-      (click)="navigateRoute(rota())"
-    >
-      @if (children().length > 0) {
-        Ver todos ({{ children().length }})
-      } @else {
+  @if (showFooter()) {
+    <footer class="card__footer">
+      <button
+        type="button"
+        class="card__footer-action quicksand-sm bolder-font"
+        (click)="handleFooterAction()"
+      >
         {{ textFooter() }}
-      }
 
-      <span aria-hidden="true">›</span>
-    </button>
-  </footer>
+        <span aria-hidden="true">
+          ›
+        </span>
+      </button>
+    </footer>
+  }
 </article>

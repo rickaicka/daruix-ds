@@ -1,74 +1,82 @@
-.all {
+:host {
+  display: block;
   width: 100%;
+  min-width: 0;
+}
 
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
-  align-items: stretch;
+.card {
+  width: 100%;
+  min-width: 0;
+  min-height: inherit;
+  display: flex;
+  flex-direction: column;
 
-  gap: 16px;
-  margin-top: 16px;
+  padding: 16px;
 
-  overflow: visible;
+  background: var(--ex-gray-scale-100, #ffffff);
 
-  &__card {
-    min-width: 0;
-    min-height: 260px;
+  border: 1px solid var(--ex-gray-scale-400);
+  border-radius: 8px;
 
-    display: flex;
-    flex-direction: column;
+  box-shadow: 0 2px 8px rgba(37, 40, 49, 0.06);
 
-    padding: 16px;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
 
-    background: var(--ex-gray-scale-100, #ffffff);
+  &--interactive:hover {
+    border-color: var(--ex-gray-scale-500);
 
-    border: 1px solid var(--ex-gray-scale-400);
-    border-radius: 8px;
+    box-shadow: 0 8px 22px rgba(37, 40, 49, 0.09);
 
-    box-shadow: 0 2px 8px rgba(37, 40, 49, 0.06);
-
-    transition:
-      border-color 160ms ease,
-      box-shadow 160ms ease,
-      transform 160ms ease;
-
-    &:hover {
-      border-color: var(--ex-gray-scale-500);
-
-      box-shadow: 0 8px 22px rgba(37, 40, 49, 0.09);
-
-      transform: translateY(-1px);
-    }
+    transform: translateY(-1px);
   }
 
-  &__card-header {
+  &__header {
     width: 100%;
 
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
 
-    gap: 10px;
-
-    & button{
-      background: none;
-    }
+    gap: 12px;
   }
 
   &__module {
-
     flex: 1;
-
     min-width: 0;
 
     display: grid;
-    grid-template-columns: 42px minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
 
     gap: 10px;
 
+    padding: 0;
+
+    color: inherit;
+    text-align: left;
+
+    border: 0;
     border-radius: 6px;
 
-    cursor: pointer;
+    background: transparent;
+
+    &--clickable {
+      cursor: pointer;
+
+      &:hover {
+        .card__module-info strong {
+          color: var(--drx-red-base);
+        }
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--drx-red-base);
+        outline-offset: 4px;
+      }
+    }
   }
 
   &__module-icon {
@@ -81,11 +89,17 @@
 
     flex-shrink: 0;
 
-    color: var(--module-icon-color, var(--drx-red-base));
-    background: rgba(204, 13, 14, 0.08);
+    color: var(
+      --module-icon-color,
+      var(--drx-red-base)
+    );
+
     background: color-mix(
       in srgb,
-      var(--module-icon-color, var(--drx-red-base)) 10%,
+      var(
+        --module-icon-color,
+        var(--drx-red-base)
+      ) 10%,
       transparent
     );
 
@@ -101,157 +115,65 @@
 
     display: flex;
     flex-direction: column;
-    text-align: left;
+
     gap: 3px;
 
     strong {
       display: block;
+      min-width: 0;
 
       overflow: hidden;
 
       text-overflow: ellipsis;
       white-space: nowrap;
+
+      transition: color 140ms ease;
     }
   }
 
-  &__module-platforms {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-
-    gap: 5px;
-
-    color: var(--ex-gray-scale-700);
-  }
-
-  &__favorite {
-
-    width: 30px;
-    height: 30px;
-
+  &__header-actions {
     display: flex;
     align-items: center;
-    justify-content: center;
 
     flex: 0 0 auto;
 
-    color: #f5b400;
-
-    border-radius: 50%;
-
-    cursor: pointer;
-
-    app-hub-icon {
-      --hub-icon-size: 18px;
-    }
-
-    &:hover {
-      background: rgba(245, 180, 0, 0.1);
-    }
-
-    &--active {
-      background: rgba(245, 180, 0, 0.08);
-    }
-  }
-
-  &__children {
-    display: flex;
-    flex-direction: column;
-
-    gap: 2px;
-    margin-top: 16px;
-  }
-
-  &__child {
-    width: 100%;
-    min-height: 32px;
-
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 28px;
-    align-items: center;
-
     gap: 4px;
-    padding: 0 2px 0 0;
 
-    color: var(--ex-gray-scale-800);
-
-    border-radius: 4px;
-
-    transition:
-      color 140ms ease,
-      background-color 140ms ease;
-
-    &:hover {
-      color: var(--drx-red-base);
-      background: rgba(204, 13, 14, 0.05);
-    }
-
-    &--single {
-      grid-template-columns: minmax(0, 1fr);
-      color: var(--ex-gray-scale-700);
+    &:empty {
+      display: none;
     }
   }
 
-  &__child-link {
-
-    width: 100%;
-    min-width: 0;
-    min-height: 32px;
-
-    display: grid;
-    grid-template-columns: 12px minmax(0, 1fr);
-    align-items: center;
-
-    gap: 6px;
-    padding: 5px 6px;
-
-    color: inherit;
-
-    border-radius: 4px;
-
-    cursor: pointer;
-  }
-
-  &__child-arrow {
-    color: var(--drx-red-base);
-
-    font-size: 18px;
-    line-height: 1;
-  }
-
-  &__child-name {
+  &__content {
     min-width: 0;
 
-    overflow: hidden;
+    margin-top: 16px;
 
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    /**
+     * IMPORTANTE:
+     * nenhum display específico aqui.
+     *
+     * Não assumimos:
+     * - flex
+     * - grid
+     * - lista
+     * - formulário
+     */
   }
 
-  &__child-favorite {
+  &__content--outlined {
+    padding: 8px;
 
-    width: 26px;
-    height: 26px;
+    border: 1px solid var(--ex-gray-scale-400);
+    border-radius: 10px;
+  }
 
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+  &__content--soft {
+    padding: 12px;
 
-    color: #8b93a3;
+    background: var(--ex-gray-scale-200);
 
-    border-radius: 50%;
-
-    cursor: pointer;
-
-    app-hub-icon {
-      --hub-icon-size: 16px;
-    }
-
-    &:hover,
-    &--active {
-      color: #f5b400;
-      background: rgba(245, 180, 0, 0.1);
-    }
+    border-radius: 10px;
   }
 
   &__footer {
@@ -259,14 +181,18 @@
     padding-top: 14px;
   }
 
-  &__see-all {
-
+  &__footer-action {
     display: inline-flex;
     align-items: center;
 
     gap: 5px;
+    padding: 0;
 
     color: var(--drx-red-base);
+
+    border: 0;
+
+    background: transparent;
 
     border-radius: 3px;
 
@@ -274,6 +200,11 @@
 
     &:hover {
       text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--drx-red-base);
+      outline-offset: 3px;
     }
   }
 }

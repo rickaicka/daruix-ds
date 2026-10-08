@@ -1,0 +1,64 @@
+<div
+  class="card-list-item"
+  [class.card-list-item--clickable]="clickable()"
+  [class.card-list-item--disabled]="disabled()"
+>
+  @if (clickable()) {
+    <button
+      type="button"
+      class="card-list-item__content"
+      [disabled]="disabled()"
+      (click)="handleItemClick()"
+    >
+      @if (showArrow()) {
+        <span
+          class="card-list-item__arrow"
+          aria-hidden="true"
+        >
+          ›
+        </span>
+      }
+
+      <span class="card-list-item__label quicksand-m">
+        {{ label() }}
+      </span>
+    </button>
+  } @else {
+    <div class="card-list-item__content">
+      @if (showArrow()) {
+        <span
+          class="card-list-item__arrow"
+          aria-hidden="true"
+        >
+          ›
+        </span>
+      }
+
+      <span class="card-list-item__label quicksand-m">
+        {{ label() }}
+      </span>
+    </div>
+  }
+
+  @if (favoriteEnabled()) {
+    <button
+      type="button"
+      class="card-list-item__favorite"
+      [class.card-list-item__favorite--active]="favorite()"
+      [attr.aria-pressed]="favorite()"
+      [attr.aria-label]="
+        favorite()
+          ? 'Remover dos favoritos'
+          : 'Adicionar aos favoritos'
+      "
+      [disabled]="disabled()"
+      (click)="handleFavorite($event)"
+    >
+      <app-hub-icon
+        name="favorito"
+        action
+        [class.is-filled]="favorite()"
+      />
+    </button>
+  }
+</div>

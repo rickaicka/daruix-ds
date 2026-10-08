@@ -1,0 +1,65 @@
+<footer
+  class="drx-save-footer"
+  [class.drx-save-footer--sticky]="sticky()"
+  [class.drx-save-footer--no-wrap]="!wrapActions()"
+  [style.--drx-save-footer-sticky-offset]="stickyOffset()"
+>
+  <div class="drx-save-footer__start">
+    <ng-content select="[drxFooterStart]"></ng-content>
+
+    @if (showCancel()) {
+      <drx-button
+        class="drx-save-footer__cancel"
+        type="button"
+        font="gothic"
+        size="medium"
+        variant="secondary"
+        [disabled]="saving()"
+        (click)="handleCancel()"
+      >
+        <app-hub-icon [name]="cancelIcon()" />
+        <span>{{ cancelLabel() }}</span>
+      </drx-button>
+    }
+  </div>
+
+  <div class="drx-save-footer__actions">
+    <!--
+      Slot para qualquer quantidade de ações específicas da tela.
+      O DS controla layout; a aplicação continua responsável pelas regras de negócio.
+    -->
+    <ng-content select="[drxFooterAction]"></ng-content>
+
+    @if (showSaveAndContinue()) {
+      <drx-button
+        class="drx-save-footer__continue"
+        type="button"
+        font="gothic"
+        size="medium"
+        variant="tertiary"
+        [disabled]="saveDisabled()"
+        (click)="handleSaveAndContinue()"
+      >
+        <app-hub-icon [name]="saveAndContinueIcon()" />
+        <span>{{ saveAndContinueLabel() }}</span>
+      </drx-button>
+    }
+
+    @if (showSave()) {
+      <drx-button
+        class="drx-save-footer__save"
+        type="button"
+        font="gothic"
+        size="medium"
+        variant="primary"
+        [disabled]="saveDisabled()"
+        (click)="handleSave()"
+      >
+        <app-hub-icon [name]="saveIcon()" />
+        <span>{{ primaryLabel() }}</span>
+      </drx-button>
+    }
+
+    <ng-content select="[drxFooterEnd]"></ng-content>
+  </div>
+</footer>

@@ -1,0 +1,133 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.drx-save-footer {
+  position: static;
+
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 75px;
+
+  margin-top: auto;
+  padding: 12px 16px;
+  box-sizing: border-box;
+
+  background-color: var(
+    --drx-save-footer-background,
+    var(--ex-gray-scale-100, #fff)
+  );
+
+  border: 1px solid var(
+    --drx-save-footer-border-color,
+    var(--ex-gray-scale-400)
+  );
+
+  border-radius: var(--drx-save-footer-border-radius, 8px);
+  box-shadow: var(--drx-save-footer-shadow, 0 2px 8px #2528310f);
+
+  &--sticky {
+    position: sticky;
+    bottom: var(--drx-save-footer-sticky-offset, 0px);
+    z-index: var(--drx-save-footer-z-index, 20);
+
+    background-color: var(
+      --drx-save-footer-sticky-background,
+      rgb(255 255 255 / 96%)
+    );
+
+    backdrop-filter: blur(8px);
+  }
+
+  &__start,
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  &__start {
+    flex: 0 1 auto;
+  }
+
+  &__actions {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  &--no-wrap {
+    .drx-save-footer__actions {
+      flex-wrap: nowrap;
+    }
+  }
+
+  &__cancel,
+  &__continue,
+  &__save {
+    margin: 0;
+  }
+
+  /* Ajustes internos dos botões padrão do DS. */
+  ::ng-deep {
+    .drx-button {
+      &--primary,
+      &--secondary {
+        border: 2px solid transparent;
+      }
+
+      &--tertiary {
+        border: 2px solid var(
+          --drx-button-tertiary-color,
+          var(--drx-color-primary)
+        );
+      }
+    }
+  }
+
+  @media (max-width: 600px) {
+    position: static;
+
+    flex-direction: column-reverse;
+    align-items: stretch;
+    padding: 12px;
+
+    &__start,
+    &__actions {
+      width: 100%;
+    }
+
+    &__start {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    &__actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    &__cancel,
+    &__continue,
+    &__save,
+    ::ng-deep [drxFooterStart],
+    ::ng-deep [drxFooterAction],
+    ::ng-deep [drxFooterEnd] {
+      display: block;
+      width: 100%;
+    }
+
+    ::ng-deep .drx-button {
+      width: 100%;
+    }
+  }
+}

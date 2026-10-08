@@ -1,5 +1,6 @@
 <div
   [class]="cardClasses()"
+  [class.card-routing-navigate]="favoritable()"
   [style.--module-color]="moduloColor()"
 >
   @if (title()) {
@@ -27,7 +28,7 @@
           </p>
         }
       </div>
-      @if (favoritable()) {
+      @if (favoritable() && !navigable()) {
         <button
           type="button"
           class="card-favorite"

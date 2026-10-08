@@ -1,0 +1,222 @@
+<section class="drx-data-table">
+  @if (title() || searchable() || primaryActionLabel()) {
+    <header class="drx-data-table__toolbar">
+      <div class="drx-data-table__title">
+        @if (icon()) {
+          <span class="drx-data-table__title-icon">
+            <app-hub-icon [name]="icon() ?? ''" />
+          </span>
+        }
+
+        @if (title()) {
+          <strong>{{ title() }}</strong>
+        }
+      </div>
+
+      <div class="drx-data-table__toolbar-actions">
+        @if (searchable()) {
+          <div class="drx-data-table__search">
+            <app-hub-icon [name]="'search'" />
+
+            <drx-input
+              type="search"
+              [placeholder]="searchPlaceholder()"
+              [value]="currentSearch()"
+              (valueChange)="onSearchChange($event)"
+            />
+          </div>
+        }
+
+        @if (primaryActionLabel()) {
+          <drx-button
+            type="button"
+            variant="primary"
+            size="medium"
+            [disabled]="primaryActionDisabled()"
+            (click)="primaryAction.emit()"
+          >
+            @if (primaryActionIcon()) {
+              <app-hub-icon [name]="primaryActionIcon() ?? ''" />
+            }
+
+            <span>{{ primaryActionLabel() }}</span>
+          </drx-button>
+        }
+      </div>
+    </header>
+  }
+
+  <div class="drx-data-table__scroll">
+    <table>
+      <thead>
+        <tr>
+          @for (column of columns(); track column.key) {
+            <th [style.width]="column.width ?? null" [class]="alignClass(column)">
+              <button
+                type="button"
+                class="drx-data-table__heading"
+                [class.drx-data-table__heading--sortable]="column.sortable"
+                [disabled]="!column.sortable"
+                (click)="toggleSort(column)"
+              >
+                <span>{{ column.label }}</span>
+
+                @if (sortIndicator(column)) {
+                  <span class="drx-data-table__sort-indicator">
+                    {{ sortIndicator(column) }}
+                  </span>
+                }
+              </button>
+            </th>
+          }
+
+          @if (actions().length > 0) {
+            <th class="drx-data-table__actions-heading">Ações</th>
+          }
+        </tr>
+
+        @if (columnFilters()) {
+          <tr class="drx-data-table__filters-row">
+            @for (column of columns(); track column.key) {
+              <th>
+                @if (column.filterable !== false) {
+                  @switch (column.filter?.type ?? 'text') {
+                    @case ('select') {
+                      <drx-select
+                        [placeholder]="column.filter?.placeholder ?? 'Filtrar ' + column.label"
+                        [options]="column.filter?.options ?? []"
+                        [value]="filterValue(column.key)"
+                        (valueChange)="onFilterChange(column, $event)"
+                      />
+                    }
+
+                    @case ('date') {
+                      <drx-calendar
+                        [value]="filterValue(column.key)"
+                        (valueChange)="onFilterChange(column, $event)"
+                      />
+                    }
+
+                    @default {
+                      <drx-input
+                        type="search"
+                        [placeholder]="column.filter?.placeholder ?? 'Filtrar ' + column.label"
+                        [value]="filterValue(column.key)"
+                        (valueChange)="onFilterChange(column, $event)"
+                      />
+                    }
+                  }
+                }
+              </th>
+            }
+
+            @if (actions().length > 0) {
+              <th></th>
+            }
+          </tr>
+        }
+      </thead>
+
+      <tbody>
+        @if (loading()) {
+          <tr>
+            <td
+              class="drx-data-table__empty quicksand-sm"
+              [attr.colspan]="columns().length + (actions().length > 0 ? 1 : 0)"
+            >
+              {{ loadingText() }}
+            </td>
+          </tr>
+        } @else {
+          @for (row of displayedRows(); track rowKey()(row, $index)) {
+            <tr>
+              @for (column of columns(); track column.key) {
+                <td [class]="alignClass(column)" class="quicksand-sm">
+                  @if (badgeConfig(row, column); as badge) {
+                    <drx-badge
+                      [label]="badge.label"
+                      [tone]="badge.tone ?? 'neutral'"
+                      [size]="badge.size ?? 'small'"
+                      [icon]="badge.icon ?? null"
+                    />
+                  } @else {
+                    {{ displayValue(row, column) }}
+                  }
+                </td>
+              }
+
+              @if (actions().length > 0) {
+                <td class="drx-data-table__row-actions quicksand-sm">
+                  @for (action of actions(); track action.id) {
+                    @if (!isActionHidden(action, row)) {
+                      <button
+                        type="button"
+                        class="drx-data-table__action"
+                        [title]="action.label"
+                        [attr.aria-label]="action.label"
+                        [disabled]="isActionDisabled(action, row)"
+                        (click)="emitRowAction(action, row)"
+                      >
+                        <app-hub-icon [name]="action.icon ?? ''" />
+                      </button>
+                    }
+                  }
+                </td>
+              }
+            </tr>
+          } @empty {
+            <tr>
+              <td
+                class="drx-data-table__empty quicksand-sm"
+                [attr.colspan]="columns().length + (actions().length > 0 ? 1 : 0)"
+              >
+                {{ emptyText() }}
+              </td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (pagination()) {
+    <footer class="drx-data-table__pagination">
+      <div class="drx-data-table__page-size">
+        <span class="gothic-sm bolder-font">Itens por página</span>
+
+        <drx-select
+          [value]="currentPageSize().toString()"
+          [options]="pageSizeSelectOptions()"
+          (valueChange)="onPageSizeChange($event)"
+        />
+      </div>
+
+      <span class="drx-data-table__range gothic-sm bolder-font">
+        {{ rangeStart() }}–{{ rangeEnd() }} de {{ effectiveTotal() }}
+      </span>
+
+      <div class="drx-data-table__page-controls">
+        <button
+          type="button"
+          aria-label="Página anterior"
+          [disabled]="currentPage() <= 1"
+          (click)="goToPreviousPage()"
+        >
+          <app-hub-icon [name]="'chevron-left'" />
+        </button>
+
+        <span class="drx-data-table__current-page gothic-sm">{{ currentPage() }}</span>
+        <span class="gothic-sm bolder-font">de {{ totalPages() }}</span>
+
+        <button
+          type="button"
+          aria-label="Próxima página"
+          [disabled]="currentPage() >= totalPages()"
+          (click)="goToNextPage()"
+        >
+          <app-hub-icon [name]="'chevron-right'" />
+        </button>
+      </div>
+    </footer>
+  }
+</section>

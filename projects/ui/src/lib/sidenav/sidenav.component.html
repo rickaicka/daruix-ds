@@ -1,0 +1,62 @@
+<div
+  class="drx-sidenav"
+  [class.is-open]="open()"
+  [class.is-left]="position() === 'left'"
+  [class.is-right]="position() === 'right'"
+  [attr.aria-hidden]="!open()"
+>
+  <button
+    type="button"
+    class="drx-sidenav__backdrop"
+    tabindex="-1"
+    aria-label="Fechar painel"
+    [attr.aria-hidden]="!open()"
+    (click)="requestClose('backdrop')"
+  ></button>
+
+  <aside
+    class="drx-sidenav__panel"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="panelLabel()"
+    [style.--drx-sidenav-width]="width()"
+  >
+    <header class="drx-sidenav__header">
+      <div class="drx-sidenav__heading">
+        <ng-content select="[drxSidenavHeader]" />
+
+        @if (title()) {
+          <div class="drx-sidenav__default-heading drx-font-gothic-body-md bold-font">
+            <h2>{{ title() }}</h2>
+
+            @if (subtitle()) {
+              <p>{{ subtitle() }}</p>
+            }
+          </div>
+        }
+      </div>
+
+      @if (showCloseButton()) {
+        <button
+          type="button"
+          class="drx-sidenav__close"
+          aria-label="Fechar painel"
+          (click)="requestClose('button')"
+        >
+          <app-hub-icon name="x" />
+        </button>
+      }
+    </header>
+
+    <section class="drx-sidenav__body">
+      <ng-content />
+    </section>
+
+    <footer
+      class="drx-sidenav__footer"
+      [class.is-sticky]="stickyFooter()"
+    >
+      <ng-content select="[drxSidenavFooter]" />
+    </footer>
+  </aside>
+</div>

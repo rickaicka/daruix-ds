@@ -1,0 +1,114 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.drx-calendar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+
+  &__label {
+    color: var(--drx-color-heading, #252831);
+    font-family: var(--drx-font-family-display);
+    font-size: var(--drx-font-size-body-sm, 13px);
+    font-weight: 600;
+  }
+
+  &__required {
+    color: var(--drx-brand-primary, #c00d0e);
+  }
+
+  &__control {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+  }
+
+  &__field {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 9px 44px 9px 12px;
+    box-sizing: border-box;
+    outline: 0;
+    color: var(--drx-color-text-default, #34415a);
+    background: var(--drx-color-surface-default, #fff);
+    border: 1px solid var(--drx-color-border-default, #d6d8e7);
+    border-radius: 8px;
+    font: inherit;
+
+    &:focus {
+      border-color: var(--drx-color-focus-ring, #759cff);
+      box-shadow: 0 0 0 3px rgba(117, 156, 255, 0.12);
+    }
+
+    &::-webkit-calendar-picker-indicator {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      margin: 0;
+    }
+  }
+
+  &__button {
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    bottom: 1px;
+    width: 40px;
+    padding: 0;
+    cursor: pointer;
+    color: var(--drx-color-text-muted, #6e7191);
+    background: transparent;
+    border: 0;
+    border-radius: 0 7px 7px 0;
+    font-size: 18px;
+
+    &:hover:not(:disabled) {
+      background: var(--ex-gray-scale-200, #f2f3f8);
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.45;
+    }
+  }
+
+  &__hint,
+  &__error {
+    margin: 0;
+    font-family: var(--drx-font-family-body);
+    font-size: var(--drx-font-size-body-sm, 12px);
+    line-height: 1.35;
+  }
+
+  &__hint {
+    color: var(--drx-color-text-muted, #6e7191);
+  }
+
+  &__errors {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__error {
+    color: var(--drx-color-danger, #c00d0e);
+  }
+
+  &--invalid &__field {
+    border-color: var(--drx-color-danger, #c00d0e);
+    box-shadow: 0 0 0 1px rgba(192, 13, 14, 0.1);
+  }
+
+  &--readonly &__field,
+  &--disabled &__field {
+    background: var(--ex-gray-scale-200, #f2f3f8);
+  }
+}
