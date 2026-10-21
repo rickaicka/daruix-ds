@@ -3619,12 +3619,12 @@
         },
         {
             "name": "SidebarStoryArgs",
-            "id": "interface-SidebarStoryArgs-f67114cda9c2b2c9227f905a459c55a7910ebe1a70ffe1c9a6ea654a241f3261354f84509c8d0d2de97c650948ab7c70152ce36c1e69760b172fc60c0f41f110",
+            "id": "interface-SidebarStoryArgs-73ae326efcd1f64fa208398b03678d2f36c2ee99069b87923f9bea2199de52ae6853767c088399371b6aeb003404178dfa0c1436acbf1b91d7d60f1d276bac07",
             "file": "projects/ui/src/lib/drx-sidebar/drx-sidebar.stories.ts",
             "deprecated": false,
             "deprecationMessage": "",
             "type": "interface",
-            "sourceCode": "import type { Meta, StoryObj } from '@storybook/angular';\nimport { fn } from 'storybook/test';\n\nimport type { DrxSidebarModule, DrxSidebarSelection } from './drx-sidebar.models';\nimport { DrxSidebarComponent } from './drx-sidebar';\n\ninterface SidebarStoryArgs {\n  items: readonly DrxSidebarModule[];\n  currentRoute: string;\n  collapsed: boolean;\n  logoSrc: string;\n  compactLogoSrc: string;\n  logoAlt: string;\n  logoutLabel: string;\n  brandSelected: () => void;\n  itemSelected: (selection: DrxSidebarSelection) => void;\n  logoutSelected: () => void;\n}\n\nconst items: readonly DrxSidebarModule[] = [\n  {\n    id: 'obras',\n    label: 'Obras',\n    icon: 'hard-hat',\n    route: '/hub/obras',\n    categories: [\n      {\n        id: 'obras:compras',\n        label: 'Compras e Suprimentos',\n        icon: 'shopping-cart',\n        features: [\n          {\n            id: 'obras:compras:composicao-servicos',\n            label: 'Composição de Serviços',\n            icon: 'clipboard-list',\n            route: '/hub/obras/composicao-servicos',\n          },\n          {\n            id: 'obras:compras:requisicao-materiais',\n            label: 'Requisição de Materiais',\n            icon: 'package-search',\n            route: '/hub/obras/requisicao-materiais',\n          },\n        ],\n      },\n      {\n        id: 'obras:controles',\n        label: 'Controles',\n        icon: 'sliders-horizontal',\n        features: [\n          {\n            id: 'obras:controles:planilha-orcamentos',\n            label: 'Planilha de Orçamentos',\n            icon: 'calculator',\n            route: '/hub/obras/planilha-orcamentos',\n          },\n          {\n            id: 'obras:controles:medicoes',\n            label: 'Medições',\n            icon: 'clipboard-list',\n            route: '/hub/obras/medicoes',\n            disabled: true,\n          },\n        ],\n      },\n    ],\n  },\n  {\n    id: 'financeiro',\n    label: 'Financeiro',\n    icon: 'wallet',\n    route: '/hub/financeiro',\n    categories: [\n      {\n        id: 'financeiro:operacoes',\n        label: 'Operações',\n        icon: 'receipt-text',\n        features: [\n          {\n            id: 'financeiro:operacoes:pagamentos',\n            label: 'Pagamentos',\n            icon: 'badge-dollar-sign',\n            route: '/hub/financeiro/pagamentos',\n          },\n        ],\n      },\n    ],\n  },\n  {\n    id: 'relatorios',\n    label: 'Relatórios',\n    icon: 'chart-bar',\n    route: '/hub/relatorios',\n    categories: [],\n  },\n  {\n    id: 'administracao',\n    label: 'Administração',\n    icon: 'settings',\n    route: '/hub/administracao',\n    categories: [],\n  },\n];\n\nconst meta: Meta<SidebarStoryArgs> = {\n  title: 'Components/Drx Sidebar',\n  component: DrxSidebarComponent,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'fullscreen',\n    docs: {\n      description: {\n        component:\n          'Navegação em três níveis: módulo, categoria e feature. A rota atual mantém aberto somente o caminho relacionado.',\n      },\n    },\n  },\n  argTypes: {\n    items: { control: 'object' },\n    currentRoute: { control: 'text' },\n    collapsed: { control: 'boolean' },\n    logoSrc: { control: 'text' },\n    compactLogoSrc: { control: 'text' },\n    logoAlt: { control: 'text' },\n    logoutLabel: { control: 'text' },\n    brandSelected: { action: 'brandSelected' },\n    itemSelected: { action: 'itemSelected' },\n    logoutSelected: { action: 'logoutSelected' },\n  },\n  args: {\n    items,\n    currentRoute: '/hub/obras/planilha-orcamentos/15?tab=itens',\n    collapsed: false,\n    logoSrc: '/logo_horz_hub_wt.png',\n    compactLogoSrc: '/D_solo.png',\n    logoAlt: 'Daruix Hub',\n    logoutLabel: 'Sair',\n    brandSelected: fn(),\n    itemSelected: fn(),\n    logoutSelected: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"height: 760px; min-width: 340px; background: #f5f7fa; overflow: hidden;\">\n        <drx-sidebar\n          [items]=\"items\"\n          [currentRoute]=\"currentRoute\"\n          [collapsed]=\"collapsed\"\n          [logoSrc]=\"logoSrc\"\n          [compactLogoSrc]=\"compactLogoSrc\"\n          [logoAlt]=\"logoAlt\"\n          [logoutLabel]=\"logoutLabel\"\n          (brandSelected)=\"brandSelected()\"\n          (itemSelected)=\"itemSelected($event)\"\n          (logoutSelected)=\"logoutSelected()\"\n        />\n      </div>\n    `,\n  }),\n};\n\nexport default meta;\ntype Story = StoryObj<SidebarStoryArgs>;\n\nexport const ActiveFeature: Story = {};\n\nexport const ActiveCategoryFromAnotherModule: Story = {\n  args: { currentRoute: '/hub/financeiro/pagamentos' },\n};\n\nexport const Collapsed: Story = {\n  args: { collapsed: true },\n  parameters: {\n    docs: {\n      description: {\n        story: 'No modo recolhido, passe o mouse ou clique em um módulo para abrir o flyout.',\n      },\n    },\n  },\n};\n\nexport const NoActiveRoute: Story = {\n  args: { currentRoute: '/hub/dashboard' },\n};\n\nexport const ModuleWithoutCategories: Story = {\n  args: { currentRoute: '/hub/administracao' },\n};\n",
+            "sourceCode": "import type { Meta, StoryObj } from '@storybook/angular';\nimport { fn } from 'storybook/test';\n\nimport type { DrxSidebarModule, DrxSidebarSelection } from './drx-sidebar.models';\nimport { DrxSidebarComponent } from './drx-sidebar';\n\ninterface SidebarStoryArgs {\n  items: readonly DrxSidebarModule[];\n  currentRoute: string;\n  collapsed: boolean;\n  logoSrc: string;\n  compactLogoSrc: string;\n  logoAlt: string;\n  brandSelected: () => void;\n  itemSelected: (selection: DrxSidebarSelection) => void;\n}\n\nconst items: readonly DrxSidebarModule[] = [\n  {\n    id: 'obras',\n    label: 'Obras',\n    icon: 'hard-hat',\n    route: '/hub/obras',\n    categories: [\n      {\n        id: 'obras:compras',\n        label: 'Compras e Suprimentos',\n        icon: 'shopping-cart',\n        features: [\n          {\n            id: 'obras:compras:composicao-servicos',\n            label: 'Composição de Serviços',\n            icon: 'clipboard-list',\n            route: '/hub/obras/composicao-servicos',\n          },\n          {\n            id: 'obras:compras:requisicao-materiais',\n            label: 'Requisição de Materiais',\n            icon: 'package-search',\n            route: '/hub/obras/requisicao-materiais',\n          },\n        ],\n      },\n      {\n        id: 'obras:controles',\n        label: 'Controles',\n        icon: 'sliders-horizontal',\n        features: [\n          {\n            id: 'obras:controles:planilha-orcamentos',\n            label: 'Planilha de Orçamentos',\n            icon: 'calculator',\n            route: '/hub/obras/planilha-orcamentos',\n          },\n          {\n            id: 'obras:controles:medicoes',\n            label: 'Medições',\n            icon: 'clipboard-list',\n            route: '/hub/obras/medicoes',\n            disabled: true,\n          },\n        ],\n      },\n    ],\n  },\n  {\n    id: 'financeiro',\n    label: 'Financeiro',\n    icon: 'wallet',\n    route: '/hub/financeiro',\n    categories: [\n      {\n        id: 'financeiro:operacoes',\n        label: 'Operações',\n        icon: 'receipt-text',\n        features: [\n          {\n            id: 'financeiro:operacoes:pagamentos',\n            label: 'Pagamentos',\n            icon: 'badge-dollar-sign',\n            route: '/hub/financeiro/pagamentos',\n          },\n        ],\n      },\n    ],\n  },\n  {\n    id: 'relatorios',\n    label: 'Relatórios',\n    icon: 'chart-bar',\n    route: '/hub/relatorios',\n    categories: [],\n  },\n  {\n    id: 'administracao',\n    label: 'Administração',\n    icon: 'settings',\n    route: '/hub/administracao',\n    categories: [],\n  },\n];\n\nconst meta: Meta<SidebarStoryArgs> = {\n  title: 'Components/Drx Sidebar',\n  component: DrxSidebarComponent,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'fullscreen',\n    docs: {\n      description: {\n        component:\n          'Navegação em três níveis: módulo, categoria e feature. A rota atual mantém aberto somente o caminho relacionado.',\n      },\n    },\n  },\n  argTypes: {\n    items: { control: 'object' },\n    currentRoute: { control: 'text' },\n    collapsed: { control: 'boolean' },\n    logoSrc: { control: 'text' },\n    compactLogoSrc: { control: 'text' },\n    logoAlt: { control: 'text' },\n    brandSelected: { action: 'brandSelected' },\n    itemSelected: { action: 'itemSelected' },\n  },\n  args: {\n    items,\n    currentRoute: '/hub/obras/planilha-orcamentos/15?tab=itens',\n    collapsed: false,\n    logoSrc: '/logo_horz_hub_wt.png',\n    compactLogoSrc: '/D_solo.png',\n    logoAlt: 'Daruix Hub',\n    brandSelected: fn(),\n    itemSelected: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"height: 760px; min-width: 340px; background: #f5f7fa; overflow: hidden;\">\n        <drx-sidebar\n          [items]=\"items\"\n          [currentRoute]=\"currentRoute\"\n          [collapsed]=\"collapsed\"\n          [logoSrc]=\"logoSrc\"\n          [compactLogoSrc]=\"compactLogoSrc\"\n          [logoAlt]=\"logoAlt\"\n          (brandSelected)=\"brandSelected()\"\n          (itemSelected)=\"itemSelected($event)\"\n        />\n      </div>\n    `,\n  }),\n};\n\nexport default meta;\ntype Story = StoryObj<SidebarStoryArgs>;\n\nexport const ActiveFeature: Story = {};\n\nexport const ActiveCategoryFromAnotherModule: Story = {\n  args: { currentRoute: '/hub/financeiro/pagamentos' },\n};\n\nexport const Collapsed: Story = {\n  args: { collapsed: true },\n  parameters: {\n    docs: {\n      description: {\n        story: 'No modo recolhido, passe o mouse ou clique em um módulo para abrir o flyout.',\n      },\n    },\n  },\n};\n\nexport const NoActiveRoute: Story = {\n  args: { currentRoute: '/hub/dashboard' },\n};\n\nexport const ModuleWithoutCategories: Story = {\n  args: { currentRoute: '/hub/administracao' },\n};\n",
             "properties": [
                 {
                     "name": "brandSelected",
@@ -3634,7 +3634,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 15
+                    "line": 14
                 },
                 {
                     "name": "collapsed",
@@ -3684,7 +3684,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 16
+                    "line": 15
                 },
                 {
                     "name": "logoAlt",
@@ -3705,26 +3705,6 @@
                     "optional": false,
                     "description": "",
                     "line": 11
-                },
-                {
-                    "name": "logoutLabel",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "string",
-                    "indexKey": "",
-                    "optional": false,
-                    "description": "",
-                    "line": 14
-                },
-                {
-                    "name": "logoutSelected",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "function",
-                    "indexKey": "",
-                    "optional": false,
-                    "description": "",
-                    "line": 17
                 }
             ],
             "indexSignatures": [],
@@ -11330,7 +11310,7 @@
         },
         {
             "name": "DrxSidebarComponent",
-            "id": "component-DrxSidebarComponent-0b34995ac18ba4d3cea6230e34f39718a20c2e0bee3a1ea70ba527318638145400db9cb7299953fba6d463ebc071d60be588405f6f2a6f9a76e4aac4a719849f",
+            "id": "component-DrxSidebarComponent-2480565fc65e3683de62b4fd86facb77c742cc82473c57049f90eba379a8265d6d468ecfef41b287c2f85574d2932ea25ae8292a02b87a1ccc9b0baae5cfccaf",
             "file": "projects/ui/src/lib/drx-sidebar/drx-sidebar.ts",
             "changeDetection": "ChangeDetectionStrategy.OnPush",
             "encapsulation": [],
@@ -11399,7 +11379,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "<p>Template opcional para renderizar os ícones do consumidor.\nContexto: { $implicit: iconName, label: itemLabel }.</p>\n",
-                    "line": 47,
+                    "line": 48,
                     "rawdescription": "\n\nTemplate opcional para renderizar os ícones do consumidor.\nContexto: { $implicit: iconName, label: itemLabel }.\n",
                     "modifierKind": [
                         148
@@ -11451,14 +11431,36 @@
                 {
                     "name": "logoutLabel",
                     "defaultValue": "'Sair'",
-                    "deprecated": false,
-                    "deprecationMessage": "",
+                    "deprecated": true,
+                    "deprecationMessage": "O logout agora pertence ao menu do header. Mantido por compatibilidade.",
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 41,
+                    "line": 42,
+                    "rawdescription": "",
                     "modifierKind": [
                         148
+                    ],
+                    "jsdoctags": [
+                        {
+                            "pos": 994,
+                            "end": 1078,
+                            "kind": 332,
+                            "id": 0,
+                            "flags": 16842752,
+                            "modifierFlagsCache": 0,
+                            "transformFlags": 0,
+                            "tagName": {
+                                "pos": 995,
+                                "end": 1005,
+                                "kind": 80,
+                                "id": 0,
+                                "flags": 16842752,
+                                "transformFlags": 0,
+                                "escapedText": "deprecated"
+                            },
+                            "comment": "<p>O logout agora pertence ao menu do header. Mantido por compatibilidade.</p>\n"
+                        }
                     ],
                     "required": false
                 }
@@ -11472,7 +11474,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 49,
+                    "line": 50,
                     "modifierKind": [
                         148
                     ],
@@ -11486,7 +11488,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 50,
+                    "line": 51,
                     "modifierKind": [
                         148
                     ],
@@ -11494,15 +11496,37 @@
                 },
                 {
                     "name": "logoutSelected",
-                    "deprecated": false,
-                    "deprecationMessage": "",
+                    "deprecated": true,
+                    "deprecationMessage": "O logout agora pertence ao menu do header. Mantido por compatibilidade.",
                     "type": "void",
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 51,
+                    "line": 53,
+                    "rawdescription": "",
                     "modifierKind": [
                         148
+                    ],
+                    "jsdoctags": [
+                        {
+                            "pos": 1460,
+                            "end": 1544,
+                            "kind": 332,
+                            "id": 0,
+                            "flags": 16842752,
+                            "modifierFlagsCache": 0,
+                            "transformFlags": 0,
+                            "tagName": {
+                                "pos": 1461,
+                                "end": 1471,
+                                "kind": 80,
+                                "id": 0,
+                                "flags": 16842752,
+                                "transformFlags": 0,
+                                "escapedText": "deprecated"
+                            },
+                            "comment": "<p>O logout agora pertence ao menu do header. Mantido por compatibilidade.</p>\n"
+                        }
                     ],
                     "required": false
                 }
@@ -11517,7 +11541,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 63,
+                    "line": 65,
                     "modifierKind": [
                         148
                     ]
@@ -11531,7 +11555,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 65,
+                    "line": 67,
                     "modifierKind": [
                         148
                     ]
@@ -11545,7 +11569,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 61,
+                    "line": 63,
                     "modifierKind": [
                         148
                     ]
@@ -11559,7 +11583,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 57,
+                    "line": 59,
                     "modifierKind": [
                         148
                     ]
@@ -11573,7 +11597,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 54,
+                    "line": 56,
                     "modifierKind": [
                         148
                     ]
@@ -11587,7 +11611,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 53,
+                    "line": 55,
                     "modifierKind": [
                         148
                     ]
@@ -11601,7 +11625,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 67,
+                    "line": 69,
                     "modifierKind": [
                         148
                     ]
@@ -11615,7 +11639,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 55,
+                    "line": 57,
                     "modifierKind": [
                         148
                     ]
@@ -11628,7 +11652,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 169,
+                    "line": 171,
                     "deprecated": false,
                     "deprecationMessage": ""
                 },
@@ -11671,7 +11695,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 185,
+                    "line": 187,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "modifierKind": [
@@ -11747,7 +11771,7 @@
                     "optional": false,
                     "returnType": "DrxSidebarActivePath | null",
                     "typeParameters": [],
-                    "line": 195,
+                    "line": 197,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "modifierKind": [
@@ -11793,7 +11817,7 @@
                     "optional": false,
                     "returnType": "boolean",
                     "typeParameters": [],
-                    "line": 145,
+                    "line": 147,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "jsdoctags": [
@@ -11825,7 +11849,7 @@
                     "optional": false,
                     "returnType": "boolean",
                     "typeParameters": [],
-                    "line": 153,
+                    "line": 155,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "jsdoctags": [
@@ -11857,7 +11881,7 @@
                     "optional": false,
                     "returnType": "boolean",
                     "typeParameters": [],
-                    "line": 149,
+                    "line": 151,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "jsdoctags": [
@@ -11889,7 +11913,7 @@
                     "optional": false,
                     "returnType": "boolean",
                     "typeParameters": [],
-                    "line": 141,
+                    "line": 143,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "jsdoctags": [
@@ -11921,7 +11945,7 @@
                     "optional": false,
                     "returnType": "string",
                     "typeParameters": [],
-                    "line": 247,
+                    "line": 249,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "modifierKind": [
@@ -11956,7 +11980,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 157,
+                    "line": 159,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "jsdoctags": [
@@ -11996,7 +12020,7 @@
                     "optional": false,
                     "returnType": "boolean",
                     "typeParameters": [],
-                    "line": 241,
+                    "line": 243,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "modifierKind": [
@@ -12033,7 +12057,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 93,
+                    "line": 95,
                     "deprecated": false,
                     "deprecationMessage": ""
                 },
@@ -12068,7 +12092,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 127,
+                    "line": 129,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "jsdoctags": [
@@ -12130,7 +12154,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 122,
+                    "line": 124,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "jsdoctags": [
@@ -12173,7 +12197,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 98,
+                    "line": 100,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "jsdoctags": [
@@ -12213,7 +12237,7 @@
                     "optional": false,
                     "returnType": "string",
                     "typeParameters": [],
-                    "line": 177,
+                    "line": 179,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "jsdoctags": [
@@ -12264,7 +12288,7 @@
                     "optional": false,
                     "returnType": "string",
                     "typeParameters": [],
-                    "line": 181,
+                    "line": 183,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "jsdoctags": [
@@ -12315,7 +12339,7 @@
                     "optional": false,
                     "returnType": "string",
                     "typeParameters": [],
-                    "line": 173,
+                    "line": 175,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "jsdoctags": [
@@ -12361,7 +12385,7 @@
             "description": "",
             "rawdescription": "\n",
             "type": "component",
-            "sourceCode": "import {\n  ChangeDetectionStrategy,\n  Component,\n  TemplateRef,\n  computed,\n  effect,\n  input,\n  output,\n  signal,\n} from '@angular/core';\nimport { NgTemplateOutlet } from '@angular/common';\n\nimport {\n  DrxSidebarActivePath,\n  DrxSidebarCategory,\n  DrxSidebarFeature,\n  DrxSidebarModule,\n  DrxSidebarSelection,\n} from './drx-sidebar.models';\nimport { HubIconComponent } from '../icons/hub-icon.component';\n\n@Component({\n  selector: 'drx-sidebar',\n  standalone: true,\n  imports: [NgTemplateOutlet, HubIconComponent],\n  templateUrl: './drx-sidebar.html',\n  styleUrl: './drx-sidebar.scss',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  host: {\n    '[class.is-collapsed]': 'collapsed()',\n  },\n})\nexport class DrxSidebarComponent {\n  readonly items = input.required<readonly DrxSidebarModule[]>();\n  readonly currentRoute = input('');\n  readonly collapsed = input(false);\n\n  readonly logoSrc = input('');\n  readonly compactLogoSrc = input('');\n  readonly logoAlt = input('Daruix Hub');\n  readonly logoutLabel = input('Sair');\n\n  /**\n   * Template opcional para renderizar os ícones do consumidor.\n   * Contexto: { $implicit: iconName, label: itemLabel }.\n   */\n  readonly iconTemplate = input<TemplateRef<{ $implicit: string; label: string }> | null>(null);\n\n  readonly brandSelected = output<void>();\n  readonly itemSelected = output<DrxSidebarSelection>();\n  readonly logoutSelected = output<void>();\n\n  readonly expandedModuleId = signal<string | null>(null);\n  readonly expandedCategoryId = signal<string | null>(null);\n  readonly flyoutModuleId = signal<string | null>(null);\n\n  readonly activePath = computed<DrxSidebarActivePath | null>(() =>\n    this.findActivePath(this.items(), this.currentRoute()),\n  );\n\n  readonly activeModuleId = computed(() => this.activePath()?.module.id ?? null);\n\n  readonly activeCategoryId = computed(() => this.activePath()?.category?.id ?? null);\n\n  readonly activeFeatureId = computed(() => this.activePath()?.feature?.id ?? null);\n\n  readonly flyoutModule = computed(() => {\n    const id = this.flyoutModuleId();\n    return this.items().find((module) => module.id === id) ?? null;\n  });\n\n  constructor() {\n    effect(() => {\n      // A leitura dessas entradas faz a árvore ser resincronizada apenas\n      // quando a URL ou o catálogo mudar, sem desfazer cliques do usuário.\n      this.currentRoute();\n      this.items();\n\n      const path = this.activePath();\n\n      this.expandedModuleId.set(path?.module.id ?? null);\n      this.expandedCategoryId.set(path?.category?.id ?? null);\n      this.flyoutModuleId.set(null);\n    });\n\n    effect(() => {\n      if (!this.collapsed()) {\n        this.flyoutModuleId.set(null);\n      }\n    });\n  }\n\n  selectBrand(): void {\n    this.closeFlyout();\n    this.brandSelected.emit();\n  }\n\n  toggleModule(module: DrxSidebarModule): void {\n    if (module.categories.length === 0 && module.route) {\n      this.emitSelection(module, null, null, module.route);\n      return;\n    }\n\n    if (this.collapsed()) {\n      this.flyoutModuleId.update((current) => (current === module.id ? null : module.id));\n\n      this.expandedModuleId.set(module.id);\n      this.expandedCategoryId.set(\n        this.activeModuleId() === module.id ? this.activeCategoryId() : null,\n      );\n      return;\n    }\n\n    const willOpen = this.expandedModuleId() !== module.id;\n    this.expandedModuleId.set(willOpen ? module.id : null);\n\n    this.expandedCategoryId.set(\n      willOpen && this.activeModuleId() === module.id ? this.activeCategoryId() : null,\n    );\n  }\n\n  toggleCategory(module: DrxSidebarModule, category: DrxSidebarCategory): void {\n    this.expandedModuleId.set(module.id);\n    this.expandedCategoryId.update((current) => (current === category.id ? null : category.id));\n  }\n\n  selectFeature(\n    module: DrxSidebarModule,\n    category: DrxSidebarCategory,\n    feature: DrxSidebarFeature,\n  ): void {\n    if (feature.disabled || !feature.route?.trim()) {\n      return;\n    }\n\n    this.closeFlyout();\n\n    window.open(feature.route, '_blank', 'noopener,noreferrer');\n  }\n\n  isModuleExpanded(module: DrxSidebarModule): boolean {\n    return this.expandedModuleId() === module.id;\n  }\n\n  isCategoryExpanded(category: DrxSidebarCategory): boolean {\n    return this.expandedCategoryId() === category.id;\n  }\n\n  isModuleActive(module: DrxSidebarModule): boolean {\n    return this.activeModuleId() === module.id;\n  }\n\n  isFeatureActive(feature: DrxSidebarFeature): boolean {\n    return this.activeFeatureId() === feature.id;\n  }\n\n  openFlyout(module: DrxSidebarModule): void {\n    if (!this.collapsed() || module.categories.length === 0) {\n      return;\n    }\n\n    this.flyoutModuleId.set(module.id);\n    this.expandedModuleId.set(module.id);\n    this.expandedCategoryId.set(\n      this.activeModuleId() === module.id ? this.activeCategoryId() : null,\n    );\n  }\n\n  closeFlyout(): void {\n    this.flyoutModuleId.set(null);\n  }\n\n  trackModule(_: number, module: DrxSidebarModule): string {\n    return module.id;\n  }\n\n  trackCategory(_: number, category: DrxSidebarCategory): string {\n    return category.id;\n  }\n\n  trackFeature(_: number, feature: DrxSidebarFeature): string {\n    return feature.id;\n  }\n\n  private emitSelection(\n    module: DrxSidebarModule,\n    category: DrxSidebarCategory | null,\n    feature: DrxSidebarFeature | null,\n    route: string,\n  ): void {\n    this.closeFlyout();\n    this.itemSelected.emit({ module, category, feature, route });\n  }\n\n  private findActivePath(\n    modules: readonly DrxSidebarModule[],\n    currentRoute: string,\n  ): DrxSidebarActivePath | null {\n    const current = this.normalizeRoute(currentRoute);\n    const candidates: Array<DrxSidebarActivePath & { normalizedRoute: string }> = [];\n\n    for (const module of modules) {\n      if (module.route && this.routeMatches(current, module.route)) {\n        candidates.push({\n          module,\n          category: null,\n          feature: null,\n          normalizedRoute: this.normalizeRoute(module.route),\n        });\n      }\n\n      for (const category of module.categories) {\n        for (const feature of category.features) {\n          if (this.routeMatches(current, feature.route)) {\n            candidates.push({\n              module,\n              category,\n              feature,\n              normalizedRoute: this.normalizeRoute(feature.route),\n            });\n          }\n        }\n      }\n    }\n\n    candidates.sort((left, right) => right.normalizedRoute.length - left.normalizedRoute.length);\n\n    const selected = candidates[0];\n\n    if (!selected) {\n      return null;\n    }\n\n    return {\n      module: selected.module,\n      category: selected.category,\n      feature: selected.feature,\n    };\n  }\n\n  private routeMatches(currentRoute: string, targetRoute: string): boolean {\n    const target = this.normalizeRoute(targetRoute);\n\n    return currentRoute === target || currentRoute.startsWith(`${target}/`);\n  }\n\n  private normalizeRoute(route: string): string {\n    if (!route) {\n      return '/';\n    }\n\n    const cleanRoute = route.split('?')[0].split('#')[0].replace(/\\/+$/, '');\n\n    return cleanRoute || '/';\n  }\n}\n",
+            "sourceCode": "import {\n  ChangeDetectionStrategy,\n  Component,\n  TemplateRef,\n  computed,\n  effect,\n  input,\n  output,\n  signal,\n} from '@angular/core';\nimport { NgTemplateOutlet } from '@angular/common';\n\nimport {\n  DrxSidebarActivePath,\n  DrxSidebarCategory,\n  DrxSidebarFeature,\n  DrxSidebarModule,\n  DrxSidebarSelection,\n} from './drx-sidebar.models';\nimport { HubIconComponent } from '../icons/hub-icon.component';\n\n@Component({\n  selector: 'drx-sidebar',\n  standalone: true,\n  imports: [NgTemplateOutlet, HubIconComponent],\n  templateUrl: './drx-sidebar.html',\n  styleUrl: './drx-sidebar.scss',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  host: {\n    '[class.is-collapsed]': 'collapsed()',\n  },\n})\nexport class DrxSidebarComponent {\n  readonly items = input.required<readonly DrxSidebarModule[]>();\n  readonly currentRoute = input('');\n  readonly collapsed = input(false);\n\n  readonly logoSrc = input('');\n  readonly compactLogoSrc = input('');\n  readonly logoAlt = input('Daruix Hub');\n  /** @deprecated O logout agora pertence ao menu do header. Mantido por compatibilidade. */\n  readonly logoutLabel = input('Sair');\n\n  /**\n   * Template opcional para renderizar os ícones do consumidor.\n   * Contexto: { $implicit: iconName, label: itemLabel }.\n   */\n  readonly iconTemplate = input<TemplateRef<{ $implicit: string; label: string }> | null>(null);\n\n  readonly brandSelected = output<void>();\n  readonly itemSelected = output<DrxSidebarSelection>();\n  /** @deprecated O logout agora pertence ao menu do header. Mantido por compatibilidade. */\n  readonly logoutSelected = output<void>();\n\n  readonly expandedModuleId = signal<string | null>(null);\n  readonly expandedCategoryId = signal<string | null>(null);\n  readonly flyoutModuleId = signal<string | null>(null);\n\n  readonly activePath = computed<DrxSidebarActivePath | null>(() =>\n    this.findActivePath(this.items(), this.currentRoute()),\n  );\n\n  readonly activeModuleId = computed(() => this.activePath()?.module.id ?? null);\n\n  readonly activeCategoryId = computed(() => this.activePath()?.category?.id ?? null);\n\n  readonly activeFeatureId = computed(() => this.activePath()?.feature?.id ?? null);\n\n  readonly flyoutModule = computed(() => {\n    const id = this.flyoutModuleId();\n    return this.items().find((module) => module.id === id) ?? null;\n  });\n\n  constructor() {\n    effect(() => {\n      // A leitura dessas entradas faz a árvore ser resincronizada apenas\n      // quando a URL ou o catálogo mudar, sem desfazer cliques do usuário.\n      this.currentRoute();\n      this.items();\n\n      const path = this.activePath();\n\n      this.expandedModuleId.set(path?.module.id ?? null);\n      this.expandedCategoryId.set(path?.category?.id ?? null);\n      this.flyoutModuleId.set(null);\n    });\n\n    effect(() => {\n      if (!this.collapsed()) {\n        this.flyoutModuleId.set(null);\n      }\n    });\n  }\n\n  selectBrand(): void {\n    this.closeFlyout();\n    this.brandSelected.emit();\n  }\n\n  toggleModule(module: DrxSidebarModule): void {\n    if (module.categories.length === 0 && module.route) {\n      this.emitSelection(module, null, null, module.route);\n      return;\n    }\n\n    if (this.collapsed()) {\n      this.flyoutModuleId.update((current) => (current === module.id ? null : module.id));\n\n      this.expandedModuleId.set(module.id);\n      this.expandedCategoryId.set(\n        this.activeModuleId() === module.id ? this.activeCategoryId() : null,\n      );\n      return;\n    }\n\n    const willOpen = this.expandedModuleId() !== module.id;\n    this.expandedModuleId.set(willOpen ? module.id : null);\n\n    this.expandedCategoryId.set(\n      willOpen && this.activeModuleId() === module.id ? this.activeCategoryId() : null,\n    );\n  }\n\n  toggleCategory(module: DrxSidebarModule, category: DrxSidebarCategory): void {\n    this.expandedModuleId.set(module.id);\n    this.expandedCategoryId.update((current) => (current === category.id ? null : category.id));\n  }\n\n  selectFeature(\n    module: DrxSidebarModule,\n    category: DrxSidebarCategory,\n    feature: DrxSidebarFeature,\n  ): void {\n    if (feature.disabled || !feature.route?.trim()) {\n      return;\n    }\n\n    this.closeFlyout();\n\n    window.open(feature.route, '_blank', 'noopener,noreferrer');\n  }\n\n  isModuleExpanded(module: DrxSidebarModule): boolean {\n    return this.expandedModuleId() === module.id;\n  }\n\n  isCategoryExpanded(category: DrxSidebarCategory): boolean {\n    return this.expandedCategoryId() === category.id;\n  }\n\n  isModuleActive(module: DrxSidebarModule): boolean {\n    return this.activeModuleId() === module.id;\n  }\n\n  isFeatureActive(feature: DrxSidebarFeature): boolean {\n    return this.activeFeatureId() === feature.id;\n  }\n\n  openFlyout(module: DrxSidebarModule): void {\n    if (!this.collapsed() || module.categories.length === 0) {\n      return;\n    }\n\n    this.flyoutModuleId.set(module.id);\n    this.expandedModuleId.set(module.id);\n    this.expandedCategoryId.set(\n      this.activeModuleId() === module.id ? this.activeCategoryId() : null,\n    );\n  }\n\n  closeFlyout(): void {\n    this.flyoutModuleId.set(null);\n  }\n\n  trackModule(_: number, module: DrxSidebarModule): string {\n    return module.id;\n  }\n\n  trackCategory(_: number, category: DrxSidebarCategory): string {\n    return category.id;\n  }\n\n  trackFeature(_: number, feature: DrxSidebarFeature): string {\n    return feature.id;\n  }\n\n  private emitSelection(\n    module: DrxSidebarModule,\n    category: DrxSidebarCategory | null,\n    feature: DrxSidebarFeature | null,\n    route: string,\n  ): void {\n    this.closeFlyout();\n    this.itemSelected.emit({ module, category, feature, route });\n  }\n\n  private findActivePath(\n    modules: readonly DrxSidebarModule[],\n    currentRoute: string,\n  ): DrxSidebarActivePath | null {\n    const current = this.normalizeRoute(currentRoute);\n    const candidates: Array<DrxSidebarActivePath & { normalizedRoute: string }> = [];\n\n    for (const module of modules) {\n      if (module.route && this.routeMatches(current, module.route)) {\n        candidates.push({\n          module,\n          category: null,\n          feature: null,\n          normalizedRoute: this.normalizeRoute(module.route),\n        });\n      }\n\n      for (const category of module.categories) {\n        for (const feature of category.features) {\n          if (this.routeMatches(current, feature.route)) {\n            candidates.push({\n              module,\n              category,\n              feature,\n              normalizedRoute: this.normalizeRoute(feature.route),\n            });\n          }\n        }\n      }\n    }\n\n    candidates.sort((left, right) => right.normalizedRoute.length - left.normalizedRoute.length);\n\n    const selected = candidates[0];\n\n    if (!selected) {\n      return null;\n    }\n\n    return {\n      module: selected.module,\n      category: selected.category,\n      feature: selected.feature,\n    };\n  }\n\n  private routeMatches(currentRoute: string, targetRoute: string): boolean {\n    const target = this.normalizeRoute(targetRoute);\n\n    return currentRoute === target || currentRoute.startsWith(`${target}/`);\n  }\n\n  private normalizeRoute(route: string): string {\n    if (!route) {\n      return '/';\n    }\n\n    const cleanRoute = route.split('?')[0].split('#')[0].replace(/\\/+$/, '');\n\n    return cleanRoute || '/';\n  }\n}\n",
             "styleUrl": "./drx-sidebar.scss",
             "assetsDirs": [],
             "styleUrlsData": "",
@@ -12372,10 +12396,10 @@
                 "deprecated": false,
                 "deprecationMessage": "",
                 "args": [],
-                "line": 70
+                "line": 72
             },
             "extends": [],
-            "templateData": "<aside\n  class=\"drx-sidebar\"\n  [class.is-collapsed]=\"collapsed()\"\n  (mouseleave)=\"closeFlyout()\"\n>\n  <header class=\"drx-sidebar__header\">\n    <button\n      type=\"button\"\n      class=\"drx-sidebar__brand\"\n      aria-label=\"Ir para o início\"\n      (click)=\"selectBrand()\"\n    >\n      @if (!collapsed() && logoSrc()) {\n        <img [src]=\"logoSrc()\" [alt]=\"logoAlt()\" />\n      } @else if (compactLogoSrc()) {\n        <img [src]=\"compactLogoSrc()\" [alt]=\"logoAlt()\" />\n      }\n    </button>\n  </header>\n\n  <nav class=\"drx-sidebar__navigation\" aria-label=\"Menu principal\">\n    <ul class=\"drx-sidebar__modules\">\n      @for (module of items(); track trackModule($index, module)) {\n        <li\n          class=\"drx-sidebar__module\"\n          [class.is-expanded]=\"isModuleExpanded(module)\"\n        >\n          <button\n            type=\"button\"\n            class=\"drx-sidebar__module-button\"\n            [class.is-active]=\"isModuleActive(module)\"\n            [attr.aria-expanded]=\"\n              module.categories.length > 0\n                ? isModuleExpanded(module)\n                : null\n            \"\n            (click)=\"toggleModule(module)\"\n            (mouseenter)=\"openFlyout(module)\"\n          >\n            <span class=\"drx-sidebar__module-icon\" aria-hidden=\"true\">\n              @if (iconTemplate(); as template) {\n                <ng-container\n                  [ngTemplateOutlet]=\"template\"\n                  [ngTemplateOutletContext]=\"{\n                    $implicit: module.icon,\n                    label: module.label\n                  }\"\n                />\n              } @else {\n                <app-hub-icon [name]=\"module.icon\" />\n              }\n            </span>\n\n            @if (!collapsed()) {\n              <span class=\"drx-sidebar__module-label gothic-ss\">\n                {{ module.label }}\n              </span>\n\n              @if (module.categories.length > 0) {\n                <span class=\"drx-sidebar__chevron\" aria-hidden=\"true\">\n                  <app-hub-icon name=\"chevron-down\" />\n                </span>\n              }\n            }\n          </button>\n\n          @if (\n            !collapsed() &&\n            module.categories.length > 0 &&\n            isModuleExpanded(module)\n            ) {\n            <ng-container\n              [ngTemplateOutlet]=\"categoryTree\"\n              [ngTemplateOutletContext]=\"{ $implicit: module }\"\n            />\n          }\n        </li>\n      }\n    </ul>\n  </nav>\n\n  <footer class=\"drx-sidebar__footer\">\n    <button\n      type=\"button\"\n      class=\"drx-sidebar__logout\"\n      (click)=\"logoutSelected.emit()\"\n    >\n      <span class=\"drx-sidebar__logout-icon \" aria-hidden=\"true\">\n        @if (iconTemplate(); as template) {\n          <ng-container\n            [ngTemplateOutlet]=\"template\"\n            [ngTemplateOutletContext]=\"{\n              $implicit: 'log-out',\n              label: logoutLabel()\n            }\"\n          />\n        } @else {\n          <app-hub-icon name=\"log-out\" />\n        }\n      </span>\n\n      @if (!collapsed()) {\n        <span class=\"drx-button--font-gothic bolder-font\">{{ logoutLabel() }}</span>\n      }\n    </button>\n  </footer>\n\n  @if (collapsed() && flyoutModule(); as module) {\n    <section\n      class=\"drx-sidebar__flyout\"\n      [attr.aria-label]=\"module.label\"\n      (mouseenter)=\"openFlyout(module)\"\n    >\n      <strong class=\"drx-sidebar__flyout-title\">{{ module.label }}</strong>\n\n      <ng-container\n        [ngTemplateOutlet]=\"categoryTree\"\n        [ngTemplateOutletContext]=\"{ $implicit: module }\"\n      />\n    </section>\n  }\n</aside>\n\n<ng-template #categoryTree let-module>\n  <ul class=\"drx-sidebar__categories\">\n    @for (\n      category of module.categories;\n      track trackCategory($index, category)\n      ) {\n      <li\n        class=\"drx-sidebar__category\"\n        [class.is-expanded]=\"isCategoryExpanded(category)\"\n      >\n        <button\n          type=\"button\"\n          class=\"drx-sidebar__category-button\"\n          [attr.aria-expanded]=\"isCategoryExpanded(category)\"\n          (click)=\"toggleCategory(module, category)\"\n        >\n          <span class=\"drx-sidebar__category-content\">\n            @if (category.icon) {\n              <span class=\"drx-sidebar__category-icon\" aria-hidden=\"true\">\n                @if (iconTemplate(); as template) {\n                  <ng-container\n                    [ngTemplateOutlet]=\"template\"\n                    [ngTemplateOutletContext]=\"{\n                      $implicit: category.icon,\n                      label: category.label\n                    }\"\n                  />\n                } @else {\n                  <app-hub-icon [name]=\"category.icon\" />\n                }\n              </span>\n            }\n\n            <span class=\"drx-sidebar__category-label drx-button--font-quicksand\">\n              {{ category.label }}\n            </span>\n          </span>\n\n          <span class=\"drx-sidebar__category-chevron\" aria-hidden=\"true\">\n            <app-hub-icon name=\"chevron-down\" />\n          </span>\n        </button>\n\n        @if (isCategoryExpanded(category)) {\n          <ul class=\"drx-sidebar__features\">\n            @for (\n              feature of category.features;\n              track trackFeature($index, feature)\n              ) {\n              <li>\n                <button\n                  type=\"button\"\n                  class=\"drx-sidebar__feature-button\"\n                  [class.is-active]=\"isFeatureActive(feature)\"\n                  [disabled]=\"feature.disabled\"\n                  [attr.aria-current]=\"\n                    isFeatureActive(feature) ? 'page' : null\n                  \"\n                  (click)=\"selectFeature(module, category, feature)\"\n                >\n                  @if (feature.icon) {\n                    <span class=\"drx-sidebar__feature-icon\" aria-hidden=\"true\">\n                      @if (iconTemplate(); as template) {\n                        <ng-container\n                          [ngTemplateOutlet]=\"template\"\n                          [ngTemplateOutletContext]=\"{\n                            $implicit: feature.icon,\n                            label: feature.label\n                          }\"\n                        />\n                      } @else {\n                        <app-hub-icon [name]=\"feature.icon\" />\n                      }\n                    </span>\n                  }\n\n                  <span class=\"drx-sidebar__feature-label drx-button--font-quicksand\">\n                    {{ feature.label }}\n                  </span>\n                </button>\n              </li>\n            }\n          </ul>\n        }\n      </li>\n    }\n  </ul>\n</ng-template>\n"
+            "templateData": "<aside\n  class=\"drx-sidebar\"\n  [class.is-collapsed]=\"collapsed()\"\n  (mouseleave)=\"closeFlyout()\"\n>\n  <header class=\"drx-sidebar__header\">\n    <button\n      type=\"button\"\n      class=\"drx-sidebar__brand\"\n      aria-label=\"Ir para o início\"\n      (click)=\"selectBrand()\"\n    >\n      @if (!collapsed() && logoSrc()) {\n        <img [src]=\"logoSrc()\" [alt]=\"logoAlt()\" />\n      } @else if (compactLogoSrc()) {\n        <img [src]=\"compactLogoSrc()\" [alt]=\"logoAlt()\" />\n      }\n    </button>\n  </header>\n\n  <nav class=\"drx-sidebar__navigation\" aria-label=\"Menu principal\">\n    <ul class=\"drx-sidebar__modules\">\n      @for (module of items(); track trackModule($index, module)) {\n        <li\n          class=\"drx-sidebar__module\"\n          [class.is-expanded]=\"isModuleExpanded(module)\"\n        >\n          <button\n            type=\"button\"\n            class=\"drx-sidebar__module-button\"\n            [class.is-active]=\"isModuleActive(module)\"\n            [attr.aria-expanded]=\"\n              module.categories.length > 0\n                ? isModuleExpanded(module)\n                : null\n            \"\n            (click)=\"toggleModule(module)\"\n            (mouseenter)=\"openFlyout(module)\"\n          >\n            <span class=\"drx-sidebar__module-icon\" aria-hidden=\"true\">\n              @if (iconTemplate(); as template) {\n                <ng-container\n                  [ngTemplateOutlet]=\"template\"\n                  [ngTemplateOutletContext]=\"{\n                    $implicit: module.icon,\n                    label: module.label\n                  }\"\n                />\n              } @else {\n                <app-hub-icon [name]=\"module.icon\" />\n              }\n            </span>\n\n            @if (!collapsed()) {\n              <span class=\"drx-sidebar__module-label gothic-ss\">\n                {{ module.label }}\n              </span>\n\n              @if (module.categories.length > 0) {\n                <span class=\"drx-sidebar__chevron\" aria-hidden=\"true\">\n                  <app-hub-icon name=\"chevron-down\" />\n                </span>\n              }\n            }\n          </button>\n\n          @if (\n            !collapsed() &&\n            module.categories.length > 0 &&\n            isModuleExpanded(module)\n            ) {\n            <ng-container\n              [ngTemplateOutlet]=\"categoryTree\"\n              [ngTemplateOutletContext]=\"{ $implicit: module }\"\n            />\n          }\n        </li>\n      }\n    </ul>\n  </nav>\n\n  @if (collapsed() && flyoutModule(); as module) {\n    <section\n      class=\"drx-sidebar__flyout\"\n      [attr.aria-label]=\"module.label\"\n      (mouseenter)=\"openFlyout(module)\"\n    >\n      <strong class=\"drx-sidebar__flyout-title\">{{ module.label }}</strong>\n\n      <ng-container\n        [ngTemplateOutlet]=\"categoryTree\"\n        [ngTemplateOutletContext]=\"{ $implicit: module }\"\n      />\n    </section>\n  }\n</aside>\n\n<ng-template #categoryTree let-module>\n  <ul class=\"drx-sidebar__categories\">\n    @for (\n      category of module.categories;\n      track trackCategory($index, category)\n      ) {\n      <li\n        class=\"drx-sidebar__category\"\n        [class.is-expanded]=\"isCategoryExpanded(category)\"\n      >\n        <button\n          type=\"button\"\n          class=\"drx-sidebar__category-button\"\n          [attr.aria-expanded]=\"isCategoryExpanded(category)\"\n          (click)=\"toggleCategory(module, category)\"\n        >\n          <span class=\"drx-sidebar__category-content\">\n            @if (category.icon) {\n              <span class=\"drx-sidebar__category-icon\" aria-hidden=\"true\">\n                @if (iconTemplate(); as template) {\n                  <ng-container\n                    [ngTemplateOutlet]=\"template\"\n                    [ngTemplateOutletContext]=\"{\n                      $implicit: category.icon,\n                      label: category.label\n                    }\"\n                  />\n                } @else {\n                  <app-hub-icon [name]=\"category.icon\" />\n                }\n              </span>\n            }\n\n            <span class=\"drx-sidebar__category-label drx-button--font-quicksand\">\n              {{ category.label }}\n            </span>\n          </span>\n\n          <span class=\"drx-sidebar__category-chevron\" aria-hidden=\"true\">\n            <app-hub-icon name=\"chevron-down\" />\n          </span>\n        </button>\n\n        @if (isCategoryExpanded(category)) {\n          <ul class=\"drx-sidebar__features\">\n            @for (\n              feature of category.features;\n              track trackFeature($index, feature)\n              ) {\n              <li>\n                <button\n                  type=\"button\"\n                  class=\"drx-sidebar__feature-button\"\n                  [class.is-active]=\"isFeatureActive(feature)\"\n                  [disabled]=\"feature.disabled\"\n                  [attr.aria-current]=\"\n                    isFeatureActive(feature) ? 'page' : null\n                  \"\n                  (click)=\"selectFeature(module, category, feature)\"\n                >\n                  @if (feature.icon) {\n                    <span class=\"drx-sidebar__feature-icon\" aria-hidden=\"true\">\n                      @if (iconTemplate(); as template) {\n                        <ng-container\n                          [ngTemplateOutlet]=\"template\"\n                          [ngTemplateOutletContext]=\"{\n                            $implicit: feature.icon,\n                            label: feature.label\n                          }\"\n                        />\n                      } @else {\n                        <app-hub-icon [name]=\"feature.icon\" />\n                      }\n                    </span>\n                  }\n\n                  <span class=\"drx-sidebar__feature-label drx-button--font-quicksand\">\n                    {{ feature.label }}\n                  </span>\n                </button>\n              </li>\n            }\n          </ul>\n        }\n      </li>\n    }\n  </ul>\n</ng-template>\n"
         },
         {
             "name": "DrxSidenavComponent",
@@ -14723,16 +14747,6 @@
                 "name": "Default",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/ui/src/lib/badge/badge.stories.ts",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Story",
-                "defaultValue": "{}"
-            },
-            {
-                "name": "Default",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/ui/src/lib/calendar/calendar.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
@@ -14743,7 +14757,7 @@
                 "name": "Default",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
+                "file": "projects/ui/src/lib/badge/badge.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Story",
@@ -14754,6 +14768,16 @@
                 "ctype": "miscellaneous",
                 "subtype": "variable",
                 "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{}"
+            },
+            {
+                "name": "Default",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Story",
@@ -15157,21 +15181,21 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/ui/src/lib/badge/badge.stories.ts",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Meta<DrxBadgeComponent>",
-                "defaultValue": "{\n  title: 'Components/Badge',\n  component: DrxBadgeComponent,\n  tags: ['autodocs'],\n  parameters: {\n    docs: {\n      description: {\n        component: 'Indicador compacto de estado, categoria ou contexto.',\n      },\n    },\n  },\n  argTypes: {\n    label: { control: 'text' },\n    tone: {\n      control: 'select',\n      options: ['neutral', 'info', 'warning', 'success', 'danger', 'purple'],\n    },\n    size: {\n      control: 'select',\n      options: ['small', 'medium'],\n    },\n    icon: { control: 'text' },\n  },\n  args: {\n    label: 'Rascunho',\n    tone: 'neutral',\n    size: 'small',\n    icon: null,\n  },\n}"
-            },
-            {
-                "name": "meta",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/ui/src/lib/calendar/calendar.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Meta<CalendarStoryArgs>",
                 "defaultValue": "{\n  title: 'Components/Calendar',\n  component: DrxCalendarComponent,\n  tags: ['autodocs'],\n  argTypes: {\n    value: { control: 'text' },\n    label: { control: 'text' },\n    hint: { control: 'text' },\n    placeholder: { control: 'text' },\n    disabled: { control: 'boolean' },\n    readonly: { control: 'boolean' },\n    required: { control: 'boolean' },\n    invalid: { control: 'boolean' },\n    minDate: { control: 'text' },\n    maxDate: { control: 'text' },\n    errors: { control: 'object' },\n    valueChange: { action: 'valueChange' },\n    touch: { action: 'touch' },\n  },\n  args: {\n    value: '2026-09-02',\n    label: 'Data de referência',\n    hint: 'Informe a data do orçamento.',\n    placeholder: 'dd/mm/aaaa',\n    disabled: false,\n    readonly: false,\n    required: false,\n    invalid: false,\n    minDate: null,\n    maxDate: null,\n    errors: [],\n    valueChange: fn(),\n    touch: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"width: min(100%, 360px);\">\n        <drx-calendar\n          [value]=\"value\"\n          [label]=\"label\"\n          [hint]=\"hint\"\n          [placeholder]=\"placeholder\"\n          [disabled]=\"disabled\"\n          [readonly]=\"readonly\"\n          [required]=\"required\"\n          [invalid]=\"invalid\"\n          [minDate]=\"minDate\"\n          [maxDate]=\"maxDate\"\n          [errors]=\"errors\"\n          (valueChange)=\"valueChange($event)\"\n          (touch)=\"touch()\"\n        />\n      </div>\n    `,\n  }),\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/ui/src/lib/badge/badge.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<DrxBadgeComponent>",
+                "defaultValue": "{\n  title: 'Components/Badge',\n  component: DrxBadgeComponent,\n  tags: ['autodocs'],\n  parameters: {\n    docs: {\n      description: {\n        component: 'Indicador compacto de estado, categoria ou contexto.',\n      },\n    },\n  },\n  argTypes: {\n    label: { control: 'text' },\n    tone: {\n      control: 'select',\n      options: ['neutral', 'info', 'warning', 'success', 'danger', 'purple'],\n    },\n    size: {\n      control: 'select',\n      options: ['small', 'medium'],\n    },\n    icon: { control: 'text' },\n  },\n  args: {\n    label: 'Rascunho',\n    tone: 'neutral',\n    size: 'small',\n    icon: null,\n  },\n}"
             },
             {
                 "name": "meta",
@@ -15187,21 +15211,21 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Meta<CardListStoryArgs>",
-                "defaultValue": "{\n  title: 'Components/Card List',\n  component: CardListComponent,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [CardListComponent, CardListItemComponent],\n    }),\n  ],\n  argTypes: {\n    entries: { control: 'object' },\n    favoriteEnabled: { control: 'boolean' },\n    itemClick: { action: 'itemClick' },\n    favoriteChange: { action: 'favoriteChange' },\n  },\n  args: {\n    entries,\n    favoriteEnabled: true,\n    itemClick: fn(),\n    favoriteChange: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"width: min(100%, 620px); padding: 10px; border: 1px solid #e0e4eb; border-radius: 10px; background: #fff;\">\n        <drx-card-list>\n          @for (entry of entries; track entry.id) {\n            <drx-card-list-item\n              [label]=\"entry.label\"\n              [clickable]=\"true\"\n              [showArrow]=\"true\"\n              [favoriteEnabled]=\"favoriteEnabled\"\n              [favorite]=\"entry.favorite ?? false\"\n              [disabled]=\"entry.disabled ?? false\"\n              (itemClick)=\"itemClick(entry)\"\n              (favoriteChange)=\"favoriteChange({ entry: entry, favorite: $event })\"\n            />\n          }\n        </drx-card-list>\n      </div>\n    `,\n  }),\n}"
-            },
-            {
-                "name": "meta",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Meta<CardListItemStoryArgs>",
                 "defaultValue": "{\n  title: 'Components/Card List Item',\n  component: CardListItemComponent,\n  tags: ['autodocs'],\n  argTypes: {\n    label: { control: 'text' },\n    clickable: { control: 'boolean' },\n    showArrow: { control: 'boolean' },\n    favoriteEnabled: { control: 'boolean' },\n    favorite: { control: 'boolean' },\n    disabled: { control: 'boolean' },\n    itemClick: { action: 'itemClick' },\n    favoriteChange: { action: 'favoriteChange' },\n  },\n  args: {\n    label: 'Composição de Serviços',\n    clickable: true,\n    showArrow: true,\n    favoriteEnabled: true,\n    favorite: false,\n    disabled: false,\n    itemClick: fn(),\n    favoriteChange: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"width: min(100%, 560px); padding: 8px; border: 1px solid #e2e6ec; border-radius: 8px; background: #fff;\">\n        <drx-card-list-item\n          [label]=\"label\"\n          [clickable]=\"clickable\"\n          [showArrow]=\"showArrow\"\n          [favoriteEnabled]=\"favoriteEnabled\"\n          [favorite]=\"favorite\"\n          [disabled]=\"disabled\"\n          (itemClick)=\"itemClick()\"\n          (favoriteChange)=\"favoriteChange($event)\"\n        />\n      </div>\n    `,\n  }),\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<CardListStoryArgs>",
+                "defaultValue": "{\n  title: 'Components/Card List',\n  component: CardListComponent,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [CardListComponent, CardListItemComponent],\n    }),\n  ],\n  argTypes: {\n    entries: { control: 'object' },\n    favoriteEnabled: { control: 'boolean' },\n    itemClick: { action: 'itemClick' },\n    favoriteChange: { action: 'favoriteChange' },\n  },\n  args: {\n    entries,\n    favoriteEnabled: true,\n    itemClick: fn(),\n    favoriteChange: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"width: min(100%, 620px); padding: 10px; border: 1px solid #e0e4eb; border-radius: 10px; background: #fff;\">\n        <drx-card-list>\n          @for (entry of entries; track entry.id) {\n            <drx-card-list-item\n              [label]=\"entry.label\"\n              [clickable]=\"true\"\n              [showArrow]=\"true\"\n              [favoriteEnabled]=\"favoriteEnabled\"\n              [favorite]=\"entry.favorite ?? false\"\n              [disabled]=\"entry.disabled ?? false\"\n              (itemClick)=\"itemClick(entry)\"\n              (favoriteChange)=\"favoriteChange({ entry: entry, favorite: $event })\"\n            />\n          }\n        </drx-card-list>\n      </div>\n    `,\n  }),\n}"
             },
             {
                 "name": "meta",
@@ -15231,7 +15255,7 @@
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Meta<SidebarStoryArgs>",
-                "defaultValue": "{\n  title: 'Components/Drx Sidebar',\n  component: DrxSidebarComponent,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'fullscreen',\n    docs: {\n      description: {\n        component:\n          'Navegação em três níveis: módulo, categoria e feature. A rota atual mantém aberto somente o caminho relacionado.',\n      },\n    },\n  },\n  argTypes: {\n    items: { control: 'object' },\n    currentRoute: { control: 'text' },\n    collapsed: { control: 'boolean' },\n    logoSrc: { control: 'text' },\n    compactLogoSrc: { control: 'text' },\n    logoAlt: { control: 'text' },\n    logoutLabel: { control: 'text' },\n    brandSelected: { action: 'brandSelected' },\n    itemSelected: { action: 'itemSelected' },\n    logoutSelected: { action: 'logoutSelected' },\n  },\n  args: {\n    items,\n    currentRoute: '/hub/obras/planilha-orcamentos/15?tab=itens',\n    collapsed: false,\n    logoSrc: '/logo_horz_hub_wt.png',\n    compactLogoSrc: '/D_solo.png',\n    logoAlt: 'Daruix Hub',\n    logoutLabel: 'Sair',\n    brandSelected: fn(),\n    itemSelected: fn(),\n    logoutSelected: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"height: 760px; min-width: 340px; background: #f5f7fa; overflow: hidden;\">\n        <drx-sidebar\n          [items]=\"items\"\n          [currentRoute]=\"currentRoute\"\n          [collapsed]=\"collapsed\"\n          [logoSrc]=\"logoSrc\"\n          [compactLogoSrc]=\"compactLogoSrc\"\n          [logoAlt]=\"logoAlt\"\n          [logoutLabel]=\"logoutLabel\"\n          (brandSelected)=\"brandSelected()\"\n          (itemSelected)=\"itemSelected($event)\"\n          (logoutSelected)=\"logoutSelected()\"\n        />\n      </div>\n    `,\n  }),\n}"
+                "defaultValue": "{\n  title: 'Components/Drx Sidebar',\n  component: DrxSidebarComponent,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'fullscreen',\n    docs: {\n      description: {\n        component:\n          'Navegação em três níveis: módulo, categoria e feature. A rota atual mantém aberto somente o caminho relacionado.',\n      },\n    },\n  },\n  argTypes: {\n    items: { control: 'object' },\n    currentRoute: { control: 'text' },\n    collapsed: { control: 'boolean' },\n    logoSrc: { control: 'text' },\n    compactLogoSrc: { control: 'text' },\n    logoAlt: { control: 'text' },\n    brandSelected: { action: 'brandSelected' },\n    itemSelected: { action: 'itemSelected' },\n  },\n  args: {\n    items,\n    currentRoute: '/hub/obras/planilha-orcamentos/15?tab=itens',\n    collapsed: false,\n    logoSrc: '/logo_horz_hub_wt.png',\n    compactLogoSrc: '/D_solo.png',\n    logoAlt: 'Daruix Hub',\n    brandSelected: fn(),\n    itemSelected: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"height: 760px; min-width: 340px; background: #f5f7fa; overflow: hidden;\">\n        <drx-sidebar\n          [items]=\"items\"\n          [currentRoute]=\"currentRoute\"\n          [collapsed]=\"collapsed\"\n          [logoSrc]=\"logoSrc\"\n          [compactLogoSrc]=\"compactLogoSrc\"\n          [logoAlt]=\"logoAlt\"\n          (brandSelected)=\"brandSelected()\"\n          (itemSelected)=\"itemSelected($event)\"\n        />\n      </div>\n    `,\n  }),\n}"
             },
             {
                 "name": "meta",
@@ -16750,8 +16774,8 @@
                 "name": "Story",
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
-                "rawtype": "StoryObj<DrxBadgeComponent>",
-                "file": "projects/ui/src/lib/badge/badge.stories.ts",
+                "rawtype": "StoryObj<CalendarStoryArgs>",
+                "file": "projects/ui/src/lib/calendar/calendar.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "description": "",
@@ -16761,8 +16785,8 @@
                 "name": "Story",
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
-                "rawtype": "StoryObj<CalendarStoryArgs>",
-                "file": "projects/ui/src/lib/calendar/calendar.stories.ts",
+                "rawtype": "StoryObj<DrxBadgeComponent>",
+                "file": "projects/ui/src/lib/badge/badge.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "description": "",
@@ -16783,8 +16807,8 @@
                 "name": "Story",
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
-                "rawtype": "StoryObj<CardListStoryArgs>",
-                "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
+                "rawtype": "StoryObj<CardListItemStoryArgs>",
+                "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "description": "",
@@ -16794,8 +16818,8 @@
                 "name": "Story",
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
-                "rawtype": "StoryObj<CardListItemStoryArgs>",
-                "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
+                "rawtype": "StoryObj<CardListStoryArgs>",
+                "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "description": "",
@@ -17096,7 +17120,7 @@
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "Meta<SidebarStoryArgs>",
-                    "defaultValue": "{\n  title: 'Components/Drx Sidebar',\n  component: DrxSidebarComponent,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'fullscreen',\n    docs: {\n      description: {\n        component:\n          'Navegação em três níveis: módulo, categoria e feature. A rota atual mantém aberto somente o caminho relacionado.',\n      },\n    },\n  },\n  argTypes: {\n    items: { control: 'object' },\n    currentRoute: { control: 'text' },\n    collapsed: { control: 'boolean' },\n    logoSrc: { control: 'text' },\n    compactLogoSrc: { control: 'text' },\n    logoAlt: { control: 'text' },\n    logoutLabel: { control: 'text' },\n    brandSelected: { action: 'brandSelected' },\n    itemSelected: { action: 'itemSelected' },\n    logoutSelected: { action: 'logoutSelected' },\n  },\n  args: {\n    items,\n    currentRoute: '/hub/obras/planilha-orcamentos/15?tab=itens',\n    collapsed: false,\n    logoSrc: '/logo_horz_hub_wt.png',\n    compactLogoSrc: '/D_solo.png',\n    logoAlt: 'Daruix Hub',\n    logoutLabel: 'Sair',\n    brandSelected: fn(),\n    itemSelected: fn(),\n    logoutSelected: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"height: 760px; min-width: 340px; background: #f5f7fa; overflow: hidden;\">\n        <drx-sidebar\n          [items]=\"items\"\n          [currentRoute]=\"currentRoute\"\n          [collapsed]=\"collapsed\"\n          [logoSrc]=\"logoSrc\"\n          [compactLogoSrc]=\"compactLogoSrc\"\n          [logoAlt]=\"logoAlt\"\n          [logoutLabel]=\"logoutLabel\"\n          (brandSelected)=\"brandSelected()\"\n          (itemSelected)=\"itemSelected($event)\"\n          (logoutSelected)=\"logoutSelected()\"\n        />\n      </div>\n    `,\n  }),\n}"
+                    "defaultValue": "{\n  title: 'Components/Drx Sidebar',\n  component: DrxSidebarComponent,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'fullscreen',\n    docs: {\n      description: {\n        component:\n          'Navegação em três níveis: módulo, categoria e feature. A rota atual mantém aberto somente o caminho relacionado.',\n      },\n    },\n  },\n  argTypes: {\n    items: { control: 'object' },\n    currentRoute: { control: 'text' },\n    collapsed: { control: 'boolean' },\n    logoSrc: { control: 'text' },\n    compactLogoSrc: { control: 'text' },\n    logoAlt: { control: 'text' },\n    brandSelected: { action: 'brandSelected' },\n    itemSelected: { action: 'itemSelected' },\n  },\n  args: {\n    items,\n    currentRoute: '/hub/obras/planilha-orcamentos/15?tab=itens',\n    collapsed: false,\n    logoSrc: '/logo_horz_hub_wt.png',\n    compactLogoSrc: '/D_solo.png',\n    logoAlt: 'Daruix Hub',\n    brandSelected: fn(),\n    itemSelected: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"height: 760px; min-width: 340px; background: #f5f7fa; overflow: hidden;\">\n        <drx-sidebar\n          [items]=\"items\"\n          [currentRoute]=\"currentRoute\"\n          [collapsed]=\"collapsed\"\n          [logoSrc]=\"logoSrc\"\n          [compactLogoSrc]=\"compactLogoSrc\"\n          [logoAlt]=\"logoAlt\"\n          (brandSelected)=\"brandSelected()\"\n          (itemSelected)=\"itemSelected($event)\"\n        />\n      </div>\n    `,\n  }),\n}"
                 },
                 {
                     "name": "ModuleWithoutCategories",
@@ -17523,48 +17547,6 @@
                     "defaultValue": "{\n  args: {\n    nome: 'Financeiro',\n    icone: 'financeiro',\n    rota: '/financeiro',\n    color: '#16A34A',\n    children: [],\n    textFooter: 'Abrir Financeiro',\n  },\n}"
                 }
             ],
-            "projects/ui/src/lib/badge/badge.stories.ts": [
-                {
-                    "name": "Default",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/ui/src/lib/badge/badge.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "Story",
-                    "defaultValue": "{}"
-                },
-                {
-                    "name": "meta",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/ui/src/lib/badge/badge.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "Meta<DrxBadgeComponent>",
-                    "defaultValue": "{\n  title: 'Components/Badge',\n  component: DrxBadgeComponent,\n  tags: ['autodocs'],\n  parameters: {\n    docs: {\n      description: {\n        component: 'Indicador compacto de estado, categoria ou contexto.',\n      },\n    },\n  },\n  argTypes: {\n    label: { control: 'text' },\n    tone: {\n      control: 'select',\n      options: ['neutral', 'info', 'warning', 'success', 'danger', 'purple'],\n    },\n    size: {\n      control: 'select',\n      options: ['small', 'medium'],\n    },\n    icon: { control: 'text' },\n  },\n  args: {\n    label: 'Rascunho',\n    tone: 'neutral',\n    size: 'small',\n    icon: null,\n  },\n}"
-                },
-                {
-                    "name": "Tones",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/ui/src/lib/badge/badge.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "Story",
-                    "defaultValue": "{\n  render: () => ({\n    template: `\n      <div style=\"display: flex; flex-wrap: wrap; gap: 12px; align-items: center;\">\n        <drx-badge label=\"Neutro\" tone=\"neutral\" />\n        <drx-badge label=\"Informação\" tone=\"info\" />\n        <drx-badge label=\"Atenção\" tone=\"warning\" />\n        <drx-badge label=\"Concluído\" tone=\"success\" icon=\"circle-check\" />\n        <drx-badge label=\"Falha\" tone=\"danger\" icon=\"circle-slash\" />\n        <drx-badge label=\"Especial\" tone=\"purple\" />\n      </div>\n    `,\n  }),\n}"
-                },
-                {
-                    "name": "WithIcon",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/ui/src/lib/badge/badge.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "Story",
-                    "defaultValue": "{\n  args: {\n    label: 'Concluído',\n    tone: 'success',\n    size: 'medium',\n    icon: 'circle-check',\n  },\n}"
-                }
-            ],
             "projects/ui/src/lib/calendar/calendar.stories.ts": [
                 {
                     "name": "Default",
@@ -17637,66 +17619,46 @@
                     "defaultValue": "{\n  args: {\n    minDate: '2026-09-01',\n    maxDate: '2026-12-31',\n    hint: 'Período permitido: setembro a dezembro de 2026.',\n  },\n}"
                 }
             ],
-            "projects/ui/src/lib/card-list/card-list.stories.ts": [
+            "projects/ui/src/lib/badge/badge.stories.ts": [
                 {
                     "name": "Default",
                     "ctype": "miscellaneous",
                     "subtype": "variable",
-                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
+                    "file": "projects/ui/src/lib/badge/badge.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "Story",
                     "defaultValue": "{}"
                 },
                 {
-                    "name": "entries",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "CardListEntry[]",
-                    "defaultValue": "[\n  { id: 1, label: 'Cadastro de CNO' },\n  { id: 2, label: 'Cadastro de Mão de Obra', favorite: true },\n  { id: 3, label: 'Cadastro de Obras' },\n  { id: 4, label: 'Cadastro de Subcontratados' },\n]"
-                },
-                {
                     "name": "meta",
                     "ctype": "miscellaneous",
                     "subtype": "variable",
-                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
+                    "file": "projects/ui/src/lib/badge/badge.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
-                    "type": "Meta<CardListStoryArgs>",
-                    "defaultValue": "{\n  title: 'Components/Card List',\n  component: CardListComponent,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [CardListComponent, CardListItemComponent],\n    }),\n  ],\n  argTypes: {\n    entries: { control: 'object' },\n    favoriteEnabled: { control: 'boolean' },\n    itemClick: { action: 'itemClick' },\n    favoriteChange: { action: 'favoriteChange' },\n  },\n  args: {\n    entries,\n    favoriteEnabled: true,\n    itemClick: fn(),\n    favoriteChange: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"width: min(100%, 620px); padding: 10px; border: 1px solid #e0e4eb; border-radius: 10px; background: #fff;\">\n        <drx-card-list>\n          @for (entry of entries; track entry.id) {\n            <drx-card-list-item\n              [label]=\"entry.label\"\n              [clickable]=\"true\"\n              [showArrow]=\"true\"\n              [favoriteEnabled]=\"favoriteEnabled\"\n              [favorite]=\"entry.favorite ?? false\"\n              [disabled]=\"entry.disabled ?? false\"\n              (itemClick)=\"itemClick(entry)\"\n              (favoriteChange)=\"favoriteChange({ entry: entry, favorite: $event })\"\n            />\n          }\n        </drx-card-list>\n      </div>\n    `,\n  }),\n}"
+                    "type": "Meta<DrxBadgeComponent>",
+                    "defaultValue": "{\n  title: 'Components/Badge',\n  component: DrxBadgeComponent,\n  tags: ['autodocs'],\n  parameters: {\n    docs: {\n      description: {\n        component: 'Indicador compacto de estado, categoria ou contexto.',\n      },\n    },\n  },\n  argTypes: {\n    label: { control: 'text' },\n    tone: {\n      control: 'select',\n      options: ['neutral', 'info', 'warning', 'success', 'danger', 'purple'],\n    },\n    size: {\n      control: 'select',\n      options: ['small', 'medium'],\n    },\n    icon: { control: 'text' },\n  },\n  args: {\n    label: 'Rascunho',\n    tone: 'neutral',\n    size: 'small',\n    icon: null,\n  },\n}"
                 },
                 {
-                    "name": "SingleItem",
+                    "name": "Tones",
                     "ctype": "miscellaneous",
                     "subtype": "variable",
-                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
+                    "file": "projects/ui/src/lib/badge/badge.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "Story",
-                    "defaultValue": "{ args: { entries: [entries[0]] } }"
+                    "defaultValue": "{\n  render: () => ({\n    template: `\n      <div style=\"display: flex; flex-wrap: wrap; gap: 12px; align-items: center;\">\n        <drx-badge label=\"Neutro\" tone=\"neutral\" />\n        <drx-badge label=\"Informação\" tone=\"info\" />\n        <drx-badge label=\"Atenção\" tone=\"warning\" />\n        <drx-badge label=\"Concluído\" tone=\"success\" icon=\"circle-check\" />\n        <drx-badge label=\"Falha\" tone=\"danger\" icon=\"circle-slash\" />\n        <drx-badge label=\"Especial\" tone=\"purple\" />\n      </div>\n    `,\n  }),\n}"
                 },
                 {
-                    "name": "WithDisabledItem",
+                    "name": "WithIcon",
                     "ctype": "miscellaneous",
                     "subtype": "variable",
-                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
+                    "file": "projects/ui/src/lib/badge/badge.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "Story",
-                    "defaultValue": "{\n  args: {\n    entries: entries.map((entry) =>\n      entry.id === 3 ? { ...entry, disabled: true } : entry,\n    ),\n  },\n}"
-                },
-                {
-                    "name": "WithoutFavorites",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "Story",
-                    "defaultValue": "{ args: { favoriteEnabled: false } }"
+                    "defaultValue": "{\n  args: {\n    label: 'Concluído',\n    tone: 'success',\n    size: 'medium',\n    icon: 'circle-check',\n  },\n}"
                 }
             ],
             "projects/ui/src/lib/card-list-item/card-list-item.stories.ts": [
@@ -17755,6 +17717,68 @@
                     "ctype": "miscellaneous",
                     "subtype": "variable",
                     "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{ args: { favoriteEnabled: false } }"
+                }
+            ],
+            "projects/ui/src/lib/card-list/card-list.stories.ts": [
+                {
+                    "name": "Default",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{}"
+                },
+                {
+                    "name": "entries",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "CardListEntry[]",
+                    "defaultValue": "[\n  { id: 1, label: 'Cadastro de CNO' },\n  { id: 2, label: 'Cadastro de Mão de Obra', favorite: true },\n  { id: 3, label: 'Cadastro de Obras' },\n  { id: 4, label: 'Cadastro de Subcontratados' },\n]"
+                },
+                {
+                    "name": "meta",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Meta<CardListStoryArgs>",
+                    "defaultValue": "{\n  title: 'Components/Card List',\n  component: CardListComponent,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [CardListComponent, CardListItemComponent],\n    }),\n  ],\n  argTypes: {\n    entries: { control: 'object' },\n    favoriteEnabled: { control: 'boolean' },\n    itemClick: { action: 'itemClick' },\n    favoriteChange: { action: 'favoriteChange' },\n  },\n  args: {\n    entries,\n    favoriteEnabled: true,\n    itemClick: fn(),\n    favoriteChange: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"width: min(100%, 620px); padding: 10px; border: 1px solid #e0e4eb; border-radius: 10px; background: #fff;\">\n        <drx-card-list>\n          @for (entry of entries; track entry.id) {\n            <drx-card-list-item\n              [label]=\"entry.label\"\n              [clickable]=\"true\"\n              [showArrow]=\"true\"\n              [favoriteEnabled]=\"favoriteEnabled\"\n              [favorite]=\"entry.favorite ?? false\"\n              [disabled]=\"entry.disabled ?? false\"\n              (itemClick)=\"itemClick(entry)\"\n              (favoriteChange)=\"favoriteChange({ entry: entry, favorite: $event })\"\n            />\n          }\n        </drx-card-list>\n      </div>\n    `,\n  }),\n}"
+                },
+                {
+                    "name": "SingleItem",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{ args: { entries: [entries[0]] } }"
+                },
+                {
+                    "name": "WithDisabledItem",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n  args: {\n    entries: entries.map((entry) =>\n      entry.id === 3 ? { ...entry, disabled: true } : entry,\n    ),\n  },\n}"
+                },
+                {
+                    "name": "WithoutFavorites",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "Story",
@@ -19241,19 +19265,6 @@
                     "kind": 184
                 }
             ],
-            "projects/ui/src/lib/badge/badge.stories.ts": [
-                {
-                    "name": "Story",
-                    "ctype": "miscellaneous",
-                    "subtype": "typealias",
-                    "rawtype": "StoryObj<DrxBadgeComponent>",
-                    "file": "projects/ui/src/lib/badge/badge.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "description": "",
-                    "kind": 184
-                }
-            ],
             "projects/ui/src/lib/calendar/calendar.stories.ts": [
                 {
                     "name": "Story",
@@ -19261,6 +19272,19 @@
                     "subtype": "typealias",
                     "rawtype": "StoryObj<CalendarStoryArgs>",
                     "file": "projects/ui/src/lib/calendar/calendar.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
+            "projects/ui/src/lib/badge/badge.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "rawtype": "StoryObj<DrxBadgeComponent>",
+                    "file": "projects/ui/src/lib/badge/badge.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "description": "",
@@ -19280,19 +19304,6 @@
                     "kind": 184
                 }
             ],
-            "projects/ui/src/lib/card-list/card-list.stories.ts": [
-                {
-                    "name": "Story",
-                    "ctype": "miscellaneous",
-                    "subtype": "typealias",
-                    "rawtype": "StoryObj<CardListStoryArgs>",
-                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "description": "",
-                    "kind": 184
-                }
-            ],
             "projects/ui/src/lib/card-list-item/card-list-item.stories.ts": [
                 {
                     "name": "Story",
@@ -19300,6 +19311,19 @@
                     "subtype": "typealias",
                     "rawtype": "StoryObj<CardListItemStoryArgs>",
                     "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
+            "projects/ui/src/lib/card-list/card-list.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "rawtype": "StoryObj<CardListStoryArgs>",
+                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "description": "",
@@ -20674,7 +20698,7 @@
                 "linktype": "interface",
                 "name": "SidebarStoryArgs",
                 "coveragePercent": 0,
-                "coverageCount": "0/11",
+                "coverageCount": "0/9",
                 "status": "low"
             },
             {
