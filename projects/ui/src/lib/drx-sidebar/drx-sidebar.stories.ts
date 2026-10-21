@@ -11,10 +11,8 @@ interface SidebarStoryArgs {
   logoSrc: string;
   compactLogoSrc: string;
   logoAlt: string;
-  logoutLabel: string;
   brandSelected: () => void;
   itemSelected: (selection: DrxSidebarSelection) => void;
-  logoutSelected: () => void;
 }
 
 const items: readonly DrxSidebarModule[] = [
@@ -122,10 +120,8 @@ const meta: Meta<SidebarStoryArgs> = {
     logoSrc: { control: 'text' },
     compactLogoSrc: { control: 'text' },
     logoAlt: { control: 'text' },
-    logoutLabel: { control: 'text' },
     brandSelected: { action: 'brandSelected' },
     itemSelected: { action: 'itemSelected' },
-    logoutSelected: { action: 'logoutSelected' },
   },
   args: {
     items,
@@ -134,10 +130,8 @@ const meta: Meta<SidebarStoryArgs> = {
     logoSrc: '/logo_horz_hub_wt.png',
     compactLogoSrc: '/D_solo.png',
     logoAlt: 'Daruix Hub',
-    logoutLabel: 'Sair',
     brandSelected: fn(),
     itemSelected: fn(),
-    logoutSelected: fn(),
   },
   render: (args) => ({
     props: args,
@@ -150,10 +144,8 @@ const meta: Meta<SidebarStoryArgs> = {
           [logoSrc]="logoSrc"
           [compactLogoSrc]="compactLogoSrc"
           [logoAlt]="logoAlt"
-          [logoutLabel]="logoutLabel"
           (brandSelected)="brandSelected()"
           (itemSelected)="itemSelected($event)"
-          (logoutSelected)="logoutSelected()"
         />
       </div>
     `,

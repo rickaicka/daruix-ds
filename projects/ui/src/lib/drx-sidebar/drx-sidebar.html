@@ -79,32 +79,6 @@
     </ul>
   </nav>
 
-  <footer class="drx-sidebar__footer">
-    <button
-      type="button"
-      class="drx-sidebar__logout"
-      (click)="logoutSelected.emit()"
-    >
-      <span class="drx-sidebar__logout-icon " aria-hidden="true">
-        @if (iconTemplate(); as template) {
-          <ng-container
-            [ngTemplateOutlet]="template"
-            [ngTemplateOutletContext]="{
-              $implicit: 'log-out',
-              label: logoutLabel()
-            }"
-          />
-        } @else {
-          <app-hub-icon name="log-out" />
-        }
-      </span>
-
-      @if (!collapsed()) {
-        <span class="drx-button--font-gothic bolder-font">{{ logoutLabel() }}</span>
-      }
-    </button>
-  </footer>
-
   @if (collapsed() && flyoutModule(); as module) {
     <section
       class="drx-sidebar__flyout"

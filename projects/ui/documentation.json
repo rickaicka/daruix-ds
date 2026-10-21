@@ -14743,7 +14743,7 @@
                 "name": "Default",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
+                "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Story",
@@ -14753,7 +14753,7 @@
                 "name": "Default",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
+                "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Story",
@@ -14783,7 +14783,7 @@
                 "name": "Default",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/ui/src/lib/save-footer/save-footer.component.stories.ts",
+                "file": "projects/ui/src/lib/input/input.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Story",
@@ -14793,7 +14793,7 @@
                 "name": "Default",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/ui/src/lib/input/input.stories.ts",
+                "file": "projects/ui/src/lib/save-footer/save-footer.component.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Story",
@@ -14873,7 +14873,7 @@
                 "name": "Disabled",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/ui/src/lib/save-footer/save-footer.component.stories.ts",
+                "file": "projects/ui/src/lib/input/input.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Story",
@@ -14883,7 +14883,7 @@
                 "name": "Disabled",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/ui/src/lib/input/input.stories.ts",
+                "file": "projects/ui/src/lib/save-footer/save-footer.component.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Story",
@@ -15147,6 +15147,16 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
+                "file": "projects/ui/src/lib/button/button.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<ButtonComponent>",
+                "defaultValue": "{\r\n  title: 'Components/Button',\r\n  component: ButtonComponent,\r\n  tags: ['autodocs'],\r\n  argTypes: {\r\n    variant: {\r\n      control: 'select',\r\n      options: ['primary', 'secondary', 'tertiary'],\r\n    },\r\n    size: {\r\n      control: 'select',\r\n      options: ['medium', 'small'],\r\n    },\r\n    disabled: {\r\n      control: 'boolean',\r\n    },\r\n    type: {\r\n      control: 'select',\r\n      options: ['button', 'submit', 'reset'],\r\n    },\r\n  },\r\n  args: {\r\n    variant: 'primary',\r\n    size: 'medium',\r\n    disabled: false,\r\n    type: 'button',\r\n  },\r\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
                 "file": "projects/ui/src/lib/badge/badge.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
@@ -15167,16 +15177,6 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/ui/src/lib/button/button.stories.ts",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Meta<ButtonComponent>",
-                "defaultValue": "{\r\n  title: 'Components/Button',\r\n  component: ButtonComponent,\r\n  tags: ['autodocs'],\r\n  argTypes: {\r\n    variant: {\r\n      control: 'select',\r\n      options: ['primary', 'secondary', 'tertiary'],\r\n    },\r\n    size: {\r\n      control: 'select',\r\n      options: ['medium', 'small'],\r\n    },\r\n    disabled: {\r\n      control: 'boolean',\r\n    },\r\n    type: {\r\n      control: 'select',\r\n      options: ['button', 'submit', 'reset'],\r\n    },\r\n  },\r\n  args: {\r\n    variant: 'primary',\r\n    size: 'medium',\r\n    disabled: false,\r\n    type: 'button',\r\n  },\r\n}"
-            },
-            {
-                "name": "meta",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/ui/src/lib/card/card.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
@@ -15187,21 +15187,21 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Meta<CardListItemStoryArgs>",
-                "defaultValue": "{\n  title: 'Components/Card List Item',\n  component: CardListItemComponent,\n  tags: ['autodocs'],\n  argTypes: {\n    label: { control: 'text' },\n    clickable: { control: 'boolean' },\n    showArrow: { control: 'boolean' },\n    favoriteEnabled: { control: 'boolean' },\n    favorite: { control: 'boolean' },\n    disabled: { control: 'boolean' },\n    itemClick: { action: 'itemClick' },\n    favoriteChange: { action: 'favoriteChange' },\n  },\n  args: {\n    label: 'Composição de Serviços',\n    clickable: true,\n    showArrow: true,\n    favoriteEnabled: true,\n    favorite: false,\n    disabled: false,\n    itemClick: fn(),\n    favoriteChange: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"width: min(100%, 560px); padding: 8px; border: 1px solid #e2e6ec; border-radius: 8px; background: #fff;\">\n        <drx-card-list-item\n          [label]=\"label\"\n          [clickable]=\"clickable\"\n          [showArrow]=\"showArrow\"\n          [favoriteEnabled]=\"favoriteEnabled\"\n          [favorite]=\"favorite\"\n          [disabled]=\"disabled\"\n          (itemClick)=\"itemClick()\"\n          (favoriteChange)=\"favoriteChange($event)\"\n        />\n      </div>\n    `,\n  }),\n}"
-            },
-            {
-                "name": "meta",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Meta<CardListStoryArgs>",
                 "defaultValue": "{\n  title: 'Components/Card List',\n  component: CardListComponent,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [CardListComponent, CardListItemComponent],\n    }),\n  ],\n  argTypes: {\n    entries: { control: 'object' },\n    favoriteEnabled: { control: 'boolean' },\n    itemClick: { action: 'itemClick' },\n    favoriteChange: { action: 'favoriteChange' },\n  },\n  args: {\n    entries,\n    favoriteEnabled: true,\n    itemClick: fn(),\n    favoriteChange: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"width: min(100%, 620px); padding: 10px; border: 1px solid #e0e4eb; border-radius: 10px; background: #fff;\">\n        <drx-card-list>\n          @for (entry of entries; track entry.id) {\n            <drx-card-list-item\n              [label]=\"entry.label\"\n              [clickable]=\"true\"\n              [showArrow]=\"true\"\n              [favoriteEnabled]=\"favoriteEnabled\"\n              [favorite]=\"entry.favorite ?? false\"\n              [disabled]=\"entry.disabled ?? false\"\n              (itemClick)=\"itemClick(entry)\"\n              (favoriteChange)=\"favoriteChange({ entry: entry, favorite: $event })\"\n            />\n          }\n        </drx-card-list>\n      </div>\n    `,\n  }),\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<CardListItemStoryArgs>",
+                "defaultValue": "{\n  title: 'Components/Card List Item',\n  component: CardListItemComponent,\n  tags: ['autodocs'],\n  argTypes: {\n    label: { control: 'text' },\n    clickable: { control: 'boolean' },\n    showArrow: { control: 'boolean' },\n    favoriteEnabled: { control: 'boolean' },\n    favorite: { control: 'boolean' },\n    disabled: { control: 'boolean' },\n    itemClick: { action: 'itemClick' },\n    favoriteChange: { action: 'favoriteChange' },\n  },\n  args: {\n    label: 'Composição de Serviços',\n    clickable: true,\n    showArrow: true,\n    favoriteEnabled: true,\n    favorite: false,\n    disabled: false,\n    itemClick: fn(),\n    favoriteChange: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"width: min(100%, 560px); padding: 8px; border: 1px solid #e2e6ec; border-radius: 8px; background: #fff;\">\n        <drx-card-list-item\n          [label]=\"label\"\n          [clickable]=\"clickable\"\n          [showArrow]=\"showArrow\"\n          [favoriteEnabled]=\"favoriteEnabled\"\n          [favorite]=\"favorite\"\n          [disabled]=\"disabled\"\n          (itemClick)=\"itemClick()\"\n          (favoriteChange)=\"favoriteChange($event)\"\n        />\n      </div>\n    `,\n  }),\n}"
             },
             {
                 "name": "meta",
@@ -15257,21 +15257,21 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/ui/src/lib/save-footer/save-footer.component.stories.ts",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Meta<SaveFooterStoryArgs>",
-                "defaultValue": "{\n  title: 'Components/Save Footer',\n  component: SaveFooterComponent,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: `\nFooter padrão para formulários de cadastro e edição.\n\nMantém as ações padrão de CRUD, mas também aceita conteúdo projetado para fluxos mais complexos:\n\n- \\`drxFooterStart\\`: ação isolada à esquerda;\n- \\`drxFooterAction\\`: qualquer quantidade de ações no grupo principal;\n- \\`drxFooterEnd\\`: ação final no grupo principal.\n\nO componente continua sem regras de negócio. Validação, navegação, permissões e persistência pertencem à aplicação consumidora.\n        `,\n      },\n    },\n  },\n  argTypes: {\n    disabled: { control: 'boolean' },\n    saving: { control: 'boolean' },\n    editing: { control: 'boolean' },\n    showSaveAndContinue: { control: 'boolean' },\n    showCancel: { control: 'boolean' },\n    showSave: { control: 'boolean' },\n    sticky: { control: 'boolean' },\n    wrapActions: { control: 'boolean' },\n    cancelLabel: { control: 'text' },\n    saveLabel: { control: 'text' },\n    updateLabel: { control: 'text' },\n    saveAndContinueLabel: { control: 'text' },\n    savingLabel: { control: 'text' },\n    cancelIcon: { control: 'text' },\n    saveIcon: { control: 'text' },\n    saveAndContinueIcon: { control: 'text' },\n    cancel: { action: 'cancel' },\n    save: { action: 'save' },\n    saveAndContinue: { action: 'saveAndContinue' },\n  },\n  args: {\n    disabled: false,\n    saving: false,\n    editing: false,\n    showSaveAndContinue: true,\n    showCancel: true,\n    showSave: true,\n    sticky: false,\n    wrapActions: true,\n    cancelLabel: 'Cancelar',\n    saveLabel: 'Salvar',\n    updateLabel: 'Atualizar',\n    saveAndContinueLabel: 'Salvar e continuar',\n    savingLabel: 'Salvando...',\n    cancelIcon: 'circle-slash',\n    saveIcon: 'save',\n    saveAndContinueIcon: 'step-forward',\n    cancel: fn(),\n    save: fn(),\n    saveAndContinue: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <drx-save-footer\n        [disabled]=\"disabled\"\n        [saving]=\"saving\"\n        [editing]=\"editing\"\n        [showSaveAndContinue]=\"showSaveAndContinue\"\n        [showCancel]=\"showCancel\"\n        [showSave]=\"showSave\"\n        [sticky]=\"sticky\"\n        [wrapActions]=\"wrapActions\"\n        [cancelLabel]=\"cancelLabel\"\n        [saveLabel]=\"saveLabel\"\n        [updateLabel]=\"updateLabel\"\n        [saveAndContinueLabel]=\"saveAndContinueLabel\"\n        [savingLabel]=\"savingLabel\"\n        [cancelIcon]=\"cancelIcon\"\n        [saveIcon]=\"saveIcon\"\n        [saveAndContinueIcon]=\"saveAndContinueIcon\"\n        (cancel)=\"cancel()\"\n        (save)=\"save()\"\n        (saveAndContinue)=\"saveAndContinue()\"\n      />\n    `,\n  }),\n}"
-            },
-            {
-                "name": "meta",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/ui/src/lib/input/input.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Meta<InputComponent>",
                 "defaultValue": "{\n  title: 'Components/Input',\n  component: InputComponent,\n  tags: ['autodocs'],\n  argTypes: {\n    type: {\n      control: 'select',\n      options: ['text', 'email', 'password', 'number', 'tel', 'url', 'search'],\n    },\n    mask: {\n      control: 'select',\n      options: ['none', 'cpf', 'cnpj', 'document', 'cep', 'phone'],\n    },\n    inputMode: {\n      control: 'select',\n      options: ['none', 'text', 'decimal', 'numeric', 'tel', 'search', 'email', 'url'],\n    },\n    disabled: { control: 'boolean' },\n    required: { control: 'boolean' },\n    readonly: { control: 'boolean' },\n  },\n  args: {\n    label: 'Especificação',\n    placeholder: 'Preencha a especificação do insumo',\n    type: 'text',\n    mask: 'none',\n    inputMode: 'text',\n    disabled: false,\n    required: false,\n    readonly: false,\n  },\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/ui/src/lib/save-footer/save-footer.component.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<SaveFooterStoryArgs>",
+                "defaultValue": "{\n  title: 'Components/Save Footer',\n  component: SaveFooterComponent,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: `\nFooter padrão para formulários de cadastro e edição.\n\nMantém as ações padrão de CRUD, mas também aceita conteúdo projetado para fluxos mais complexos:\n\n- \\`drxFooterStart\\`: ação isolada à esquerda;\n- \\`drxFooterAction\\`: qualquer quantidade de ações no grupo principal;\n- \\`drxFooterEnd\\`: ação final no grupo principal.\n\nO componente continua sem regras de negócio. Validação, navegação, permissões e persistência pertencem à aplicação consumidora.\n        `,\n      },\n    },\n  },\n  argTypes: {\n    disabled: { control: 'boolean' },\n    saving: { control: 'boolean' },\n    editing: { control: 'boolean' },\n    showSaveAndContinue: { control: 'boolean' },\n    showCancel: { control: 'boolean' },\n    showSave: { control: 'boolean' },\n    sticky: { control: 'boolean' },\n    wrapActions: { control: 'boolean' },\n    cancelLabel: { control: 'text' },\n    saveLabel: { control: 'text' },\n    updateLabel: { control: 'text' },\n    saveAndContinueLabel: { control: 'text' },\n    savingLabel: { control: 'text' },\n    cancelIcon: { control: 'text' },\n    saveIcon: { control: 'text' },\n    saveAndContinueIcon: { control: 'text' },\n    cancel: { action: 'cancel' },\n    save: { action: 'save' },\n    saveAndContinue: { action: 'saveAndContinue' },\n  },\n  args: {\n    disabled: false,\n    saving: false,\n    editing: false,\n    showSaveAndContinue: true,\n    showCancel: true,\n    showSave: true,\n    sticky: false,\n    wrapActions: true,\n    cancelLabel: 'Cancelar',\n    saveLabel: 'Salvar',\n    updateLabel: 'Atualizar',\n    saveAndContinueLabel: 'Salvar e continuar',\n    savingLabel: 'Salvando...',\n    cancelIcon: 'circle-slash',\n    saveIcon: 'save',\n    saveAndContinueIcon: 'step-forward',\n    cancel: fn(),\n    save: fn(),\n    saveAndContinue: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <drx-save-footer\n        [disabled]=\"disabled\"\n        [saving]=\"saving\"\n        [editing]=\"editing\"\n        [showSaveAndContinue]=\"showSaveAndContinue\"\n        [showCancel]=\"showCancel\"\n        [showSave]=\"showSave\"\n        [sticky]=\"sticky\"\n        [wrapActions]=\"wrapActions\"\n        [cancelLabel]=\"cancelLabel\"\n        [saveLabel]=\"saveLabel\"\n        [updateLabel]=\"updateLabel\"\n        [saveAndContinueLabel]=\"saveAndContinueLabel\"\n        [savingLabel]=\"savingLabel\"\n        [cancelIcon]=\"cancelIcon\"\n        [saveIcon]=\"saveIcon\"\n        [saveAndContinueIcon]=\"saveAndContinueIcon\"\n        (cancel)=\"cancel()\"\n        (save)=\"save()\"\n        (saveAndContinue)=\"saveAndContinue()\"\n      />\n    `,\n  }),\n}"
             },
             {
                 "name": "meta",
@@ -16739,6 +16739,17 @@
                 "name": "Story",
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
+                "rawtype": "StoryObj<ButtonComponent>",
+                "file": "projects/ui/src/lib/button/button.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "description": "",
+                "kind": 184
+            },
+            {
+                "name": "Story",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
                 "rawtype": "StoryObj<DrxBadgeComponent>",
                 "file": "projects/ui/src/lib/badge/badge.stories.ts",
                 "deprecated": false,
@@ -16761,17 +16772,6 @@
                 "name": "Story",
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
-                "rawtype": "StoryObj<ButtonComponent>",
-                "file": "projects/ui/src/lib/button/button.stories.ts",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "description": "",
-                "kind": 184
-            },
-            {
-                "name": "Story",
-                "ctype": "miscellaneous",
-                "subtype": "typealias",
                 "rawtype": "StoryObj<CardComponent>",
                 "file": "projects/ui/src/lib/card/card.stories.ts",
                 "deprecated": false,
@@ -16783,8 +16783,8 @@
                 "name": "Story",
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
-                "rawtype": "StoryObj<CardListItemStoryArgs>",
-                "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
+                "rawtype": "StoryObj<CardListStoryArgs>",
+                "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "description": "",
@@ -16794,8 +16794,8 @@
                 "name": "Story",
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
-                "rawtype": "StoryObj<CardListStoryArgs>",
-                "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
+                "rawtype": "StoryObj<CardListItemStoryArgs>",
+                "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "description": "",
@@ -16860,8 +16860,8 @@
                 "name": "Story",
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
-                "rawtype": "StoryObj<SaveFooterStoryArgs>",
-                "file": "projects/ui/src/lib/save-footer/save-footer.component.stories.ts",
+                "rawtype": "StoryObj<InputComponent>",
+                "file": "projects/ui/src/lib/input/input.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "description": "",
@@ -16871,8 +16871,8 @@
                 "name": "Story",
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
-                "rawtype": "StoryObj<InputComponent>",
-                "file": "projects/ui/src/lib/input/input.stories.ts",
+                "rawtype": "StoryObj<SaveFooterStoryArgs>",
+                "file": "projects/ui/src/lib/save-footer/save-footer.component.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "description": "",
@@ -17637,68 +17637,6 @@
                     "defaultValue": "{\n  args: {\n    minDate: '2026-09-01',\n    maxDate: '2026-12-31',\n    hint: 'Período permitido: setembro a dezembro de 2026.',\n  },\n}"
                 }
             ],
-            "projects/ui/src/lib/card-list-item/card-list-item.stories.ts": [
-                {
-                    "name": "Default",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "Story",
-                    "defaultValue": "{}"
-                },
-                {
-                    "name": "Disabled",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "Story",
-                    "defaultValue": "{ args: { disabled: true } }"
-                },
-                {
-                    "name": "Favorite",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "Story",
-                    "defaultValue": "{ args: { favorite: true } }"
-                },
-                {
-                    "name": "meta",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "Meta<CardListItemStoryArgs>",
-                    "defaultValue": "{\n  title: 'Components/Card List Item',\n  component: CardListItemComponent,\n  tags: ['autodocs'],\n  argTypes: {\n    label: { control: 'text' },\n    clickable: { control: 'boolean' },\n    showArrow: { control: 'boolean' },\n    favoriteEnabled: { control: 'boolean' },\n    favorite: { control: 'boolean' },\n    disabled: { control: 'boolean' },\n    itemClick: { action: 'itemClick' },\n    favoriteChange: { action: 'favoriteChange' },\n  },\n  args: {\n    label: 'Composição de Serviços',\n    clickable: true,\n    showArrow: true,\n    favoriteEnabled: true,\n    favorite: false,\n    disabled: false,\n    itemClick: fn(),\n    favoriteChange: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"width: min(100%, 560px); padding: 8px; border: 1px solid #e2e6ec; border-radius: 8px; background: #fff;\">\n        <drx-card-list-item\n          [label]=\"label\"\n          [clickable]=\"clickable\"\n          [showArrow]=\"showArrow\"\n          [favoriteEnabled]=\"favoriteEnabled\"\n          [favorite]=\"favorite\"\n          [disabled]=\"disabled\"\n          (itemClick)=\"itemClick()\"\n          (favoriteChange)=\"favoriteChange($event)\"\n        />\n      </div>\n    `,\n  }),\n}"
-                },
-                {
-                    "name": "Static",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "Story",
-                    "defaultValue": "{\n  args: { clickable: false, showArrow: false, favoriteEnabled: false },\n}"
-                },
-                {
-                    "name": "WithoutFavorite",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "Story",
-                    "defaultValue": "{ args: { favoriteEnabled: false } }"
-                }
-            ],
             "projects/ui/src/lib/card-list/card-list.stories.ts": [
                 {
                     "name": "Default",
@@ -17755,6 +17693,68 @@
                     "ctype": "miscellaneous",
                     "subtype": "variable",
                     "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{ args: { favoriteEnabled: false } }"
+                }
+            ],
+            "projects/ui/src/lib/card-list-item/card-list-item.stories.ts": [
+                {
+                    "name": "Default",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{}"
+                },
+                {
+                    "name": "Disabled",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{ args: { disabled: true } }"
+                },
+                {
+                    "name": "Favorite",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{ args: { favorite: true } }"
+                },
+                {
+                    "name": "meta",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Meta<CardListItemStoryArgs>",
+                    "defaultValue": "{\n  title: 'Components/Card List Item',\n  component: CardListItemComponent,\n  tags: ['autodocs'],\n  argTypes: {\n    label: { control: 'text' },\n    clickable: { control: 'boolean' },\n    showArrow: { control: 'boolean' },\n    favoriteEnabled: { control: 'boolean' },\n    favorite: { control: 'boolean' },\n    disabled: { control: 'boolean' },\n    itemClick: { action: 'itemClick' },\n    favoriteChange: { action: 'favoriteChange' },\n  },\n  args: {\n    label: 'Composição de Serviços',\n    clickable: true,\n    showArrow: true,\n    favoriteEnabled: true,\n    favorite: false,\n    disabled: false,\n    itemClick: fn(),\n    favoriteChange: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"width: min(100%, 560px); padding: 8px; border: 1px solid #e2e6ec; border-radius: 8px; background: #fff;\">\n        <drx-card-list-item\n          [label]=\"label\"\n          [clickable]=\"clickable\"\n          [showArrow]=\"showArrow\"\n          [favoriteEnabled]=\"favoriteEnabled\"\n          [favorite]=\"favorite\"\n          [disabled]=\"disabled\"\n          (itemClick)=\"itemClick()\"\n          (favoriteChange)=\"favoriteChange($event)\"\n        />\n      </div>\n    `,\n  }),\n}"
+                },
+                {
+                    "name": "Static",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n  args: { clickable: false, showArrow: false, favoriteEnabled: false },\n}"
+                },
+                {
+                    "name": "WithoutFavorite",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "Story",
@@ -19228,6 +19228,19 @@
                     "kind": 184
                 }
             ],
+            "projects/ui/src/lib/button/button.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "rawtype": "StoryObj<ButtonComponent>",
+                    "file": "projects/ui/src/lib/button/button.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
             "projects/ui/src/lib/badge/badge.stories.ts": [
                 {
                     "name": "Story",
@@ -19254,19 +19267,6 @@
                     "kind": 184
                 }
             ],
-            "projects/ui/src/lib/button/button.stories.ts": [
-                {
-                    "name": "Story",
-                    "ctype": "miscellaneous",
-                    "subtype": "typealias",
-                    "rawtype": "StoryObj<ButtonComponent>",
-                    "file": "projects/ui/src/lib/button/button.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "description": "",
-                    "kind": 184
-                }
-            ],
             "projects/ui/src/lib/card/card.stories.ts": [
                 {
                     "name": "Story",
@@ -19280,19 +19280,6 @@
                     "kind": 184
                 }
             ],
-            "projects/ui/src/lib/card-list-item/card-list-item.stories.ts": [
-                {
-                    "name": "Story",
-                    "ctype": "miscellaneous",
-                    "subtype": "typealias",
-                    "rawtype": "StoryObj<CardListItemStoryArgs>",
-                    "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "description": "",
-                    "kind": 184
-                }
-            ],
             "projects/ui/src/lib/card-list/card-list.stories.ts": [
                 {
                     "name": "Story",
@@ -19300,6 +19287,19 @@
                     "subtype": "typealias",
                     "rawtype": "StoryObj<CardListStoryArgs>",
                     "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
+            "projects/ui/src/lib/card-list-item/card-list-item.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "rawtype": "StoryObj<CardListItemStoryArgs>",
+                    "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "description": "",
@@ -19371,19 +19371,6 @@
                     "kind": 184
                 }
             ],
-            "projects/ui/src/lib/save-footer/save-footer.component.stories.ts": [
-                {
-                    "name": "Story",
-                    "ctype": "miscellaneous",
-                    "subtype": "typealias",
-                    "rawtype": "StoryObj<SaveFooterStoryArgs>",
-                    "file": "projects/ui/src/lib/save-footer/save-footer.component.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "description": "",
-                    "kind": 184
-                }
-            ],
             "projects/ui/src/lib/input/input.stories.ts": [
                 {
                     "name": "Story",
@@ -19391,6 +19378,19 @@
                     "subtype": "typealias",
                     "rawtype": "StoryObj<InputComponent>",
                     "file": "projects/ui/src/lib/input/input.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
+            "projects/ui/src/lib/save-footer/save-footer.component.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "rawtype": "StoryObj<SaveFooterStoryArgs>",
+                    "file": "projects/ui/src/lib/save-footer/save-footer.component.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "description": "",

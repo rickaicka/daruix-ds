@@ -119,9 +119,20 @@ describe('DrxAutocompleteComponent', () => {
 
     expect(listboxId).toBeTruthy();
 
-    const dropdown = document.getElementById(listboxId!);
+    await fixture.whenStable();
+    fixture.detectChanges();
 
-    expect(dropdown).not.toBeNull();
+    const dropdown = await vi.waitFor(
+      () => {
+        fixture.detectChanges();
+
+        const element = document.getElementById(listboxId!);
+
+        expect(element).not.toBeNull();
+        return element!;
+      },
+      { timeout: 2000 },
+    );
 
     Object.defineProperties(dropdown!, {
       scrollHeight: {

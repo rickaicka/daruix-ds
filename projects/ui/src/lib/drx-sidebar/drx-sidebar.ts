@@ -38,6 +38,7 @@ export class DrxSidebarComponent {
   readonly logoSrc = input('');
   readonly compactLogoSrc = input('');
   readonly logoAlt = input('Daruix Hub');
+  /** @deprecated O logout agora pertence ao menu do header. Mantido por compatibilidade. */
   readonly logoutLabel = input('Sair');
 
   /**
@@ -48,6 +49,7 @@ export class DrxSidebarComponent {
 
   readonly brandSelected = output<void>();
   readonly itemSelected = output<DrxSidebarSelection>();
+  /** @deprecated O logout agora pertence ao menu do header. Mantido por compatibilidade. */
   readonly logoutSelected = output<void>();
 
   readonly expandedModuleId = signal<string | null>(null);

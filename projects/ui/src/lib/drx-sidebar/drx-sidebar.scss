@@ -35,8 +35,7 @@
 .drx-sidebar__brand,
 .drx-sidebar__module-button,
 .drx-sidebar__category-button,
-.drx-sidebar__feature-button,
-.drx-sidebar__logout {
+.drx-sidebar__feature-button {
   border: 0;
   font: inherit;
   text-align: left;
@@ -111,7 +110,6 @@
 
 .drx-sidebar__module-icon,
 .drx-sidebar__category-icon,
-.drx-sidebar__logout-icon,
 .drx-sidebar__feature-icon {
   display: inline-flex;
   align-items: center;
@@ -121,8 +119,7 @@
 
 .drx-sidebar__module-icon app-hub-icon,
 .drx-sidebar__category-icon app-hub-icon,
-.drx-sidebar__feature-icon app-hub-icon,
-.drx-sidebar__logout-icon app-hub-icon {
+.drx-sidebar__feature-icon app-hub-icon {
   --hub-icon-size: 16px;
 }
 
@@ -259,47 +256,14 @@
   cursor: not-allowed;
 }
 
-.drx-sidebar__footer {
-  flex: 0 0 52px;
-  display: flex;
-  align-items: center;
-  padding: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.drx-sidebar__logout {
-  width: 100%;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 0 10px;
-  border-radius: 8px;
-  color: rgba(255, 255, 255, 0.72);
-  background: transparent;
-  font-size: 12px;
-}
-
-.drx-sidebar__logout:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.06);
-}
-
-.drx-sidebar__logout-icon {
-  width: 18px;
-  height: 18px;
-}
-
 .drx-sidebar.is-collapsed {
-  .drx-sidebar__header,
-  .drx-sidebar__footer {
+  .drx-sidebar__header {
     justify-content: center;
     padding-inline: 6px;
   }
 
   .drx-sidebar__brand,
-  .drx-sidebar__module-button,
-  .drx-sidebar__logout {
+  .drx-sidebar__module-button {
     justify-content: center;
     padding-inline: 0;
   }

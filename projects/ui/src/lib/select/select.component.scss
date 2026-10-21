@@ -7,7 +7,7 @@
 .drx-select {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
   width: 100%;
   min-width: 0;
 
@@ -31,7 +31,7 @@
   &__field {
     width: 100%;
     min-width: 0;
-    min-height: 42px;
+    min-height: 44px;
     padding: 9px 38px 9px 12px;
     box-sizing: border-box;
     appearance: none;
@@ -67,8 +67,8 @@
   &__hint,
   &__error {
     margin: 0;
-    font-family: var(--drx-font-family-body);
-    font-size: var(--drx-font-size-body-sm, 12px);
+    font-family: var(--drx-font-family-base);
+    font-size: var(--drx-font-size-caption);
     line-height: 1.35;
   }
 
