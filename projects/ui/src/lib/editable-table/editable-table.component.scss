@@ -17,6 +17,11 @@
     font-family: var(--drx-font-family-base, 'Quicksand', Arial, sans-serif);
   }
 
+  /* No modo scroll, o colgroup mantém a largura definida pelo cálculo TS. */
+  &[data-responsive-layout='scroll'] table {
+    table-layout: fixed;
+  }
+
   &__caption {
     position: absolute;
     width: 1px;
@@ -73,6 +78,11 @@
 
   tbody td {
     font-family: var(--drx-font-family-base, 'Quicksand', Arial, sans-serif);
+  }
+
+  th, td {
+    overflow-wrap: normal;
+    word-break: normal;
   }
 
   &__cell--left {
@@ -326,7 +336,12 @@
   gap: 8px;
   min-width: 0;
 }
-.drx-editable-table__cell-content { min-width: 0; overflow-wrap: anywhere; }
+.drx-editable-table__cell-content {
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: none;
+}
 .drx-editable-table__expand {
   display: inline-flex;
   align-items: center;

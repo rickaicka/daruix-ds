@@ -1457,6 +1457,41 @@
             "extends": []
         },
         {
+            "name": "DrxBreadcrumbItem",
+            "id": "interface-DrxBreadcrumbItem-5ed14a7db5af0d94c0ebd2bb2e807fac13d77479dfc1389e5919da642968c8ba99082d366ad01e7578f3ccf872c7d22f5e82a83a75bb23f52c9ead38b7af2d0d",
+            "file": "projects/ui/src/lib/breadcrumb/breadcrumb.component.ts",
+            "deprecated": false,
+            "deprecationMessage": "",
+            "type": "interface",
+            "sourceCode": "import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';\nimport { RouterLink } from '@angular/router';\n\nexport interface DrxBreadcrumbItem {\n  label: string;\n  route?: string | null;\n}\n\n@Component({\n  selector: 'drx-breadcrumb',\n  standalone: true,\n  imports: [RouterLink],\n  templateUrl: './breadcrumb.component.html',\n  styleUrl: './breadcrumb.component.scss',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class DrxBreadcrumbComponent {\n  readonly items = input.required<readonly DrxBreadcrumbItem[]>();\n  readonly ariaLabel = input('Navegação estrutural');\n  readonly title = computed(() => this.items().at(-1)?.label ?? '');\n}\n",
+            "properties": [
+                {
+                    "name": "label",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 5
+                },
+                {
+                    "name": "route",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string | null",
+                    "indexKey": "",
+                    "optional": true,
+                    "description": "",
+                    "line": 6
+                }
+            ],
+            "indexSignatures": [],
+            "kind": 172,
+            "methods": [],
+            "extends": []
+        },
+        {
             "name": "DrxEditableCellContext",
             "id": "interface-DrxEditableCellContext-32574c68361d01026ae89696e84956db5d28db3fb474004ded9460030a6e908fdf4424566a338b4acb1ddab2bddaff27efdb9e20993da930cb7339ce4507e6e8",
             "file": "projects/ui/src/lib/editable-table/editable-table.types.ts",
@@ -6885,6 +6920,93 @@
             "templateData": "<span\n  class=\"drx-badge\"\n  [class]=\"'drx-badge drx-badge--' + tone() + ' drx-badge--' + size()\"\n>\n  @if (icon()) {\n    <app-hub-icon class=\"drx-badge__icon\" [name]=\"icon() ?? ''\" />\n  }\n\n  <span class=\"gothic-sm bolder-font\">{{ label() }}</span>\n</span>\n"
         },
         {
+            "name": "DrxBreadcrumbComponent",
+            "id": "component-DrxBreadcrumbComponent-5ed14a7db5af0d94c0ebd2bb2e807fac13d77479dfc1389e5919da642968c8ba99082d366ad01e7578f3ccf872c7d22f5e82a83a75bb23f52c9ead38b7af2d0d",
+            "file": "projects/ui/src/lib/breadcrumb/breadcrumb.component.ts",
+            "changeDetection": "ChangeDetectionStrategy.OnPush",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "drx-breadcrumb",
+            "styleUrls": [],
+            "styles": [],
+            "templateUrl": [
+                "./breadcrumb.component.html"
+            ],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [
+                {
+                    "name": "ariaLabel",
+                    "defaultValue": "'Navegação estrutural'",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 19,
+                    "modifierKind": [
+                        148
+                    ],
+                    "required": false
+                },
+                {
+                    "name": "items",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "readonly DrxBreadcrumbItem[]",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 18,
+                    "modifierKind": [
+                        148
+                    ],
+                    "required": true
+                }
+            ],
+            "outputsClass": [],
+            "propertiesClass": [
+                {
+                    "name": "title",
+                    "defaultValue": "computed(() => this.items().at(-1)?.label ?? '')",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 20,
+                    "modifierKind": [
+                        148
+                    ]
+                }
+            ],
+            "methodsClass": [],
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [
+                {
+                    "name": "RouterLink"
+                }
+            ],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';\nimport { RouterLink } from '@angular/router';\n\nexport interface DrxBreadcrumbItem {\n  label: string;\n  route?: string | null;\n}\n\n@Component({\n  selector: 'drx-breadcrumb',\n  standalone: true,\n  imports: [RouterLink],\n  templateUrl: './breadcrumb.component.html',\n  styleUrl: './breadcrumb.component.scss',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class DrxBreadcrumbComponent {\n  readonly items = input.required<readonly DrxBreadcrumbItem[]>();\n  readonly ariaLabel = input('Navegação estrutural');\n  readonly title = computed(() => this.items().at(-1)?.label ?? '');\n}\n",
+            "styleUrl": "./breadcrumb.component.scss",
+            "assetsDirs": [],
+            "styleUrlsData": "",
+            "stylesData": "",
+            "extends": [],
+            "templateData": "<nav class=\"drx-breadcrumb\" [attr.aria-label]=\"ariaLabel()\">\n  <ol class=\"drx-breadcrumb__list\">\n    @for (item of items(); track $index) {\n      <li class=\"drx-breadcrumb__item\">\n        @if (!$first) { <span class=\"drx-breadcrumb__separator\" aria-hidden=\"true\">/</span> }\n        @if (!$last && item.route) {\n          <a [routerLink]=\"item.route\" class=\"drx-breadcrumb__link\">{{ item.label }}</a>\n        } @else {\n          <span [attr.aria-current]=\"$last ? 'page' : null\" [class.drx-breadcrumb__current]=\"$last\">{{ item.label }}</span>\n        }\n      </li>\n    }\n  </ol>\n</nav>\n"
+        },
+        {
             "name": "DrxCalendarComponent",
             "id": "component-DrxCalendarComponent-59dcb70a8940b731e03f9d8227bc24d754f86353605e1881b2cdfd2a1bcfc3c90e1d2dc625ba14a2c89d9868197493d8bcbcece912f73c6dfd70d6a6ca1484eb",
             "file": "projects/ui/src/lib/calendar/calendar.component.ts",
@@ -8713,7 +8835,7 @@
         },
         {
             "name": "DrxEditableTableComponent",
-            "id": "component-DrxEditableTableComponent-c75721e223b97cd244f37dd4c2888ad7ba87aeaea3040f72caa52941511ade64f2e0bbb3581de8be208e9daa25a329d8689e72213c65b0937de9437ed92a755f",
+            "id": "component-DrxEditableTableComponent-788b0e956a056224fd19105a18b90aeb018cb4874aa4f9993285a56ed8b254b14ce8fa52480cbc6d9f59b43e10ebcf45ff34c8c626c1281e04bc619015444bbd",
             "file": "projects/ui/src/lib/editable-table/editable-table.component.ts",
             "changeDetection": "ChangeDetectionStrategy.OnPush",
             "encapsulation": [],
@@ -8968,7 +9090,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 181,
+                    "line": 214,
                     "modifierKind": [
                         148
                     ],
@@ -9144,7 +9266,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 187,
+                    "line": 220,
                     "modifierKind": [
                         148
                     ],
@@ -9172,7 +9294,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 188,
+                    "line": 221,
                     "modifierKind": [
                         148
                     ],
@@ -9186,7 +9308,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 191,
+                    "line": 224,
                     "modifierKind": [
                         148
                     ],
@@ -9200,7 +9322,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 190,
+                    "line": 223,
                     "modifierKind": [
                         148
                     ],
@@ -9244,7 +9366,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 189,
+                    "line": 222,
                     "modifierKind": [
                         148
                     ],
@@ -9258,7 +9380,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 184,
+                    "line": 217,
                     "modifierKind": [
                         148
                     ],
@@ -9272,7 +9394,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 185,
+                    "line": 218,
                     "modifierKind": [
                         148
                     ],
@@ -9300,7 +9422,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 186,
+                    "line": 219,
                     "modifierKind": [
                         148
                     ],
@@ -9346,7 +9468,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 209,
+                    "line": 242,
                     "modifierKind": [
                         148
                     ]
@@ -9360,7 +9482,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 233,
+                    "line": 266,
                     "modifierKind": [
                         123,
                         148
@@ -9389,7 +9511,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 216,
+                    "line": 249,
                     "modifierKind": [
                         148
                     ]
@@ -9403,7 +9525,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 230,
+                    "line": 263,
                     "modifierKind": [
                         123,
                         148
@@ -9418,7 +9540,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 193,
+                    "line": 226,
                     "modifierKind": [
                         148
                     ]
@@ -9432,7 +9554,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 239,
+                    "line": 272,
                     "modifierKind": [
                         123,
                         148
@@ -9475,7 +9597,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 201,
+                    "line": 234,
                     "modifierKind": [
                         148
                     ]
@@ -9517,7 +9639,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 255,
+                    "line": 288,
                     "modifierKind": [
                         148
                     ]
@@ -9531,7 +9653,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 250,
+                    "line": 283,
                     "modifierKind": [
                         123,
                         148
@@ -9561,7 +9683,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 245,
+                    "line": 278,
                     "modifierKind": [
                         123,
                         148
@@ -9576,7 +9698,21 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 194,
+                    "line": 227,
+                    "modifierKind": [
+                        148
+                    ]
+                },
+                {
+                    "name": "tableMinWidthPx",
+                    "defaultValue": "computed(() => this.columns().reduce(\n    (total, column) => total + this.columnWidthPx(column), this.showActions() ? 150 : 0,\n  ))",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 210,
                     "modifierKind": [
                         148
                     ]
@@ -9590,7 +9726,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 197,
+                    "line": 230,
                     "modifierKind": [
                         148
                     ]
@@ -9619,7 +9755,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 195,
+                    "line": 228,
                     "modifierKind": [
                         148
                     ]
@@ -9633,7 +9769,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 205,
+                    "line": 238,
                     "modifierKind": [
                         148
                     ]
@@ -9660,7 +9796,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 379,
+                    "line": 412,
                     "deprecated": false,
                     "deprecationMessage": ""
                 },
@@ -9743,7 +9879,7 @@
                     "optional": false,
                     "returnType": "DrxEditableCellDefDirective | undefined",
                     "typeParameters": [],
-                    "line": 259,
+                    "line": 292,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "jsdoctags": [
@@ -9775,7 +9911,7 @@
                     "optional": false,
                     "returnType": "string[]",
                     "typeParameters": [],
-                    "line": 684,
+                    "line": 717,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "jsdoctags": [
@@ -9793,12 +9929,83 @@
                     ]
                 },
                 {
+                    "name": "columnMinimum",
+                    "args": [
+                        {
+                            "name": "column",
+                            "type": "DrxEditableTableColumn<T | D>",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": ""
+                        }
+                    ],
+                    "optional": false,
+                    "returnType": "number",
+                    "typeParameters": [],
+                    "line": 182,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\nLarguras mínimas centralizadas: nunca comprimir uma coluna até quebrar letras.",
+                    "description": "<p>Larguras mínimas centralizadas: nunca comprimir uma coluna até quebrar letras.</p>\n",
+                    "modifierKind": [
+                        123
+                    ],
+                    "jsdoctags": [
+                        {
+                            "name": "column",
+                            "type": "DrxEditableTableColumn<T | D>",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": "",
+                            "tagName": {
+                                "text": "param"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "columnWidthPx",
+                    "args": [
+                        {
+                            "name": "column",
+                            "type": "DrxEditableTableColumn<T | D>",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": ""
+                        }
+                    ],
+                    "optional": false,
+                    "returnType": "number",
+                    "typeParameters": [],
+                    "line": 196,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\nPercentuais passam a ter um piso em pixels, evitando encolhimento em notebooks.",
+                    "description": "<p>Percentuais passam a ter um piso em pixels, evitando encolhimento em notebooks.</p>\n",
+                    "jsdoctags": [
+                        {
+                            "name": "column",
+                            "type": "DrxEditableTableColumn<T | D>",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": "",
+                            "tagName": {
+                                "text": "param"
+                            }
+                        }
+                    ]
+                },
+                {
                     "name": "commitDraft",
                     "args": [],
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 443,
+                    "line": 476,
                     "deprecated": false,
                     "deprecationMessage": ""
                 },
@@ -9825,7 +10032,7 @@
                     "optional": false,
                     "returnType": "string",
                     "typeParameters": [],
-                    "line": 643,
+                    "line": 676,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "jsdoctags": [
@@ -9868,7 +10075,7 @@
                     "optional": false,
                     "returnType": "unknown",
                     "typeParameters": [],
-                    "line": 661,
+                    "line": 694,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "jsdoctags": [
@@ -9900,7 +10107,7 @@
                     "optional": false,
                     "returnType": "DrxEditableEditorDefDirective | undefined",
                     "typeParameters": [],
-                    "line": 268,
+                    "line": 301,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "jsdoctags": [
@@ -9923,7 +10130,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 859,
+                    "line": 892,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "modifierKind": [
@@ -9945,7 +10152,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 826,
+                    "line": 859,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "modifierKind": [
@@ -9980,7 +10187,7 @@
                     "optional": false,
                     "returnType": "boolean",
                     "typeParameters": [],
-                    "line": 884,
+                    "line": 917,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "modifierKind": [
@@ -10015,7 +10222,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 571,
+                    "line": 604,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "jsdoctags": [
@@ -10047,7 +10254,7 @@
                     "optional": false,
                     "returnType": "boolean",
                     "typeParameters": [],
-                    "line": 296,
+                    "line": 329,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "jsdoctags": [
@@ -10079,7 +10286,7 @@
                     "optional": false,
                     "returnType": "boolean",
                     "typeParameters": [],
-                    "line": 740,
+                    "line": 773,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "jsdoctags": [
@@ -10111,7 +10318,7 @@
                     "optional": false,
                     "returnType": "boolean",
                     "typeParameters": [],
-                    "line": 724,
+                    "line": 757,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "jsdoctags": [
@@ -10247,7 +10454,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 311,
+                    "line": 344,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "jsdoctags": [
@@ -10290,7 +10497,7 @@
                     "optional": false,
                     "returnType": "number | null",
                     "typeParameters": [],
-                    "line": 964,
+                    "line": 997,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "modifierKind": [
@@ -10325,7 +10532,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 302,
+                    "line": 335,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "jsdoctags": [
@@ -10357,7 +10564,7 @@
                     "optional": false,
                     "returnType": "Promise<void>",
                     "typeParameters": [],
-                    "line": 391,
+                    "line": 424,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "modifierKind": [
@@ -10383,7 +10590,7 @@
                     "optional": false,
                     "returnType": "number",
                     "typeParameters": [],
-                    "line": 289,
+                    "line": 322,
                     "deprecated": false,
                     "deprecationMessage": ""
                 },
@@ -10418,7 +10625,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 756,
+                    "line": 789,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "modifierKind": [
@@ -10476,7 +10683,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 801,
+                    "line": 834,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "modifierKind": [
@@ -10503,7 +10710,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 818,
+                    "line": 851,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "modifierKind": [
@@ -10525,7 +10732,7 @@
                     "optional": false,
                     "returnType": "HTMLElement | null",
                     "typeParameters": [],
-                    "line": 937,
+                    "line": 970,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "modifierKind": [
@@ -10551,7 +10758,7 @@
                     "optional": false,
                     "returnType": "DrxEditableRowActionsDefDirective | undefined",
                     "typeParameters": [],
-                    "line": 283,
+                    "line": 316,
                     "deprecated": false,
                     "deprecationMessage": ""
                 },
@@ -10561,7 +10768,7 @@
                     "optional": false,
                     "returnType": "DrxEditableRowDetailsDefDirective | undefined",
                     "typeParameters": [],
-                    "line": 277,
+                    "line": 310,
                     "deprecated": false,
                     "deprecationMessage": ""
                 },
@@ -10580,7 +10787,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 354,
+                    "line": 387,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "jsdoctags": [
@@ -10827,7 +11034,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 701,
+                    "line": 734,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "jsdoctags": [
@@ -10870,7 +11077,7 @@
                     "optional": false,
                     "returnType": "string[]",
                     "typeParameters": [],
-                    "line": 341,
+                    "line": 374,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "jsdoctags": [
@@ -10905,13 +11112,13 @@
             "description": "",
             "rawdescription": "\n",
             "type": "component",
-            "sourceCode": "import { NgTemplateOutlet } from '@angular/common';\nimport {\n  ChangeDetectionStrategy,\n  Component,\n  ElementRef,\n  computed,\n  contentChild,\n  contentChildren,\n  input,\n  model,\n  output,\n  signal,\n  viewChild,\n} from '@angular/core';\n\nimport { HubIconComponent } from '../icons/hub-icon.component';\nimport {\n  DrxEditableCellDefDirective,\n  DrxEditableTreeCellDefDirective,\n  DrxEditableEditorDefDirective,\n  DrxEditableRowActionsDefDirective,\n  DrxEditableRowDetailsDefDirective,\n} from './editable-table.directives';\nimport type {\n  DrxEditableTreeNode,\n  DrxEditableRowExpansion,\n  DrxEditableTreeExpansion,\n  DrxEditableVisibleTreeNode,\n  DrxEditableCommitResult,\n  DrxEditableDuplicateEvent,\n  DrxEditableDuplicateStrategy,\n  DrxEditableResponsiveLayout,\n  DrxEditableRowChanged,\n  DrxEditableRowRemoved,\n  DrxEditableTableColumn,\n  DrxEditableTableKey,\n  DrxEditableValidationErrors,\n} from './editable-table.types';\n\n@Component({\n  selector: 'drx-editable-table',\n  standalone: true,\n  imports: [NgTemplateOutlet, HubIconComponent],\n  templateUrl: './editable-table.component.html',\n  styleUrl: './editable-table.component.scss',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class DrxEditableTableComponent<T, D extends object> {\n  readonly columns = input.required<readonly DrxEditableTableColumn<T, D>[]>();\n  readonly rows = model<readonly T[]>([]);\n  readonly draft = model.required<D>();\n\n  readonly rowKey = input.required<(row: T) => DrxEditableTableKey>();\n  readonly createDraft = input.required<() => D>();\n  readonly toDraft = input.required<(row: T) => D>();\n  readonly createRow = input.required<(draft: D) => T>();\n  readonly updateRow = input.required<(row: T, draft: D) => T>();\n  readonly mergeRow = input<((row: T, draft: D) => T) | null>(null);\n  readonly validate = input<(draft: D) => DrxEditableValidationErrors>(() => ({}));\n\n  readonly findDuplicate = input<\n    ((rows: readonly T[], draft: D) => T | undefined) | null\n  >(null);\n\n  readonly duplicateStrategy =\n    input<DrxEditableDuplicateStrategy>('reject');\n\n  readonly duplicateErrorText =\n    input('Este item já foi adicionado.');\n\n  readonly editable = input(true);\n  readonly busy = input(false);\n  readonly showActions = input(true);\n\n  readonly canEditRow = input<(row: T) => boolean>(() => true);\n  readonly canRemoveRow = input<(row: T) => boolean>(() => true);\n  readonly rowState = input<(row: T) => string | null>(() => null);\n\n  /** null mantém o comportamento anterior de drxEditableRowDetails. */\n  readonly rowChildren = input<((row: T) => readonly DrxEditableTreeNode[]) | null>(null);\n  readonly isRowExpandable = input<((row: T) => boolean) | null>(null);\n  readonly rowChildrenStatus = input<(row: T) => string>(() => '');\n  readonly treeColumn = input<string | null>(null);\n  readonly treeRowLabel = input<(row: T) => string>(() => 'itens da linha');\n  readonly expandedRowKeys = model<readonly DrxEditableTableKey[]>([]);\n  readonly expandedTreeKeys = model<readonly string[]>([]);\n  readonly rowExpansionChange = output<DrxEditableRowExpansion<T>>();\n  readonly treeExpansionChange = output<DrxEditableTreeExpansion<T>>();\n\n  private readonly treeCellDefinitions = contentChildren<DrxEditableTreeCellDefDirective<T>>(\n    DrxEditableTreeCellDefDirective, { descendants: true },\n  );\n\n  readonly visibleTreeRows = computed(() => {\n    const result = new Map<DrxEditableTableKey, DrxEditableVisibleTreeNode[]>();\n    const children = this.rowChildren();\n    if (!children) return result;\n    const expanded = new Set(this.expandedTreeKeys());\n    const roots = new Set(this.expandedRowKeys());\n    for (const row of this.rows()) {\n      const rootKey = this.rowKey()(row);\n      if (!roots.has(rootKey)) continue;\n      const visible: DrxEditableVisibleTreeNode[] = [];\n      const visit = (nodes: readonly DrxEditableTreeNode[], path: readonly DrxEditableTableKey[],\n        ancestors: ReadonlySet<DrxEditableTreeNode>): void => {\n        for (const node of nodes) {\n          // Guard against accidental object cycles in caller-provided data.\n          if (ancestors.has(node)) continue;\n          const nextPath = [...path, node.key];\n          const key = this.treeKey(rootKey, nextPath);\n          visible.push({ node, path: nextPath, key, depth: nextPath.length });\n          if (expanded.has(key) && node.children?.length) {\n            visit(node.children, nextPath, new Set([...ancestors, node]));\n          }\n        }\n      };\n      visit(children(row), [], new Set());\n      result.set(rootKey, visible);\n    }\n    return result;\n  });\n\n  treeCellTemplate(key: string): DrxEditableTreeCellDefDirective<T> | undefined {\n    return this.treeCellDefinitions().find(definition => definition.columnKey() === key);\n  }\n\n  isTreeColumn(key: string): boolean {\n    return key === (this.treeColumn() ?? this.columns()[0]?.key);\n  }\n\n  canExpand(row: T): boolean {\n    return this.rowChildren() !== null &&\n      (this.isRowExpandable()?.(row) ?? Boolean(this.rowChildren()?.(row).length));\n  }\n\n  isRowExpanded(row: T): boolean {\n    return this.expandedRowKeys().includes(this.rowKey()(row));\n  }\n\n  toggleRowExpansion(row: T, event?: Event): void {\n    event?.stopPropagation();\n    if (!this.canExpand(row)) return;\n    const key = this.rowKey()(row);\n    const expanded = !this.isRowExpanded(row);\n    this.expandedRowKeys.update(keys => expanded ? [...keys, key] : keys.filter(value => value !== key));\n    this.rowExpansionChange.emit({ row, expanded });\n  }\n\n  canExpandTreeNode(node: DrxEditableTreeNode): boolean {\n    return node.expandable ?? Boolean(node.children?.length);\n  }\n\n  isTreeNodeExpanded(key: string): boolean {\n    return this.expandedTreeKeys().includes(key);\n  }\n\n  toggleTreeExpansion(row: T, entry: DrxEditableVisibleTreeNode, event?: Event): void {\n    event?.stopPropagation();\n    if (!this.canExpandTreeNode(entry.node)) return;\n    const expanded = !this.isTreeNodeExpanded(entry.key);\n    this.expandedTreeKeys.update(keys => expanded ? [...keys, entry.key] : keys.filter(key => key !== entry.key));\n    this.treeExpansionChange.emit({ row, node: entry.node, path: entry.path, expanded });\n  }\n\n  private treeKey(root: DrxEditableTableKey, path: readonly DrxEditableTableKey[]): string {\n    return JSON.stringify([root, ...path]);\n  }\n\n  readonly isDraftEmpty =\n    input<((draft: D) => boolean) | null>(null);\n\n  readonly confirmRemove =\n    input<((row: T) => boolean | Promise<boolean>) | null>(null);\n\n  readonly ariaLabel = input('Tabela editável');\n  readonly emptyText = input('Nenhum item cadastrado.');\n  readonly actionsLabel = input('Ações');\n  readonly addLabel = input('Adicionar item');\n  readonly saveLabel = input('Salvar alteração');\n\n  readonly responsiveLayout =\n    input<DrxEditableResponsiveLayout>('scroll');\n\n  readonly rowAdded = output<T>();\n  readonly rowChanged = output<DrxEditableRowChanged<T>>();\n  readonly rowRemoved = output<DrxEditableRowRemoved<T>>();\n  readonly committed = output<DrxEditableCommitResult<T>>();\n  readonly duplicateFound = output<DrxEditableDuplicateEvent<T, D>>();\n  readonly invalidCommit = output<DrxEditableValidationErrors>();\n  readonly editStarted = output<T>();\n  readonly editCancelled = output<void>();\n\n  readonly editingKey = signal<DrxEditableTableKey | null>(null);\n  readonly tableError = signal('');\n  readonly validationAttempted = signal(false);\n\n  readonly touchedColumns = signal<ReadonlySet<string>>(\n    new Set<string>(),\n  );\n\n  readonly isEditing = computed(\n    () => this.editingKey() !== null,\n  );\n\n  readonly validationErrors = computed(\n    () => this.validate()(this.draft()),\n  );\n\n  readonly canCommit = computed(\n    () =>\n      this.editable() &&\n      !this.busy() &&\n      Object.keys(this.validationErrors()).length === 0,\n  );\n\n  readonly draftDirty = computed(() => {\n    const draft = this.draft();\n    const customCheck = this.isDraftEmpty();\n\n    if (customCheck) {\n      return !customCheck(draft);\n    }\n\n    return (\n      JSON.stringify(draft) !==\n      JSON.stringify(this.createDraft()())\n    );\n  });\n\n  private readonly draftRow =\n    viewChild<ElementRef<HTMLTableRowElement>>('draftRow');\n\n  private readonly cellDefinitions =\n    contentChildren<DrxEditableCellDefDirective<T, D>>(\n      DrxEditableCellDefDirective,\n      { descendants: true },\n    );\n\n  private readonly editorDefinitions =\n    contentChildren<DrxEditableEditorDefDirective<T, D>>(\n      DrxEditableEditorDefDirective,\n      { descendants: true },\n    );\n\n  private readonly rowDetailsDefinition =\n    contentChild<DrxEditableRowDetailsDefDirective<T>>(\n      DrxEditableRowDetailsDefDirective,\n    );\n\n  private readonly rowActionsDefinition =\n    contentChild<DrxEditableRowActionsDefDirective<T>>(\n      DrxEditableRowActionsDefDirective,\n    );\n\n  readonly patchDraftContext = (\n    changes: Partial<D>,\n  ): void => this.patchDraft(changes);\n\n  cellTemplate(\n    columnKey: string,\n  ): DrxEditableCellDefDirective<T, D> | undefined {\n    return this.cellDefinitions().find(\n      (definition) =>\n        definition.columnKey() === columnKey,\n    );\n  }\n\n  editorTemplate(\n    columnKey: string,\n  ): DrxEditableEditorDefDirective<T, D> | undefined {\n    return this.editorDefinitions().find(\n      (definition) =>\n        definition.columnKey() === columnKey,\n    );\n  }\n\n  rowDetailsTemplate():\n    | DrxEditableRowDetailsDefDirective<T>\n    | undefined {\n    return this.rowDetailsDefinition();\n  }\n\n  rowActionsTemplate():\n    | DrxEditableRowActionsDefDirective<T>\n    | undefined {\n    return this.rowActionsDefinition();\n  }\n\n  renderedColumnCount(): number {\n    return (\n      this.columns().length +\n      (this.showActions() ? 1 : 0)\n    );\n  }\n\n  isEditingRow(row: T): boolean {\n    return (\n      this.editingKey() === this.rowKey()(row)\n    );\n  }\n\n  patchDraft(changes: Partial<D>): void {\n    this.tableError.set('');\n\n    this.draft.update((current) => ({\n      ...current,\n      ...changes,\n    }));\n  }\n\n  markColumnTouched(\n    columnKey: string,\n    event?: FocusEvent,\n  ): void {\n    const cell =\n      event?.currentTarget as HTMLElement | null;\n\n    const nextTarget =\n      event?.relatedTarget as Node | null;\n\n    if (\n      cell &&\n      nextTarget &&\n      cell.contains(nextTarget)\n    ) {\n      return;\n    }\n\n    this.touchedColumns.update((current) => {\n      if (current.has(columnKey)) {\n        return current;\n      }\n\n      const next = new Set(current);\n      next.add(columnKey);\n\n      return next;\n    });\n  }\n\n  visibleColumnErrors(\n    columnKey: string,\n  ): readonly string[] {\n    if (\n      !this.validationAttempted() &&\n      !this.touchedColumns().has(columnKey)\n    ) {\n      return [];\n    }\n\n    return this.columnErrors(columnKey);\n  }\n\n  startEditing(row: T): void {\n    if (\n      !this.editable() ||\n      this.busy() ||\n      !this.canEditRow()(row)\n    ) {\n      return;\n    }\n\n    this.tableError.set('');\n    this.resetValidationState();\n\n    this.editingKey.set(\n      this.rowKey()(row),\n    );\n\n    this.draft.set(\n      this.toDraft()(row),\n    );\n\n    this.editStarted.emit(row);\n\n    this.focusFirstEditor();\n  }\n\n  cancelEditing(): void {\n    if (\n      !this.isEditing() &&\n      !this.draftDirty()\n    ) {\n      return;\n    }\n\n    this.resetDraft();\n    this.editCancelled.emit();\n  }\n\n  async remove(row: T): Promise<void> {\n    if (\n      !this.editable() ||\n      this.busy() ||\n      !this.canRemoveRow()(row)\n    ) {\n      return;\n    }\n\n    const confirmRemove =\n      this.confirmRemove();\n\n    if (\n      confirmRemove &&\n      !(await confirmRemove(row))\n    ) {\n      return;\n    }\n\n    const currentRows = this.rows();\n    const key = this.rowKey()(row);\n\n    const index = currentRows.findIndex(\n      (current) =>\n        this.rowKey()(current) === key,\n    );\n\n    if (index < 0) {\n      return;\n    }\n\n    this.rows.set(\n      currentRows.filter(\n        (_, currentIndex) =>\n          currentIndex !== index,\n      ),\n    );\n\n    this.expandedRowKeys.update(keys => keys.filter(value => value !== key));\n    const treePrefix = JSON.stringify([key]).slice(0, -1) + ',';\n    this.expandedTreeKeys.update(keys => keys.filter(value => !value.startsWith(treePrefix)));\n\n    this.rowRemoved.emit({\n      row,\n      index,\n    });\n\n    if (this.editingKey() === key) {\n      this.resetDraft();\n    }\n  }\n\n  commitDraft(): void {\n    this.validationAttempted.set(true);\n\n    const errors =\n      this.validationErrors();\n\n    if (!this.canCommit()) {\n      this.invalidCommit.emit(errors);\n      this.focusFirstInvalidEditor(errors);\n      return;\n    }\n\n    const draft = this.draft();\n    const currentRows = this.rows();\n    const editingKey = this.editingKey();\n\n    const editingIndex =\n      editingKey === null\n        ? -1\n        : currentRows.findIndex(\n          (row) =>\n            this.rowKey()(row) ===\n            editingKey,\n        );\n\n    const duplicate =\n      this.findDuplicate()?.(\n        currentRows,\n        draft,\n      );\n\n    const duplicateIndex = duplicate\n      ? currentRows.findIndex(\n        (row) =>\n          this.rowKey()(row) ===\n          this.rowKey()(duplicate),\n      )\n      : -1;\n\n    const duplicatesAnotherRow =\n      duplicateIndex >= 0 &&\n      duplicateIndex !== editingIndex;\n\n    if (\n      duplicatesAnotherRow &&\n      this.duplicateStrategy() !== 'allow'\n    ) {\n      const strategy =\n        this.duplicateStrategy();\n\n      this.duplicateFound.emit({\n        existing: duplicate!,\n        draft,\n        strategy,\n      });\n\n      if (\n        strategy === 'reject' ||\n        editingIndex >= 0\n      ) {\n        this.tableError.set(\n          this.duplicateErrorText(),\n        );\n\n        this.focusFirstEditor();\n        return;\n      }\n\n      const updater =\n        strategy === 'merge' &&\n        this.mergeRow()\n          ? this.mergeRow()!\n          : this.updateRow();\n\n      const nextRow = updater(\n        duplicate!,\n        draft,\n      );\n\n      this.replaceRow(\n        duplicateIndex,\n        nextRow,\n        strategy === 'merge'\n          ? 'merged'\n          : 'replaced',\n      );\n\n      return;\n    }\n\n    if (editingIndex >= 0) {\n      const nextRow =\n        this.updateRow()(\n          currentRows[editingIndex],\n          draft,\n        );\n\n      this.replaceRow(\n        editingIndex,\n        nextRow,\n        'updated',\n      );\n\n      return;\n    }\n\n    const nextRow =\n      this.createRow()(draft);\n\n    const index =\n      currentRows.length;\n\n    this.rows.set([\n      ...currentRows,\n      nextRow,\n    ]);\n\n    this.rowAdded.emit(nextRow);\n\n    this.committed.emit({\n      row: nextRow,\n      mode: 'inserted',\n      index,\n    });\n\n    this.resetDraft(true);\n  }\n\n  handleDraftKeydown(\n    event: KeyboardEvent,\n  ): void {\n    if (\n      event.defaultPrevented ||\n      event.isComposing ||\n      event.repeat ||\n      !this.editable() ||\n      this.busy()\n    ) {\n      return;\n    }\n\n    const target = event.target;\n\n    if (!(target instanceof HTMLElement)) {\n      return;\n    }\n\n    /*\n     * Enquanto um autocomplete está com sua lista aberta,\n     * ele é responsável pelo Enter.\n     */\n    if (\n      target.closest(\n        '[aria-expanded=\"true\"]',\n      )\n    ) {\n      return;\n    }\n\n    if (event.key === 'Escape') {\n      event.preventDefault();\n      event.stopPropagation();\n\n      this.cancelEditing();\n      return;\n    }\n\n    if (\n      event.key !== 'Enter' ||\n      event.altKey ||\n      event.ctrlKey ||\n      event.metaKey ||\n      event.shiftKey\n    ) {\n      return;\n    }\n\n    const commit = target.closest(\n      '[drxEditableCommitOnEnter]',\n    );\n\n    const advance = target.closest(\n      '[drxEditableNextOnEnter]',\n    );\n\n    if (!commit && !advance) {\n      return;\n    }\n\n    event.preventDefault();\n    event.stopPropagation();\n\n    if (\n      commit ||\n      !this.focusNextEditor(target)\n    ) {\n      this.commitDraft();\n    }\n  }\n\n  displayValue(\n    row: T,\n    column: DrxEditableTableColumn<T, D>,\n  ): string {\n    if (column.display) {\n      return column.display(row);\n    }\n\n    const value =\n      column.value(row);\n\n    return value === null ||\n    value === undefined ||\n    value === ''\n      ? '-'\n      : String(value);\n  }\n\n  draftValue(\n    column: DrxEditableTableColumn<T, D>,\n  ): unknown {\n    if (column.draftValue) {\n      return column.draftValue(\n        this.draft(),\n      );\n    }\n\n    const field =\n      column.draftField ??\n      column.key;\n\n    return (\n      (\n        this.draft() as Record<\n          string,\n          unknown\n        >\n      )[field] ?? ''\n    );\n  }\n\n  columnErrors(\n    columnKey: string,\n  ): readonly string[] {\n    const error =\n      this.validationErrors()[\n        columnKey\n        ];\n\n    if (!error) {\n      return [];\n    }\n\n    return typeof error === 'string'\n      ? [error]\n      : error;\n  }\n\n  updateDefaultEditor(\n    column: DrxEditableTableColumn<T, D>,\n    event: Event,\n  ): void {\n    const inputElement =\n      event.target as HTMLInputElement;\n\n    const field =\n      column.draftField ??\n      column.key;\n\n    const value =\n      column.editor === 'number'\n        ? this.parseNullableNumber(\n          inputElement.value,\n        )\n        : inputElement.value;\n\n    this.patchDraft({\n      [field]: value,\n    } as Partial<D>);\n  }\n\n  isLastEditableColumn(\n    column: DrxEditableTableColumn<T, D>,\n  ): boolean {\n    const editableColumns =\n      this.columns().filter(\n        (current) =>\n          current.editor !== 'none' &&\n          current.editor !== 'readonly',\n      );\n\n    return (\n      editableColumns.at(-1)?.key ===\n      column.key\n    );\n  }\n\n  isFirstEditableColumn(\n    column: DrxEditableTableColumn<T, D>,\n  ): boolean {\n    const editableColumns =\n      this.columns().filter(\n        (current) =>\n          current.editor !== 'none' &&\n          current.editor !== 'readonly',\n      );\n\n    return (\n      editableColumns[0]?.key ===\n      column.key\n    );\n  }\n\n  private replaceRow(\n    index: number,\n    current: T,\n    mode:\n      | 'updated'\n      | 'replaced'\n      | 'merged',\n  ): void {\n    const currentRows = this.rows();\n    const previous =\n      currentRows[index];\n\n    this.rows.set(\n      currentRows.map(\n        (row, currentIndex) =>\n          currentIndex === index\n            ? current\n            : row,\n      ),\n    );\n\n    this.rowChanged.emit({\n      previous,\n      current,\n      index,\n    });\n\n    this.committed.emit({\n      row: current,\n      mode,\n      index,\n    });\n\n    /*\n     * Atualização de uma linha existente encerra a edição\n     * sem jogar o foco automaticamente para a linha de inclusão.\n     *\n     * Insert / replace / merge continuam preparando a linha\n     * para um novo lançamento.\n     */\n    this.resetDraft(\n      mode !== 'updated',\n    );\n  }\n\n  private resetDraft(\n    refocus = false,\n  ): void {\n    this.tableError.set('');\n    this.editingKey.set(null);\n\n    this.resetValidationState();\n\n    this.draft.set(\n      this.createDraft()(),\n    );\n\n    if (refocus) {\n      this.focusFirstEditor();\n    }\n  }\n\n  private resetValidationState(): void {\n    this.validationAttempted.set(false);\n\n    this.touchedColumns.set(\n      new Set<string>(),\n    );\n  }\n\n  private focusFirstInvalidEditor(\n    errors: DrxEditableValidationErrors,\n  ): void {\n    const firstInvalidKey =\n      this.columns().find(\n        (column) =>\n          errors[column.key],\n      )?.key;\n\n    if (!firstInvalidKey) {\n      this.focusFirstEditor();\n      return;\n    }\n\n    queueMicrotask(() => {\n      const cell = [\n        ...(this.draftRow()\n          ?.nativeElement.querySelectorAll<HTMLElement>(\n            '[data-column-key]',\n          ) ?? []),\n      ].find(\n        (element) =>\n          element.dataset[\n            'columnKey'\n            ] === firstInvalidKey,\n      );\n\n      this.resolveFocusable(\n        cell,\n      )?.focus();\n    });\n  }\n\n  private focusFirstEditor(): void {\n    queueMicrotask(() => {\n      const row =\n        this.draftRow()?.nativeElement;\n\n      const marked =\n        row?.querySelector<HTMLElement>(\n          '[drxEditableAutofocus]',\n        );\n\n      const fallback =\n        row?.querySelector<HTMLElement>(\n          'input:not([readonly]):not([disabled]), ' +\n          'select:not([disabled]), ' +\n          'textarea:not([readonly]):not([disabled]), ' +\n          'button:not([disabled]), ' +\n          '[tabindex]:not([tabindex=\"-1\"])',\n        );\n\n      this.resolveFocusable(\n        marked ?? fallback,\n      )?.focus();\n    });\n  }\n\n  private focusNextEditor(\n    target: HTMLElement,\n  ): boolean {\n    const row =\n      this.draftRow()?.nativeElement;\n\n    if (!row) {\n      return false;\n    }\n\n    const currentCell =\n      target.closest<HTMLElement>(\n        '[data-column-key]',\n      );\n\n    const cells = Array.from(\n      row.children,\n    ).filter(\n      (\n        element,\n      ): element is HTMLElement =>\n        element instanceof HTMLElement &&\n        element.hasAttribute(\n          'data-column-key',\n        ),\n    );\n\n    const currentIndex =\n      currentCell\n        ? cells.indexOf(currentCell)\n        : -1;\n\n    if (currentIndex < 0) {\n      return false;\n    }\n\n    for (\n      const cell of cells.slice(\n      currentIndex + 1,\n    )\n      ) {\n      const editor =\n        this.resolveFocusable(cell);\n\n      if (editor) {\n        editor.focus();\n        return true;\n      }\n    }\n\n    return false;\n  }\n\n  private resolveFocusable(\n    element:\n      | HTMLElement\n      | null\n      | undefined,\n  ): HTMLElement | null {\n    if (!element) {\n      return null;\n    }\n\n    if (\n      element.matches(\n        'input, select, textarea, button, [tabindex]',\n      )\n    ) {\n      return element;\n    }\n\n    return element.querySelector<HTMLElement>(\n      'input:not([disabled]), ' +\n      'select:not([disabled]), ' +\n      'textarea:not([disabled]), ' +\n      'button:not([disabled]), ' +\n      '[tabindex]:not([tabindex=\"-1\"])',\n    );\n  }\n\n  private parseNullableNumber(\n    value: string,\n  ): number | null {\n    const normalized = value\n      .trim()\n      .replace(/\\s/g, '')\n      .replace(',', '.');\n\n    if (!normalized) {\n      return null;\n    }\n\n    const parsed =\n      Number(normalized);\n\n    return Number.isFinite(parsed)\n      ? parsed\n      : null;\n  }\n}\n",
+            "sourceCode": "import { NgTemplateOutlet } from '@angular/common';\nimport {\n  ChangeDetectionStrategy,\n  Component,\n  ElementRef,\n  computed,\n  contentChild,\n  contentChildren,\n  input,\n  model,\n  output,\n  signal,\n  viewChild,\n} from '@angular/core';\n\nimport { HubIconComponent } from '../icons/hub-icon.component';\nimport {\n  DrxEditableCellDefDirective,\n  DrxEditableTreeCellDefDirective,\n  DrxEditableEditorDefDirective,\n  DrxEditableRowActionsDefDirective,\n  DrxEditableRowDetailsDefDirective,\n} from './editable-table.directives';\nimport type {\n  DrxEditableTreeNode,\n  DrxEditableRowExpansion,\n  DrxEditableTreeExpansion,\n  DrxEditableVisibleTreeNode,\n  DrxEditableCommitResult,\n  DrxEditableDuplicateEvent,\n  DrxEditableDuplicateStrategy,\n  DrxEditableResponsiveLayout,\n  DrxEditableRowChanged,\n  DrxEditableRowRemoved,\n  DrxEditableTableColumn,\n  DrxEditableTableKey,\n  DrxEditableValidationErrors,\n} from './editable-table.types';\n\n@Component({\n  selector: 'drx-editable-table',\n  standalone: true,\n  imports: [NgTemplateOutlet, HubIconComponent],\n  templateUrl: './editable-table.component.html',\n  styleUrl: './editable-table.component.scss',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class DrxEditableTableComponent<T, D extends object> {\n  readonly columns = input.required<readonly DrxEditableTableColumn<T, D>[]>();\n  readonly rows = model<readonly T[]>([]);\n  readonly draft = model.required<D>();\n\n  readonly rowKey = input.required<(row: T) => DrxEditableTableKey>();\n  readonly createDraft = input.required<() => D>();\n  readonly toDraft = input.required<(row: T) => D>();\n  readonly createRow = input.required<(draft: D) => T>();\n  readonly updateRow = input.required<(row: T, draft: D) => T>();\n  readonly mergeRow = input<((row: T, draft: D) => T) | null>(null);\n  readonly validate = input<(draft: D) => DrxEditableValidationErrors>(() => ({}));\n\n  readonly findDuplicate = input<\n    ((rows: readonly T[], draft: D) => T | undefined) | null\n  >(null);\n\n  readonly duplicateStrategy =\n    input<DrxEditableDuplicateStrategy>('reject');\n\n  readonly duplicateErrorText =\n    input('Este item já foi adicionado.');\n\n  readonly editable = input(true);\n  readonly busy = input(false);\n  readonly showActions = input(true);\n\n  readonly canEditRow = input<(row: T) => boolean>(() => true);\n  readonly canRemoveRow = input<(row: T) => boolean>(() => true);\n  readonly rowState = input<(row: T) => string | null>(() => null);\n\n  /** null mantém o comportamento anterior de drxEditableRowDetails. */\n  readonly rowChildren = input<((row: T) => readonly DrxEditableTreeNode[]) | null>(null);\n  readonly isRowExpandable = input<((row: T) => boolean) | null>(null);\n  readonly rowChildrenStatus = input<(row: T) => string>(() => '');\n  readonly treeColumn = input<string | null>(null);\n  readonly treeRowLabel = input<(row: T) => string>(() => 'itens da linha');\n  readonly expandedRowKeys = model<readonly DrxEditableTableKey[]>([]);\n  readonly expandedTreeKeys = model<readonly string[]>([]);\n  readonly rowExpansionChange = output<DrxEditableRowExpansion<T>>();\n  readonly treeExpansionChange = output<DrxEditableTreeExpansion<T>>();\n\n  private readonly treeCellDefinitions = contentChildren<DrxEditableTreeCellDefDirective<T>>(\n    DrxEditableTreeCellDefDirective, { descendants: true },\n  );\n\n  readonly visibleTreeRows = computed(() => {\n    const result = new Map<DrxEditableTableKey, DrxEditableVisibleTreeNode[]>();\n    const children = this.rowChildren();\n    if (!children) return result;\n    const expanded = new Set(this.expandedTreeKeys());\n    const roots = new Set(this.expandedRowKeys());\n    for (const row of this.rows()) {\n      const rootKey = this.rowKey()(row);\n      if (!roots.has(rootKey)) continue;\n      const visible: DrxEditableVisibleTreeNode[] = [];\n      const visit = (nodes: readonly DrxEditableTreeNode[], path: readonly DrxEditableTableKey[],\n        ancestors: ReadonlySet<DrxEditableTreeNode>): void => {\n        for (const node of nodes) {\n          // Guard against accidental object cycles in caller-provided data.\n          if (ancestors.has(node)) continue;\n          const nextPath = [...path, node.key];\n          const key = this.treeKey(rootKey, nextPath);\n          visible.push({ node, path: nextPath, key, depth: nextPath.length });\n          if (expanded.has(key) && node.children?.length) {\n            visit(node.children, nextPath, new Set([...ancestors, node]));\n          }\n        }\n      };\n      visit(children(row), [], new Set());\n      result.set(rootKey, visible);\n    }\n    return result;\n  });\n\n  treeCellTemplate(key: string): DrxEditableTreeCellDefDirective<T> | undefined {\n    return this.treeCellDefinitions().find(definition => definition.columnKey() === key);\n  }\n\n  isTreeColumn(key: string): boolean {\n    return key === (this.treeColumn() ?? this.columns()[0]?.key);\n  }\n\n  canExpand(row: T): boolean {\n    return this.rowChildren() !== null &&\n      (this.isRowExpandable()?.(row) ?? Boolean(this.rowChildren()?.(row).length));\n  }\n\n  isRowExpanded(row: T): boolean {\n    return this.expandedRowKeys().includes(this.rowKey()(row));\n  }\n\n  toggleRowExpansion(row: T, event?: Event): void {\n    event?.stopPropagation();\n    if (!this.canExpand(row)) return;\n    const key = this.rowKey()(row);\n    const expanded = !this.isRowExpanded(row);\n    this.expandedRowKeys.update(keys => expanded ? [...keys, key] : keys.filter(value => value !== key));\n    this.rowExpansionChange.emit({ row, expanded });\n  }\n\n  canExpandTreeNode(node: DrxEditableTreeNode): boolean {\n    return node.expandable ?? Boolean(node.children?.length);\n  }\n\n  isTreeNodeExpanded(key: string): boolean {\n    return this.expandedTreeKeys().includes(key);\n  }\n\n  toggleTreeExpansion(row: T, entry: DrxEditableVisibleTreeNode, event?: Event): void {\n    event?.stopPropagation();\n    if (!this.canExpandTreeNode(entry.node)) return;\n    const expanded = !this.isTreeNodeExpanded(entry.key);\n    this.expandedTreeKeys.update(keys => expanded ? [...keys, entry.key] : keys.filter(key => key !== entry.key));\n    this.treeExpansionChange.emit({ row, node: entry.node, path: entry.path, expanded });\n  }\n\n  private treeKey(root: DrxEditableTableKey, path: readonly DrxEditableTableKey[]): string {\n    return JSON.stringify([root, ...path]);\n  }\n\n  readonly isDraftEmpty =\n    input<((draft: D) => boolean) | null>(null);\n\n  readonly confirmRemove =\n    input<((row: T) => boolean | Promise<boolean>) | null>(null);\n\n  readonly ariaLabel = input('Tabela editável');\n  readonly emptyText = input('Nenhum item cadastrado.');\n  readonly actionsLabel = input('Ações');\n  readonly addLabel = input('Adicionar item');\n  readonly saveLabel = input('Salvar alteração');\n\n  /** Larguras mínimas centralizadas: nunca comprimir uma coluna até quebrar letras. */\n  private columnMinimum(column: DrxEditableTableColumn<T, D>): number {\n    const key = column.key.toLowerCase();\n    const label = column.label.toLowerCase();\n    if (/action|acoes|ações/.test(key)) return 130;\n    if (/description|descricao|descrição|composition|composicao|composição|supply|insumo|servico|serviço|item/.test(key)\n        || /descrição|composição|insumo|serviço/.test(label)) return 320;\n    if (/note|observ|especifica/.test(key + label)) return 190;\n    if (/price|valor|discount|desconto|total|quant|quantity/.test(key + label)) return 155;\n    if (/bdi/.test(key)) return 145;\n    if (/unit|unidade|order|ordem/.test(key + label)) return 105;\n    return column.editor && column.editor !== 'readonly' && column.editor !== 'none' ? 150 : 130;\n  }\n\n  /** Percentuais passam a ter um piso em pixels, evitando encolhimento em notebooks. */\n  columnWidthPx(column: DrxEditableTableColumn<T, D>): number {\n    const width = column.width?.trim();\n    const minimum = this.columnMinimum(column);\n    if (width) {\n      const pixel = /^([\\d.]+)px$/i.exec(width);\n      if (pixel) return Math.max(minimum, Number(pixel[1]));\n      const rem = /^([\\d.]+)rem$/i.exec(width);\n      if (rem) return Math.max(minimum, Number(rem[1]) * 16);\n      const percent = /^([\\d.]+)%$/.exec(width);\n      if (percent) return Math.max(minimum, Math.round(Number(percent[1]) * 12));\n    }\n    return minimum;\n  }\n\n  readonly tableMinWidthPx = computed(() => this.columns().reduce(\n    (total, column) => total + this.columnWidthPx(column), this.showActions() ? 150 : 0,\n  ));\n\n  readonly responsiveLayout =\n    input<DrxEditableResponsiveLayout>('scroll');\n\n  readonly rowAdded = output<T>();\n  readonly rowChanged = output<DrxEditableRowChanged<T>>();\n  readonly rowRemoved = output<DrxEditableRowRemoved<T>>();\n  readonly committed = output<DrxEditableCommitResult<T>>();\n  readonly duplicateFound = output<DrxEditableDuplicateEvent<T, D>>();\n  readonly invalidCommit = output<DrxEditableValidationErrors>();\n  readonly editStarted = output<T>();\n  readonly editCancelled = output<void>();\n\n  readonly editingKey = signal<DrxEditableTableKey | null>(null);\n  readonly tableError = signal('');\n  readonly validationAttempted = signal(false);\n\n  readonly touchedColumns = signal<ReadonlySet<string>>(\n    new Set<string>(),\n  );\n\n  readonly isEditing = computed(\n    () => this.editingKey() !== null,\n  );\n\n  readonly validationErrors = computed(\n    () => this.validate()(this.draft()),\n  );\n\n  readonly canCommit = computed(\n    () =>\n      this.editable() &&\n      !this.busy() &&\n      Object.keys(this.validationErrors()).length === 0,\n  );\n\n  readonly draftDirty = computed(() => {\n    const draft = this.draft();\n    const customCheck = this.isDraftEmpty();\n\n    if (customCheck) {\n      return !customCheck(draft);\n    }\n\n    return (\n      JSON.stringify(draft) !==\n      JSON.stringify(this.createDraft()())\n    );\n  });\n\n  private readonly draftRow =\n    viewChild<ElementRef<HTMLTableRowElement>>('draftRow');\n\n  private readonly cellDefinitions =\n    contentChildren<DrxEditableCellDefDirective<T, D>>(\n      DrxEditableCellDefDirective,\n      { descendants: true },\n    );\n\n  private readonly editorDefinitions =\n    contentChildren<DrxEditableEditorDefDirective<T, D>>(\n      DrxEditableEditorDefDirective,\n      { descendants: true },\n    );\n\n  private readonly rowDetailsDefinition =\n    contentChild<DrxEditableRowDetailsDefDirective<T>>(\n      DrxEditableRowDetailsDefDirective,\n    );\n\n  private readonly rowActionsDefinition =\n    contentChild<DrxEditableRowActionsDefDirective<T>>(\n      DrxEditableRowActionsDefDirective,\n    );\n\n  readonly patchDraftContext = (\n    changes: Partial<D>,\n  ): void => this.patchDraft(changes);\n\n  cellTemplate(\n    columnKey: string,\n  ): DrxEditableCellDefDirective<T, D> | undefined {\n    return this.cellDefinitions().find(\n      (definition) =>\n        definition.columnKey() === columnKey,\n    );\n  }\n\n  editorTemplate(\n    columnKey: string,\n  ): DrxEditableEditorDefDirective<T, D> | undefined {\n    return this.editorDefinitions().find(\n      (definition) =>\n        definition.columnKey() === columnKey,\n    );\n  }\n\n  rowDetailsTemplate():\n    | DrxEditableRowDetailsDefDirective<T>\n    | undefined {\n    return this.rowDetailsDefinition();\n  }\n\n  rowActionsTemplate():\n    | DrxEditableRowActionsDefDirective<T>\n    | undefined {\n    return this.rowActionsDefinition();\n  }\n\n  renderedColumnCount(): number {\n    return (\n      this.columns().length +\n      (this.showActions() ? 1 : 0)\n    );\n  }\n\n  isEditingRow(row: T): boolean {\n    return (\n      this.editingKey() === this.rowKey()(row)\n    );\n  }\n\n  patchDraft(changes: Partial<D>): void {\n    this.tableError.set('');\n\n    this.draft.update((current) => ({\n      ...current,\n      ...changes,\n    }));\n  }\n\n  markColumnTouched(\n    columnKey: string,\n    event?: FocusEvent,\n  ): void {\n    const cell =\n      event?.currentTarget as HTMLElement | null;\n\n    const nextTarget =\n      event?.relatedTarget as Node | null;\n\n    if (\n      cell &&\n      nextTarget &&\n      cell.contains(nextTarget)\n    ) {\n      return;\n    }\n\n    this.touchedColumns.update((current) => {\n      if (current.has(columnKey)) {\n        return current;\n      }\n\n      const next = new Set(current);\n      next.add(columnKey);\n\n      return next;\n    });\n  }\n\n  visibleColumnErrors(\n    columnKey: string,\n  ): readonly string[] {\n    if (\n      !this.validationAttempted() &&\n      !this.touchedColumns().has(columnKey)\n    ) {\n      return [];\n    }\n\n    return this.columnErrors(columnKey);\n  }\n\n  startEditing(row: T): void {\n    if (\n      !this.editable() ||\n      this.busy() ||\n      !this.canEditRow()(row)\n    ) {\n      return;\n    }\n\n    this.tableError.set('');\n    this.resetValidationState();\n\n    this.editingKey.set(\n      this.rowKey()(row),\n    );\n\n    this.draft.set(\n      this.toDraft()(row),\n    );\n\n    this.editStarted.emit(row);\n\n    this.focusFirstEditor();\n  }\n\n  cancelEditing(): void {\n    if (\n      !this.isEditing() &&\n      !this.draftDirty()\n    ) {\n      return;\n    }\n\n    this.resetDraft();\n    this.editCancelled.emit();\n  }\n\n  async remove(row: T): Promise<void> {\n    if (\n      !this.editable() ||\n      this.busy() ||\n      !this.canRemoveRow()(row)\n    ) {\n      return;\n    }\n\n    const confirmRemove =\n      this.confirmRemove();\n\n    if (\n      confirmRemove &&\n      !(await confirmRemove(row))\n    ) {\n      return;\n    }\n\n    const currentRows = this.rows();\n    const key = this.rowKey()(row);\n\n    const index = currentRows.findIndex(\n      (current) =>\n        this.rowKey()(current) === key,\n    );\n\n    if (index < 0) {\n      return;\n    }\n\n    this.rows.set(\n      currentRows.filter(\n        (_, currentIndex) =>\n          currentIndex !== index,\n      ),\n    );\n\n    this.expandedRowKeys.update(keys => keys.filter(value => value !== key));\n    const treePrefix = JSON.stringify([key]).slice(0, -1) + ',';\n    this.expandedTreeKeys.update(keys => keys.filter(value => !value.startsWith(treePrefix)));\n\n    this.rowRemoved.emit({\n      row,\n      index,\n    });\n\n    if (this.editingKey() === key) {\n      this.resetDraft();\n    }\n  }\n\n  commitDraft(): void {\n    this.validationAttempted.set(true);\n\n    const errors =\n      this.validationErrors();\n\n    if (!this.canCommit()) {\n      this.invalidCommit.emit(errors);\n      this.focusFirstInvalidEditor(errors);\n      return;\n    }\n\n    const draft = this.draft();\n    const currentRows = this.rows();\n    const editingKey = this.editingKey();\n\n    const editingIndex =\n      editingKey === null\n        ? -1\n        : currentRows.findIndex(\n          (row) =>\n            this.rowKey()(row) ===\n            editingKey,\n        );\n\n    const duplicate =\n      this.findDuplicate()?.(\n        currentRows,\n        draft,\n      );\n\n    const duplicateIndex = duplicate\n      ? currentRows.findIndex(\n        (row) =>\n          this.rowKey()(row) ===\n          this.rowKey()(duplicate),\n      )\n      : -1;\n\n    const duplicatesAnotherRow =\n      duplicateIndex >= 0 &&\n      duplicateIndex !== editingIndex;\n\n    if (\n      duplicatesAnotherRow &&\n      this.duplicateStrategy() !== 'allow'\n    ) {\n      const strategy =\n        this.duplicateStrategy();\n\n      this.duplicateFound.emit({\n        existing: duplicate!,\n        draft,\n        strategy,\n      });\n\n      if (\n        strategy === 'reject' ||\n        editingIndex >= 0\n      ) {\n        this.tableError.set(\n          this.duplicateErrorText(),\n        );\n\n        this.focusFirstEditor();\n        return;\n      }\n\n      const updater =\n        strategy === 'merge' &&\n        this.mergeRow()\n          ? this.mergeRow()!\n          : this.updateRow();\n\n      const nextRow = updater(\n        duplicate!,\n        draft,\n      );\n\n      this.replaceRow(\n        duplicateIndex,\n        nextRow,\n        strategy === 'merge'\n          ? 'merged'\n          : 'replaced',\n      );\n\n      return;\n    }\n\n    if (editingIndex >= 0) {\n      const nextRow =\n        this.updateRow()(\n          currentRows[editingIndex],\n          draft,\n        );\n\n      this.replaceRow(\n        editingIndex,\n        nextRow,\n        'updated',\n      );\n\n      return;\n    }\n\n    const nextRow =\n      this.createRow()(draft);\n\n    const index =\n      currentRows.length;\n\n    this.rows.set([\n      ...currentRows,\n      nextRow,\n    ]);\n\n    this.rowAdded.emit(nextRow);\n\n    this.committed.emit({\n      row: nextRow,\n      mode: 'inserted',\n      index,\n    });\n\n    this.resetDraft(true);\n  }\n\n  handleDraftKeydown(\n    event: KeyboardEvent,\n  ): void {\n    if (\n      event.defaultPrevented ||\n      event.isComposing ||\n      event.repeat ||\n      !this.editable() ||\n      this.busy()\n    ) {\n      return;\n    }\n\n    const target = event.target;\n\n    if (!(target instanceof HTMLElement)) {\n      return;\n    }\n\n    /*\n     * Enquanto um autocomplete está com sua lista aberta,\n     * ele é responsável pelo Enter.\n     */\n    if (\n      target.closest(\n        '[aria-expanded=\"true\"]',\n      )\n    ) {\n      return;\n    }\n\n    if (event.key === 'Escape') {\n      event.preventDefault();\n      event.stopPropagation();\n\n      this.cancelEditing();\n      return;\n    }\n\n    if (\n      event.key !== 'Enter' ||\n      event.altKey ||\n      event.ctrlKey ||\n      event.metaKey ||\n      event.shiftKey\n    ) {\n      return;\n    }\n\n    const commit = target.closest(\n      '[drxEditableCommitOnEnter]',\n    );\n\n    const advance = target.closest(\n      '[drxEditableNextOnEnter]',\n    );\n\n    if (!commit && !advance) {\n      return;\n    }\n\n    event.preventDefault();\n    event.stopPropagation();\n\n    if (\n      commit ||\n      !this.focusNextEditor(target)\n    ) {\n      this.commitDraft();\n    }\n  }\n\n  displayValue(\n    row: T,\n    column: DrxEditableTableColumn<T, D>,\n  ): string {\n    if (column.display) {\n      return column.display(row);\n    }\n\n    const value =\n      column.value(row);\n\n    return value === null ||\n    value === undefined ||\n    value === ''\n      ? '-'\n      : String(value);\n  }\n\n  draftValue(\n    column: DrxEditableTableColumn<T, D>,\n  ): unknown {\n    if (column.draftValue) {\n      return column.draftValue(\n        this.draft(),\n      );\n    }\n\n    const field =\n      column.draftField ??\n      column.key;\n\n    return (\n      (\n        this.draft() as Record<\n          string,\n          unknown\n        >\n      )[field] ?? ''\n    );\n  }\n\n  columnErrors(\n    columnKey: string,\n  ): readonly string[] {\n    const error =\n      this.validationErrors()[\n        columnKey\n        ];\n\n    if (!error) {\n      return [];\n    }\n\n    return typeof error === 'string'\n      ? [error]\n      : error;\n  }\n\n  updateDefaultEditor(\n    column: DrxEditableTableColumn<T, D>,\n    event: Event,\n  ): void {\n    const inputElement =\n      event.target as HTMLInputElement;\n\n    const field =\n      column.draftField ??\n      column.key;\n\n    const value =\n      column.editor === 'number'\n        ? this.parseNullableNumber(\n          inputElement.value,\n        )\n        : inputElement.value;\n\n    this.patchDraft({\n      [field]: value,\n    } as Partial<D>);\n  }\n\n  isLastEditableColumn(\n    column: DrxEditableTableColumn<T, D>,\n  ): boolean {\n    const editableColumns =\n      this.columns().filter(\n        (current) =>\n          current.editor !== 'none' &&\n          current.editor !== 'readonly',\n      );\n\n    return (\n      editableColumns.at(-1)?.key ===\n      column.key\n    );\n  }\n\n  isFirstEditableColumn(\n    column: DrxEditableTableColumn<T, D>,\n  ): boolean {\n    const editableColumns =\n      this.columns().filter(\n        (current) =>\n          current.editor !== 'none' &&\n          current.editor !== 'readonly',\n      );\n\n    return (\n      editableColumns[0]?.key ===\n      column.key\n    );\n  }\n\n  private replaceRow(\n    index: number,\n    current: T,\n    mode:\n      | 'updated'\n      | 'replaced'\n      | 'merged',\n  ): void {\n    const currentRows = this.rows();\n    const previous =\n      currentRows[index];\n\n    this.rows.set(\n      currentRows.map(\n        (row, currentIndex) =>\n          currentIndex === index\n            ? current\n            : row,\n      ),\n    );\n\n    this.rowChanged.emit({\n      previous,\n      current,\n      index,\n    });\n\n    this.committed.emit({\n      row: current,\n      mode,\n      index,\n    });\n\n    /*\n     * Atualização de uma linha existente encerra a edição\n     * sem jogar o foco automaticamente para a linha de inclusão.\n     *\n     * Insert / replace / merge continuam preparando a linha\n     * para um novo lançamento.\n     */\n    this.resetDraft(\n      mode !== 'updated',\n    );\n  }\n\n  private resetDraft(\n    refocus = false,\n  ): void {\n    this.tableError.set('');\n    this.editingKey.set(null);\n\n    this.resetValidationState();\n\n    this.draft.set(\n      this.createDraft()(),\n    );\n\n    if (refocus) {\n      this.focusFirstEditor();\n    }\n  }\n\n  private resetValidationState(): void {\n    this.validationAttempted.set(false);\n\n    this.touchedColumns.set(\n      new Set<string>(),\n    );\n  }\n\n  private focusFirstInvalidEditor(\n    errors: DrxEditableValidationErrors,\n  ): void {\n    const firstInvalidKey =\n      this.columns().find(\n        (column) =>\n          errors[column.key],\n      )?.key;\n\n    if (!firstInvalidKey) {\n      this.focusFirstEditor();\n      return;\n    }\n\n    queueMicrotask(() => {\n      const cell = [\n        ...(this.draftRow()\n          ?.nativeElement.querySelectorAll<HTMLElement>(\n            '[data-column-key]',\n          ) ?? []),\n      ].find(\n        (element) =>\n          element.dataset[\n            'columnKey'\n            ] === firstInvalidKey,\n      );\n\n      this.resolveFocusable(\n        cell,\n      )?.focus();\n    });\n  }\n\n  private focusFirstEditor(): void {\n    queueMicrotask(() => {\n      const row =\n        this.draftRow()?.nativeElement;\n\n      const marked =\n        row?.querySelector<HTMLElement>(\n          '[drxEditableAutofocus]',\n        );\n\n      const fallback =\n        row?.querySelector<HTMLElement>(\n          'input:not([readonly]):not([disabled]), ' +\n          'select:not([disabled]), ' +\n          'textarea:not([readonly]):not([disabled]), ' +\n          'button:not([disabled]), ' +\n          '[tabindex]:not([tabindex=\"-1\"])',\n        );\n\n      this.resolveFocusable(\n        marked ?? fallback,\n      )?.focus();\n    });\n  }\n\n  private focusNextEditor(\n    target: HTMLElement,\n  ): boolean {\n    const row =\n      this.draftRow()?.nativeElement;\n\n    if (!row) {\n      return false;\n    }\n\n    const currentCell =\n      target.closest<HTMLElement>(\n        '[data-column-key]',\n      );\n\n    const cells = Array.from(\n      row.children,\n    ).filter(\n      (\n        element,\n      ): element is HTMLElement =>\n        element instanceof HTMLElement &&\n        element.hasAttribute(\n          'data-column-key',\n        ),\n    );\n\n    const currentIndex =\n      currentCell\n        ? cells.indexOf(currentCell)\n        : -1;\n\n    if (currentIndex < 0) {\n      return false;\n    }\n\n    for (\n      const cell of cells.slice(\n      currentIndex + 1,\n    )\n      ) {\n      const editor =\n        this.resolveFocusable(cell);\n\n      if (editor) {\n        editor.focus();\n        return true;\n      }\n    }\n\n    return false;\n  }\n\n  private resolveFocusable(\n    element:\n      | HTMLElement\n      | null\n      | undefined,\n  ): HTMLElement | null {\n    if (!element) {\n      return null;\n    }\n\n    if (\n      element.matches(\n        'input, select, textarea, button, [tabindex]',\n      )\n    ) {\n      return element;\n    }\n\n    return element.querySelector<HTMLElement>(\n      'input:not([disabled]), ' +\n      'select:not([disabled]), ' +\n      'textarea:not([disabled]), ' +\n      'button:not([disabled]), ' +\n      '[tabindex]:not([tabindex=\"-1\"])',\n    );\n  }\n\n  private parseNullableNumber(\n    value: string,\n  ): number | null {\n    const normalized = value\n      .trim()\n      .replace(/\\s/g, '')\n      .replace(',', '.');\n\n    if (!normalized) {\n      return null;\n    }\n\n    const parsed =\n      Number(normalized);\n\n    return Number.isFinite(parsed)\n      ? parsed\n      : null;\n  }\n}\n",
             "styleUrl": "./editable-table.component.scss",
             "assetsDirs": [],
             "styleUrlsData": "",
             "stylesData": "",
             "extends": [],
-            "templateData": "<section\n  class=\"drx-editable-table\"\n  [attr.aria-busy]=\"busy()\"\n  [attr.data-responsive-layout]=\"responsiveLayout()\"\n>\n  <ng-template #editorCellsTemplate>\n    @for (column of columns(); track column.key) {\n      <td\n        class=\"drx-editable-table__editor-cell\"\n        [attr.data-label]=\"column.label\"\n        [attr.data-column-key]=\"column.key\"\n        [class]=\"'drx-editable-table__cell--' + (column.align ?? 'left')\"\n        [class.drx-editable-table__editor-cell--invalid]=\"\n          visibleColumnErrors(column.key).length > 0\n        \"\n        (focusout)=\"markColumnTouched(column.key, $event)\"\n      >\n        <div class=\"drx-editable-table__field\">\n          @if (editorTemplate(column.key); as definition) {\n            <ng-container\n              [ngTemplateOutlet]=\"definition.template\"\n              [ngTemplateOutletContext]=\"{\n                $implicit: draft(),\n                draft: draft(),\n                column: column,\n                errors: visibleColumnErrors(column.key),\n                patch: patchDraftContext,\n              }\"\n            />\n          } @else {\n            @switch (column.editor ?? 'text') {\n              @case ('none') {}\n\n              @case ('readonly') {\n                <input\n                  readonly\n                  tabindex=\"-1\"\n                  [attr.aria-label]=\"column.label\"\n                  [value]=\"draftValue(column)\"\n                />\n              }\n\n              @default {\n                <input\n                  [type]=\"column.inputType ?? column.editor ?? 'text'\"\n                  [placeholder]=\"column.placeholder ?? ''\"\n                  [attr.aria-label]=\"column.label\"\n                  [attr.aria-invalid]=\"\n                    visibleColumnErrors(column.key).length > 0\n                  \"\n                  [attr.inputmode]=\"column.inputMode ?? null\"\n                  [attr.min]=\"column.min ?? null\"\n                  [attr.max]=\"column.max ?? null\"\n                  [attr.step]=\"column.step ?? null\"\n                  [attr.drxEditableAutofocus]=\"\n                    isFirstEditableColumn(column) ? '' : null\n                  \"\n                  [attr.drxEditableCommitOnEnter]=\"\n                    isLastEditableColumn(column) ? '' : null\n                  \"\n                  [attr.drxEditableNextOnEnter]=\"\n                    !isLastEditableColumn(column) ? '' : null\n                  \"\n                  [value]=\"draftValue(column)\"\n                  (input)=\"updateDefaultEditor(column, $event)\"\n                />\n              }\n            }\n          }\n\n          @for (\n            error of visibleColumnErrors(column.key);\n            track error\n            ) {\n            <small\n              class=\"drx-editable-table__field-error\"\n              role=\"alert\"\n            >\n              {{ error }}\n            </small>\n          }\n        </div>\n      </td>\n    }\n  </ng-template>\n\n  <ng-template #editorActionsTemplate>\n    @if (showActions()) {\n      <td\n        data-label=\"Ações\"\n        class=\"drx-editable-table__row-actions\"\n      >\n        <button\n          type=\"button\"\n          class=\"\n            drx-editable-table__action\n            drx-editable-table__action--commit\n          \"\n          [attr.aria-label]=\"\n            isEditing()\n              ? saveLabel()\n              : addLabel()\n          \"\n          [title]=\"\n            isEditing()\n              ? saveLabel()\n              : addLabel()\n          \"\n          [disabled]=\"!canCommit()\"\n          (click)=\"commitDraft()\"\n        >\n          <app-hub-icon\n            [name]=\"\n              isEditing()\n                ? 'save-pen'\n                : 'circle-plus'\n            \"\n          />\n        </button>\n\n        @if (\n          isEditing() ||\n          draftDirty()\n          ) {\n          <button\n            type=\"button\"\n            class=\"\n              drx-editable-table__action\n              drx-editable-table__action--cancel-edit\n            \"\n            aria-label=\"Cancelar edição\"\n            title=\"Cancelar edição\"\n            [disabled]=\"busy()\"\n            (click)=\"cancelEditing()\"\n          >\n            <app-hub-icon\n              name=\"circle-slash\"\n            />\n          </button>\n        }\n      </td>\n    }\n  </ng-template>\n\n  <div\n    class=\"drx-editable-table__scroll\"\n  >\n    <table>\n      <caption\n        class=\"drx-editable-table__caption\"\n      >\n        {{ ariaLabel() }}\n      </caption>\n\n      <colgroup>\n        @for (\n          column of columns();\n          track column.key\n          ) {\n          <col\n            [style.width]=\"\n              column.width ?? null\n            \"\n          />\n        }\n\n        @if (showActions()) {\n          <col\n            class=\"\n              drx-editable-table__actions-column\n            \"\n          />\n        }\n      </colgroup>\n\n      <thead>\n      <tr>\n        @for (\n          column of columns();\n          track column.key\n          ) {\n          <th\n            scope=\"col\"\n            [class]=\"\n                'drx-editable-table__cell--' +\n                (column.align ?? 'left')\n              \"\n          >\n            {{ column.label }}\n          </th>\n        }\n\n        @if (showActions()) {\n          <th\n            scope=\"col\"\n            class=\"\n                drx-editable-table__actions-heading\n              \"\n          >\n            {{ actionsLabel() }}\n          </th>\n        }\n      </tr>\n      </thead>\n\n      <tbody>\n        @for (\n          row of rows();\n          track rowKey()(row)\n          ) {\n          @if (\n            isEditingRow(row)\n            ) {\n            <tr\n              #draftRow\n              class=\"\n                drx-editable-table__draft\n                drx-editable-table__draft--editing\n              \"\n              [attr.data-state]=\"\n                rowState()(row)\n              \"\n              (keydown)=\"\n                handleDraftKeydown($event)\n              \"\n            >\n              <ng-container\n                [ngTemplateOutlet]=\"\n                  editorCellsTemplate\n                \"\n              />\n\n              <ng-container\n                [ngTemplateOutlet]=\"\n                  editorActionsTemplate\n                \"\n              />\n            </tr>\n          } @else {\n            <tr\n              [attr.data-state]=\"\n                rowState()(row)\n              \"\n            >\n              @for (\n                column of columns();\n                track column.key\n                ) {\n                <td\n                  [attr.data-label]=\"\n                    column.label\n                  \"\n                  [class]=\"\n                    'drx-editable-table__cell--' +\n                    (column.align ?? 'left')\n                  \"\n                >\n                  <div [class.drx-editable-table__tree-cell]=\"rowChildren() && isTreeColumn(column.key)\">\n                    @if (isTreeColumn(column.key) && canExpand(row)) {\n                      <button type=\"button\" class=\"drx-editable-table__expand\"\n                        [class.is-expanded]=\"isRowExpanded(row)\"\n                        [attr.aria-expanded]=\"isRowExpanded(row)\"\n                        [attr.aria-label]=\"(isRowExpanded(row) ? 'Recolher ' : 'Expandir ') + treeRowLabel()(row)\"\n                        (click)=\"toggleRowExpansion(row, $event)\">\n                        <app-hub-icon name=\"chevron-right\" />\n                      </button>\n                    }\n                    <span class=\"drx-editable-table__cell-content\">\n                  @if (\n                    cellTemplate(\n                      column.key\n                    );\n                    as definition\n                    ) {\n                    <ng-container\n                      [ngTemplateOutlet]=\"\n                        definition.template\n                      \"\n                      [ngTemplateOutletContext]=\"{\n                        $implicit: row,\n                        row: row,\n                        column: column,\n                      }\"\n                    />\n                  } @else {\n                    {{\n                      displayValue(\n                        row,\n                        column\n                      )\n                    }}\n                  }\n                    </span>\n                  </div>\n                </td>\n              }\n\n              @if (showActions()) {\n                <td\n                  data-label=\"Ações\"\n                  class=\"\n                    drx-editable-table__row-actions\n                  \"\n                >\n                  @if (\n                    rowActionsTemplate();\n                    as definition\n                    ) {\n                    <ng-container\n                      [ngTemplateOutlet]=\"\n                        definition.template\n                      \"\n                      [ngTemplateOutletContext]=\"{\n                        $implicit: row,\n                        row: row,\n                        columnCount:\n                          renderedColumnCount(),\n                      }\"\n                    />\n                  } @else {\n                    <button\n                      type=\"button\"\n                      class=\"\n                        drx-editable-table__action\n                        drx-editable-table__action--edit\n                      \"\n                      aria-label=\"Editar item\"\n                      title=\"Editar item\"\n                      [disabled]=\"\n                        !editable() ||\n                        busy() ||\n                        !canEditRow()(row)\n                      \"\n                      (click)=\"\n                        startEditing(row)\n                      \"\n                    >\n                      <app-hub-icon\n                        name=\"pencil\"\n                      />\n                    </button>\n\n                    <button\n                      type=\"button\"\n                      class=\"\n                        drx-editable-table__action\n                        drx-editable-table__action--remove\n                      \"\n                      aria-label=\"Excluir item\"\n                      title=\"Excluir item\"\n                      [disabled]=\"\n                        !editable() ||\n                        busy() ||\n                        !canRemoveRow()(row)\n                      \"\n                      (click)=\"remove(row)\"\n                    >\n                      <app-hub-icon\n                        name=\"trash\"\n                      />\n                    </button>\n                  }\n                </td>\n              }\n            </tr>\n\n            @if (rowChildren()) {\n              @if (isRowExpanded(row)) {\n                @if (rowChildrenStatus()(row); as status) {\n                  <tr class=\"drx-editable-table__tree-status\">\n                    <td [attr.colspan]=\"renderedColumnCount()\" role=\"status\">{{ status }}</td>\n                  </tr>\n                }\n                @for (entry of visibleTreeRows().get(rowKey()(row)) ?? []; track entry.key) {\n                  <tr class=\"drx-editable-table__tree-row\" [attr.data-state]=\"entry.node.state ?? null\">\n                    @for (column of columns(); track column.key) {\n                      <td [attr.data-label]=\"column.label\"\n                        [class]=\"'drx-editable-table__cell--' + (column.align ?? 'left')\">\n                        <div [class.drx-editable-table__tree-cell]=\"isTreeColumn(column.key)\"\n                          [style.padding-inline-start.px]=\"isTreeColumn(column.key) ? entry.depth * 16 : null\">\n                          @if (isTreeColumn(column.key) && canExpandTreeNode(entry.node)) {\n                            <button type=\"button\" class=\"drx-editable-table__expand\"\n                              [class.is-expanded]=\"isTreeNodeExpanded(entry.key)\"\n                              [attr.aria-expanded]=\"isTreeNodeExpanded(entry.key)\"\n                              [attr.aria-label]=\"(isTreeNodeExpanded(entry.key) ? 'Recolher ' : 'Expandir ') + entry.node.label\"\n                              (click)=\"toggleTreeExpansion(row, entry, $event)\">\n                              <app-hub-icon name=\"chevron-right\" />\n                            </button>\n                          }\n                          <span class=\"drx-editable-table__cell-content\">\n                            @if (treeCellTemplate(column.key); as definition) {\n                              <ng-container [ngTemplateOutlet]=\"definition.template\"\n                                [ngTemplateOutletContext]=\"{ $implicit: entry.node, node: entry.node, row: row,\n                                  depth: entry.depth, columnKey: column.key }\" />\n                            } @else {\n                              {{ entry.node.cells[column.key] ?? '—' }}\n                            }\n                          </span>\n                        </div>\n                      </td>\n                    }\n                    @if (showActions()) {\n                      <td data-label=\"Ações\" class=\"drx-editable-table__row-actions\">\n                        @if (treeCellTemplate('$actions'); as definition) {\n                          <ng-container [ngTemplateOutlet]=\"definition.template\"\n                            [ngTemplateOutletContext]=\"{ $implicit: entry.node, node: entry.node, row: row,\n                              depth: entry.depth, columnKey: '$actions' }\" />\n                        }\n                      </td>\n                    }\n                  </tr>\n                  @if (isTreeNodeExpanded(entry.key) && entry.node.status) {\n                    <tr class=\"drx-editable-table__tree-status\">\n                      <td [attr.colspan]=\"renderedColumnCount()\" role=\"status\">{{ entry.node.status }}</td>\n                    </tr>\n                  }\n                }\n              }\n            } @else {\n            @if (\n              rowDetailsTemplate();\n              as definition\n              ) {\n              <ng-container\n                [ngTemplateOutlet]=\"\n                  definition.template\n                \"\n                [ngTemplateOutletContext]=\"{\n                  $implicit: row,\n                  row: row,\n                  columnCount:\n                    renderedColumnCount(),\n                }\"\n              />\n            }\n            }\n\n          }\n        } @empty {\n          <tr>\n            <td\n              class=\"\n                drx-editable-table__empty\n                quicksand-sm\n              \"\n              [attr.colspan]=\"\n                columns().length +\n                (showActions() ? 1 : 0)\n              \"\n            >\n              {{ emptyText() }}\n            </td>\n          </tr>\n        }\n\n        @if (\n          editable() &&\n          !isEditing()\n          ) {\n          <tr\n            #draftRow\n            class=\"\n              drx-editable-table__draft\n            \"\n            (keydown)=\"\n              handleDraftKeydown($event)\n            \"\n          >\n            <ng-container\n              [ngTemplateOutlet]=\"\n                editorCellsTemplate\n              \"\n            />\n\n            <ng-container\n              [ngTemplateOutlet]=\"\n                editorActionsTemplate\n              \"\n            />\n          </tr>\n        }\n\n        @if (tableError()) {\n          <tr>\n            <td\n              class=\"\n                drx-editable-table__table-error\n              \"\n              role=\"alert\"\n              [attr.colspan]=\"\n                columns().length +\n                (showActions() ? 1 : 0)\n              \"\n            >\n              {{ tableError() }}\n            </td>\n          </tr>\n        }\n      </tbody>\n    </table>\n  </div>\n</section>\n"
+            "templateData": "<section\n  class=\"drx-editable-table\"\n  [attr.aria-busy]=\"busy()\"\n  [attr.data-responsive-layout]=\"responsiveLayout()\"\n>\n  <ng-template #editorCellsTemplate>\n    @for (column of columns(); track column.key) {\n      <td\n        class=\"drx-editable-table__editor-cell\"\n        [attr.data-label]=\"column.label\"\n        [attr.data-column-key]=\"column.key\"\n        [class]=\"'drx-editable-table__cell--' + (column.align ?? 'left')\"\n        [class.drx-editable-table__editor-cell--invalid]=\"\n          visibleColumnErrors(column.key).length > 0\n        \"\n        (focusout)=\"markColumnTouched(column.key, $event)\"\n      >\n        <div class=\"drx-editable-table__field\">\n          @if (editorTemplate(column.key); as definition) {\n            <ng-container\n              [ngTemplateOutlet]=\"definition.template\"\n              [ngTemplateOutletContext]=\"{\n                $implicit: draft(),\n                draft: draft(),\n                column: column,\n                errors: visibleColumnErrors(column.key),\n                patch: patchDraftContext,\n              }\"\n            />\n          } @else {\n            @switch (column.editor ?? 'text') {\n              @case ('none') {}\n\n              @case ('readonly') {\n                <input\n                  readonly\n                  tabindex=\"-1\"\n                  [attr.aria-label]=\"column.label\"\n                  [value]=\"draftValue(column)\"\n                />\n              }\n\n              @default {\n                <input\n                  [type]=\"column.inputType ?? column.editor ?? 'text'\"\n                  [placeholder]=\"column.placeholder ?? ''\"\n                  [attr.aria-label]=\"column.label\"\n                  [attr.aria-invalid]=\"\n                    visibleColumnErrors(column.key).length > 0\n                  \"\n                  [attr.inputmode]=\"column.inputMode ?? null\"\n                  [attr.min]=\"column.min ?? null\"\n                  [attr.max]=\"column.max ?? null\"\n                  [attr.step]=\"column.step ?? null\"\n                  [attr.drxEditableAutofocus]=\"\n                    isFirstEditableColumn(column) ? '' : null\n                  \"\n                  [attr.drxEditableCommitOnEnter]=\"\n                    isLastEditableColumn(column) ? '' : null\n                  \"\n                  [attr.drxEditableNextOnEnter]=\"\n                    !isLastEditableColumn(column) ? '' : null\n                  \"\n                  [value]=\"draftValue(column)\"\n                  (input)=\"updateDefaultEditor(column, $event)\"\n                />\n              }\n            }\n          }\n\n          @for (\n            error of visibleColumnErrors(column.key);\n            track error\n            ) {\n            <small\n              class=\"drx-editable-table__field-error\"\n              role=\"alert\"\n            >\n              {{ error }}\n            </small>\n          }\n        </div>\n      </td>\n    }\n  </ng-template>\n\n  <ng-template #editorActionsTemplate>\n    @if (showActions()) {\n      <td\n        data-label=\"Ações\"\n        class=\"drx-editable-table__row-actions\"\n      >\n        <button\n          type=\"button\"\n          class=\"\n            drx-editable-table__action\n            drx-editable-table__action--commit\n          \"\n          [attr.aria-label]=\"\n            isEditing()\n              ? saveLabel()\n              : addLabel()\n          \"\n          [title]=\"\n            isEditing()\n              ? saveLabel()\n              : addLabel()\n          \"\n          [disabled]=\"!canCommit()\"\n          (click)=\"commitDraft()\"\n        >\n          <app-hub-icon\n            [name]=\"\n              isEditing()\n                ? 'save-pen'\n                : 'circle-plus'\n            \"\n          />\n        </button>\n\n        @if (\n          isEditing() ||\n          draftDirty()\n          ) {\n          <button\n            type=\"button\"\n            class=\"\n              drx-editable-table__action\n              drx-editable-table__action--cancel-edit\n            \"\n            aria-label=\"Cancelar edição\"\n            title=\"Cancelar edição\"\n            [disabled]=\"busy()\"\n            (click)=\"cancelEditing()\"\n          >\n            <app-hub-icon\n              name=\"circle-slash\"\n            />\n          </button>\n        }\n      </td>\n    }\n  </ng-template>\n\n  <div\n    class=\"drx-editable-table__scroll\"\n  >\n    <table [style.min-width.px]=\"tableMinWidthPx()\">\n      <caption\n        class=\"drx-editable-table__caption\"\n      >\n        {{ ariaLabel() }}\n      </caption>\n\n      <colgroup>\n        @for (\n          column of columns();\n          track column.key\n          ) {\n          <col\n            [style.width.px]=\"columnWidthPx(column)\"\n          />\n        }\n\n        @if (showActions()) {\n          <col\n            class=\"\n              drx-editable-table__actions-column\n            \"\n          />\n        }\n      </colgroup>\n\n      <thead>\n      <tr>\n        @for (\n          column of columns();\n          track column.key\n          ) {\n          <th\n            scope=\"col\"\n            [class]=\"\n                'drx-editable-table__cell--' +\n                (column.align ?? 'left')\n              \"\n          >\n            {{ column.label }}\n          </th>\n        }\n\n        @if (showActions()) {\n          <th\n            scope=\"col\"\n            class=\"\n                drx-editable-table__actions-heading\n              \"\n          >\n            {{ actionsLabel() }}\n          </th>\n        }\n      </tr>\n      </thead>\n\n      <tbody>\n        @for (\n          row of rows();\n          track rowKey()(row)\n          ) {\n          @if (\n            isEditingRow(row)\n            ) {\n            <tr\n              #draftRow\n              class=\"\n                drx-editable-table__draft\n                drx-editable-table__draft--editing\n              \"\n              [attr.data-state]=\"\n                rowState()(row)\n              \"\n              (keydown)=\"\n                handleDraftKeydown($event)\n              \"\n            >\n              <ng-container\n                [ngTemplateOutlet]=\"\n                  editorCellsTemplate\n                \"\n              />\n\n              <ng-container\n                [ngTemplateOutlet]=\"\n                  editorActionsTemplate\n                \"\n              />\n            </tr>\n          } @else {\n            <tr\n              [attr.data-state]=\"\n                rowState()(row)\n              \"\n            >\n              @for (\n                column of columns();\n                track column.key\n                ) {\n                <td\n                  [attr.data-label]=\"\n                    column.label\n                  \"\n                  [class]=\"\n                    'drx-editable-table__cell--' +\n                    (column.align ?? 'left')\n                  \"\n                >\n                  <div [class.drx-editable-table__tree-cell]=\"rowChildren() && isTreeColumn(column.key)\">\n                    @if (isTreeColumn(column.key) && canExpand(row)) {\n                      <button type=\"button\" class=\"drx-editable-table__expand\"\n                        [class.is-expanded]=\"isRowExpanded(row)\"\n                        [attr.aria-expanded]=\"isRowExpanded(row)\"\n                        [attr.aria-label]=\"(isRowExpanded(row) ? 'Recolher ' : 'Expandir ') + treeRowLabel()(row)\"\n                        (click)=\"toggleRowExpansion(row, $event)\">\n                        <app-hub-icon name=\"chevron-right\" />\n                      </button>\n                    }\n                    <span class=\"drx-editable-table__cell-content\">\n                  @if (\n                    cellTemplate(\n                      column.key\n                    );\n                    as definition\n                    ) {\n                    <ng-container\n                      [ngTemplateOutlet]=\"\n                        definition.template\n                      \"\n                      [ngTemplateOutletContext]=\"{\n                        $implicit: row,\n                        row: row,\n                        column: column,\n                      }\"\n                    />\n                  } @else {\n                    {{\n                      displayValue(\n                        row,\n                        column\n                      )\n                    }}\n                  }\n                    </span>\n                  </div>\n                </td>\n              }\n\n              @if (showActions()) {\n                <td\n                  data-label=\"Ações\"\n                  class=\"\n                    drx-editable-table__row-actions\n                  \"\n                >\n                  @if (\n                    rowActionsTemplate();\n                    as definition\n                    ) {\n                    <ng-container\n                      [ngTemplateOutlet]=\"\n                        definition.template\n                      \"\n                      [ngTemplateOutletContext]=\"{\n                        $implicit: row,\n                        row: row,\n                        columnCount:\n                          renderedColumnCount(),\n                      }\"\n                    />\n                  } @else {\n                    <button\n                      type=\"button\"\n                      class=\"\n                        drx-editable-table__action\n                        drx-editable-table__action--edit\n                      \"\n                      aria-label=\"Editar item\"\n                      title=\"Editar item\"\n                      [disabled]=\"\n                        !editable() ||\n                        busy() ||\n                        !canEditRow()(row)\n                      \"\n                      (click)=\"\n                        startEditing(row)\n                      \"\n                    >\n                      <app-hub-icon\n                        name=\"pencil\"\n                      />\n                    </button>\n\n                    <button\n                      type=\"button\"\n                      class=\"\n                        drx-editable-table__action\n                        drx-editable-table__action--remove\n                      \"\n                      aria-label=\"Excluir item\"\n                      title=\"Excluir item\"\n                      [disabled]=\"\n                        !editable() ||\n                        busy() ||\n                        !canRemoveRow()(row)\n                      \"\n                      (click)=\"remove(row)\"\n                    >\n                      <app-hub-icon\n                        name=\"trash\"\n                      />\n                    </button>\n                  }\n                </td>\n              }\n            </tr>\n\n            @if (rowChildren()) {\n              @if (isRowExpanded(row)) {\n                @if (rowChildrenStatus()(row); as status) {\n                  <tr class=\"drx-editable-table__tree-status\">\n                    <td [attr.colspan]=\"renderedColumnCount()\" role=\"status\">{{ status }}</td>\n                  </tr>\n                }\n                @for (entry of visibleTreeRows().get(rowKey()(row)) ?? []; track entry.key) {\n                  <tr class=\"drx-editable-table__tree-row\" [attr.data-state]=\"entry.node.state ?? null\">\n                    @for (column of columns(); track column.key) {\n                      <td [attr.data-label]=\"column.label\"\n                        [class]=\"'drx-editable-table__cell--' + (column.align ?? 'left')\">\n                        <div [class.drx-editable-table__tree-cell]=\"isTreeColumn(column.key)\"\n                          [style.padding-inline-start.px]=\"isTreeColumn(column.key) ? entry.depth * 16 : null\">\n                          @if (isTreeColumn(column.key) && canExpandTreeNode(entry.node)) {\n                            <button type=\"button\" class=\"drx-editable-table__expand\"\n                              [class.is-expanded]=\"isTreeNodeExpanded(entry.key)\"\n                              [attr.aria-expanded]=\"isTreeNodeExpanded(entry.key)\"\n                              [attr.aria-label]=\"(isTreeNodeExpanded(entry.key) ? 'Recolher ' : 'Expandir ') + entry.node.label\"\n                              (click)=\"toggleTreeExpansion(row, entry, $event)\">\n                              <app-hub-icon name=\"chevron-right\" />\n                            </button>\n                          }\n                          <span class=\"drx-editable-table__cell-content\">\n                            @if (treeCellTemplate(column.key); as definition) {\n                              <ng-container [ngTemplateOutlet]=\"definition.template\"\n                                [ngTemplateOutletContext]=\"{ $implicit: entry.node, node: entry.node, row: row,\n                                  depth: entry.depth, columnKey: column.key }\" />\n                            } @else {\n                              {{ entry.node.cells[column.key] ?? '—' }}\n                            }\n                          </span>\n                        </div>\n                      </td>\n                    }\n                    @if (showActions()) {\n                      <td data-label=\"Ações\" class=\"drx-editable-table__row-actions\">\n                        @if (treeCellTemplate('$actions'); as definition) {\n                          <ng-container [ngTemplateOutlet]=\"definition.template\"\n                            [ngTemplateOutletContext]=\"{ $implicit: entry.node, node: entry.node, row: row,\n                              depth: entry.depth, columnKey: '$actions' }\" />\n                        }\n                      </td>\n                    }\n                  </tr>\n                  @if (isTreeNodeExpanded(entry.key) && entry.node.status) {\n                    <tr class=\"drx-editable-table__tree-status\">\n                      <td [attr.colspan]=\"renderedColumnCount()\" role=\"status\">{{ entry.node.status }}</td>\n                    </tr>\n                  }\n                }\n              }\n            } @else {\n            @if (\n              rowDetailsTemplate();\n              as definition\n              ) {\n              <ng-container\n                [ngTemplateOutlet]=\"\n                  definition.template\n                \"\n                [ngTemplateOutletContext]=\"{\n                  $implicit: row,\n                  row: row,\n                  columnCount:\n                    renderedColumnCount(),\n                }\"\n              />\n            }\n            }\n\n          }\n        } @empty {\n          <tr>\n            <td\n              class=\"\n                drx-editable-table__empty\n                quicksand-sm\n              \"\n              [attr.colspan]=\"\n                columns().length +\n                (showActions() ? 1 : 0)\n              \"\n            >\n              {{ emptyText() }}\n            </td>\n          </tr>\n        }\n\n        @if (\n          editable() &&\n          !isEditing()\n          ) {\n          <tr\n            #draftRow\n            class=\"\n              drx-editable-table__draft\n            \"\n            (keydown)=\"\n              handleDraftKeydown($event)\n            \"\n          >\n            <ng-container\n              [ngTemplateOutlet]=\"\n                editorCellsTemplate\n              \"\n            />\n\n            <ng-container\n              [ngTemplateOutlet]=\"\n                editorActionsTemplate\n              \"\n            />\n          </tr>\n        }\n\n        @if (tableError()) {\n          <tr>\n            <td\n              class=\"\n                drx-editable-table__table-error\n              \"\n              role=\"alert\"\n              [attr.colspan]=\"\n                columns().length +\n                (showActions() ? 1 : 0)\n              \"\n            >\n              {{ tableError() }}\n            </td>\n          </tr>\n        }\n      </tbody>\n    </table>\n  </div>\n</section>\n"
         },
         {
             "name": "DrxSelectComponent",
@@ -14747,16 +14954,6 @@
                 "name": "Default",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/ui/src/lib/calendar/calendar.stories.ts",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Story",
-                "defaultValue": "{}"
-            },
-            {
-                "name": "Default",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/ui/src/lib/badge/badge.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
@@ -14767,7 +14964,7 @@
                 "name": "Default",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
+                "file": "projects/ui/src/lib/calendar/calendar.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Story",
@@ -14778,6 +14975,16 @@
                 "ctype": "miscellaneous",
                 "subtype": "variable",
                 "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{}"
+            },
+            {
+                "name": "Default",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Story",
@@ -15171,6 +15378,16 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
+                "file": "projects/ui/src/lib/badge/badge.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<DrxBadgeComponent>",
+                "defaultValue": "{\n  title: 'Components/Badge',\n  component: DrxBadgeComponent,\n  tags: ['autodocs'],\n  parameters: {\n    docs: {\n      description: {\n        component: 'Indicador compacto de estado, categoria ou contexto.',\n      },\n    },\n  },\n  argTypes: {\n    label: { control: 'text' },\n    tone: {\n      control: 'select',\n      options: ['neutral', 'info', 'warning', 'success', 'danger', 'purple'],\n    },\n    size: {\n      control: 'select',\n      options: ['small', 'medium'],\n    },\n    icon: { control: 'text' },\n  },\n  args: {\n    label: 'Rascunho',\n    tone: 'neutral',\n    size: 'small',\n    icon: null,\n  },\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
                 "file": "projects/ui/src/lib/button/button.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
@@ -15191,11 +15408,11 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/ui/src/lib/badge/badge.stories.ts",
+                "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
-                "type": "Meta<DrxBadgeComponent>",
-                "defaultValue": "{\n  title: 'Components/Badge',\n  component: DrxBadgeComponent,\n  tags: ['autodocs'],\n  parameters: {\n    docs: {\n      description: {\n        component: 'Indicador compacto de estado, categoria ou contexto.',\n      },\n    },\n  },\n  argTypes: {\n    label: { control: 'text' },\n    tone: {\n      control: 'select',\n      options: ['neutral', 'info', 'warning', 'success', 'danger', 'purple'],\n    },\n    size: {\n      control: 'select',\n      options: ['small', 'medium'],\n    },\n    icon: { control: 'text' },\n  },\n  args: {\n    label: 'Rascunho',\n    tone: 'neutral',\n    size: 'small',\n    icon: null,\n  },\n}"
+                "type": "Meta<CardListStoryArgs>",
+                "defaultValue": "{\n  title: 'Components/Card List',\n  component: CardListComponent,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [CardListComponent, CardListItemComponent],\n    }),\n  ],\n  argTypes: {\n    entries: { control: 'object' },\n    favoriteEnabled: { control: 'boolean' },\n    itemClick: { action: 'itemClick' },\n    favoriteChange: { action: 'favoriteChange' },\n  },\n  args: {\n    entries,\n    favoriteEnabled: true,\n    itemClick: fn(),\n    favoriteChange: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"width: min(100%, 620px); padding: 10px; border: 1px solid #e0e4eb; border-radius: 10px; background: #fff;\">\n        <drx-card-list>\n          @for (entry of entries; track entry.id) {\n            <drx-card-list-item\n              [label]=\"entry.label\"\n              [clickable]=\"true\"\n              [showArrow]=\"true\"\n              [favoriteEnabled]=\"favoriteEnabled\"\n              [favorite]=\"entry.favorite ?? false\"\n              [disabled]=\"entry.disabled ?? false\"\n              (itemClick)=\"itemClick(entry)\"\n              (favoriteChange)=\"favoriteChange({ entry: entry, favorite: $event })\"\n            />\n          }\n        </drx-card-list>\n      </div>\n    `,\n  }),\n}"
             },
             {
                 "name": "meta",
@@ -15216,16 +15433,6 @@
                 "deprecationMessage": "",
                 "type": "Meta<CardListItemStoryArgs>",
                 "defaultValue": "{\n  title: 'Components/Card List Item',\n  component: CardListItemComponent,\n  tags: ['autodocs'],\n  argTypes: {\n    label: { control: 'text' },\n    clickable: { control: 'boolean' },\n    showArrow: { control: 'boolean' },\n    favoriteEnabled: { control: 'boolean' },\n    favorite: { control: 'boolean' },\n    disabled: { control: 'boolean' },\n    itemClick: { action: 'itemClick' },\n    favoriteChange: { action: 'favoriteChange' },\n  },\n  args: {\n    label: 'Composição de Serviços',\n    clickable: true,\n    showArrow: true,\n    favoriteEnabled: true,\n    favorite: false,\n    disabled: false,\n    itemClick: fn(),\n    favoriteChange: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"width: min(100%, 560px); padding: 8px; border: 1px solid #e2e6ec; border-radius: 8px; background: #fff;\">\n        <drx-card-list-item\n          [label]=\"label\"\n          [clickable]=\"clickable\"\n          [showArrow]=\"showArrow\"\n          [favoriteEnabled]=\"favoriteEnabled\"\n          [favorite]=\"favorite\"\n          [disabled]=\"disabled\"\n          (itemClick)=\"itemClick()\"\n          (favoriteChange)=\"favoriteChange($event)\"\n        />\n      </div>\n    `,\n  }),\n}"
-            },
-            {
-                "name": "meta",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
-                "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Meta<CardListStoryArgs>",
-                "defaultValue": "{\n  title: 'Components/Card List',\n  component: CardListComponent,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [CardListComponent, CardListItemComponent],\n    }),\n  ],\n  argTypes: {\n    entries: { control: 'object' },\n    favoriteEnabled: { control: 'boolean' },\n    itemClick: { action: 'itemClick' },\n    favoriteChange: { action: 'favoriteChange' },\n  },\n  args: {\n    entries,\n    favoriteEnabled: true,\n    itemClick: fn(),\n    favoriteChange: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"width: min(100%, 620px); padding: 10px; border: 1px solid #e0e4eb; border-radius: 10px; background: #fff;\">\n        <drx-card-list>\n          @for (entry of entries; track entry.id) {\n            <drx-card-list-item\n              [label]=\"entry.label\"\n              [clickable]=\"true\"\n              [showArrow]=\"true\"\n              [favoriteEnabled]=\"favoriteEnabled\"\n              [favorite]=\"entry.favorite ?? false\"\n              [disabled]=\"entry.disabled ?? false\"\n              (itemClick)=\"itemClick(entry)\"\n              (favoriteChange)=\"favoriteChange({ entry: entry, favorite: $event })\"\n            />\n          }\n        </drx-card-list>\n      </div>\n    `,\n  }),\n}"
             },
             {
                 "name": "meta",
@@ -16763,6 +16970,17 @@
                 "name": "Story",
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
+                "rawtype": "StoryObj<DrxBadgeComponent>",
+                "file": "projects/ui/src/lib/badge/badge.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "description": "",
+                "kind": 184
+            },
+            {
+                "name": "Story",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
                 "rawtype": "StoryObj<ButtonComponent>",
                 "file": "projects/ui/src/lib/button/button.stories.ts",
                 "deprecated": false,
@@ -16785,8 +17003,8 @@
                 "name": "Story",
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
-                "rawtype": "StoryObj<DrxBadgeComponent>",
-                "file": "projects/ui/src/lib/badge/badge.stories.ts",
+                "rawtype": "StoryObj<CardListStoryArgs>",
+                "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "description": "",
@@ -16809,17 +17027,6 @@
                 "subtype": "typealias",
                 "rawtype": "StoryObj<CardListItemStoryArgs>",
                 "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "description": "",
-                "kind": 184
-            },
-            {
-                "name": "Story",
-                "ctype": "miscellaneous",
-                "subtype": "typealias",
-                "rawtype": "StoryObj<CardListStoryArgs>",
-                "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "description": "",
@@ -17547,6 +17754,48 @@
                     "defaultValue": "{\n  args: {\n    nome: 'Financeiro',\n    icone: 'financeiro',\n    rota: '/financeiro',\n    color: '#16A34A',\n    children: [],\n    textFooter: 'Abrir Financeiro',\n  },\n}"
                 }
             ],
+            "projects/ui/src/lib/badge/badge.stories.ts": [
+                {
+                    "name": "Default",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/ui/src/lib/badge/badge.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{}"
+                },
+                {
+                    "name": "meta",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/ui/src/lib/badge/badge.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Meta<DrxBadgeComponent>",
+                    "defaultValue": "{\n  title: 'Components/Badge',\n  component: DrxBadgeComponent,\n  tags: ['autodocs'],\n  parameters: {\n    docs: {\n      description: {\n        component: 'Indicador compacto de estado, categoria ou contexto.',\n      },\n    },\n  },\n  argTypes: {\n    label: { control: 'text' },\n    tone: {\n      control: 'select',\n      options: ['neutral', 'info', 'warning', 'success', 'danger', 'purple'],\n    },\n    size: {\n      control: 'select',\n      options: ['small', 'medium'],\n    },\n    icon: { control: 'text' },\n  },\n  args: {\n    label: 'Rascunho',\n    tone: 'neutral',\n    size: 'small',\n    icon: null,\n  },\n}"
+                },
+                {
+                    "name": "Tones",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/ui/src/lib/badge/badge.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n  render: () => ({\n    template: `\n      <div style=\"display: flex; flex-wrap: wrap; gap: 12px; align-items: center;\">\n        <drx-badge label=\"Neutro\" tone=\"neutral\" />\n        <drx-badge label=\"Informação\" tone=\"info\" />\n        <drx-badge label=\"Atenção\" tone=\"warning\" />\n        <drx-badge label=\"Concluído\" tone=\"success\" icon=\"circle-check\" />\n        <drx-badge label=\"Falha\" tone=\"danger\" icon=\"circle-slash\" />\n        <drx-badge label=\"Especial\" tone=\"purple\" />\n      </div>\n    `,\n  }),\n}"
+                },
+                {
+                    "name": "WithIcon",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/ui/src/lib/badge/badge.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n  args: {\n    label: 'Concluído',\n    tone: 'success',\n    size: 'medium',\n    icon: 'circle-check',\n  },\n}"
+                }
+            ],
             "projects/ui/src/lib/calendar/calendar.stories.ts": [
                 {
                     "name": "Default",
@@ -17619,46 +17868,66 @@
                     "defaultValue": "{\n  args: {\n    minDate: '2026-09-01',\n    maxDate: '2026-12-31',\n    hint: 'Período permitido: setembro a dezembro de 2026.',\n  },\n}"
                 }
             ],
-            "projects/ui/src/lib/badge/badge.stories.ts": [
+            "projects/ui/src/lib/card-list/card-list.stories.ts": [
                 {
                     "name": "Default",
                     "ctype": "miscellaneous",
                     "subtype": "variable",
-                    "file": "projects/ui/src/lib/badge/badge.stories.ts",
+                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "Story",
                     "defaultValue": "{}"
                 },
                 {
+                    "name": "entries",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "CardListEntry[]",
+                    "defaultValue": "[\n  { id: 1, label: 'Cadastro de CNO' },\n  { id: 2, label: 'Cadastro de Mão de Obra', favorite: true },\n  { id: 3, label: 'Cadastro de Obras' },\n  { id: 4, label: 'Cadastro de Subcontratados' },\n]"
+                },
+                {
                     "name": "meta",
                     "ctype": "miscellaneous",
                     "subtype": "variable",
-                    "file": "projects/ui/src/lib/badge/badge.stories.ts",
+                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
-                    "type": "Meta<DrxBadgeComponent>",
-                    "defaultValue": "{\n  title: 'Components/Badge',\n  component: DrxBadgeComponent,\n  tags: ['autodocs'],\n  parameters: {\n    docs: {\n      description: {\n        component: 'Indicador compacto de estado, categoria ou contexto.',\n      },\n    },\n  },\n  argTypes: {\n    label: { control: 'text' },\n    tone: {\n      control: 'select',\n      options: ['neutral', 'info', 'warning', 'success', 'danger', 'purple'],\n    },\n    size: {\n      control: 'select',\n      options: ['small', 'medium'],\n    },\n    icon: { control: 'text' },\n  },\n  args: {\n    label: 'Rascunho',\n    tone: 'neutral',\n    size: 'small',\n    icon: null,\n  },\n}"
+                    "type": "Meta<CardListStoryArgs>",
+                    "defaultValue": "{\n  title: 'Components/Card List',\n  component: CardListComponent,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [CardListComponent, CardListItemComponent],\n    }),\n  ],\n  argTypes: {\n    entries: { control: 'object' },\n    favoriteEnabled: { control: 'boolean' },\n    itemClick: { action: 'itemClick' },\n    favoriteChange: { action: 'favoriteChange' },\n  },\n  args: {\n    entries,\n    favoriteEnabled: true,\n    itemClick: fn(),\n    favoriteChange: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"width: min(100%, 620px); padding: 10px; border: 1px solid #e0e4eb; border-radius: 10px; background: #fff;\">\n        <drx-card-list>\n          @for (entry of entries; track entry.id) {\n            <drx-card-list-item\n              [label]=\"entry.label\"\n              [clickable]=\"true\"\n              [showArrow]=\"true\"\n              [favoriteEnabled]=\"favoriteEnabled\"\n              [favorite]=\"entry.favorite ?? false\"\n              [disabled]=\"entry.disabled ?? false\"\n              (itemClick)=\"itemClick(entry)\"\n              (favoriteChange)=\"favoriteChange({ entry: entry, favorite: $event })\"\n            />\n          }\n        </drx-card-list>\n      </div>\n    `,\n  }),\n}"
                 },
                 {
-                    "name": "Tones",
+                    "name": "SingleItem",
                     "ctype": "miscellaneous",
                     "subtype": "variable",
-                    "file": "projects/ui/src/lib/badge/badge.stories.ts",
+                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "Story",
-                    "defaultValue": "{\n  render: () => ({\n    template: `\n      <div style=\"display: flex; flex-wrap: wrap; gap: 12px; align-items: center;\">\n        <drx-badge label=\"Neutro\" tone=\"neutral\" />\n        <drx-badge label=\"Informação\" tone=\"info\" />\n        <drx-badge label=\"Atenção\" tone=\"warning\" />\n        <drx-badge label=\"Concluído\" tone=\"success\" icon=\"circle-check\" />\n        <drx-badge label=\"Falha\" tone=\"danger\" icon=\"circle-slash\" />\n        <drx-badge label=\"Especial\" tone=\"purple\" />\n      </div>\n    `,\n  }),\n}"
+                    "defaultValue": "{ args: { entries: [entries[0]] } }"
                 },
                 {
-                    "name": "WithIcon",
+                    "name": "WithDisabledItem",
                     "ctype": "miscellaneous",
                     "subtype": "variable",
-                    "file": "projects/ui/src/lib/badge/badge.stories.ts",
+                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "Story",
-                    "defaultValue": "{\n  args: {\n    label: 'Concluído',\n    tone: 'success',\n    size: 'medium',\n    icon: 'circle-check',\n  },\n}"
+                    "defaultValue": "{\n  args: {\n    entries: entries.map((entry) =>\n      entry.id === 3 ? { ...entry, disabled: true } : entry,\n    ),\n  },\n}"
+                },
+                {
+                    "name": "WithoutFavorites",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{ args: { favoriteEnabled: false } }"
                 }
             ],
             "projects/ui/src/lib/card-list-item/card-list-item.stories.ts": [
@@ -17717,68 +17986,6 @@
                     "ctype": "miscellaneous",
                     "subtype": "variable",
                     "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "Story",
-                    "defaultValue": "{ args: { favoriteEnabled: false } }"
-                }
-            ],
-            "projects/ui/src/lib/card-list/card-list.stories.ts": [
-                {
-                    "name": "Default",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "Story",
-                    "defaultValue": "{}"
-                },
-                {
-                    "name": "entries",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "CardListEntry[]",
-                    "defaultValue": "[\n  { id: 1, label: 'Cadastro de CNO' },\n  { id: 2, label: 'Cadastro de Mão de Obra', favorite: true },\n  { id: 3, label: 'Cadastro de Obras' },\n  { id: 4, label: 'Cadastro de Subcontratados' },\n]"
-                },
-                {
-                    "name": "meta",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "Meta<CardListStoryArgs>",
-                    "defaultValue": "{\n  title: 'Components/Card List',\n  component: CardListComponent,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [CardListComponent, CardListItemComponent],\n    }),\n  ],\n  argTypes: {\n    entries: { control: 'object' },\n    favoriteEnabled: { control: 'boolean' },\n    itemClick: { action: 'itemClick' },\n    favoriteChange: { action: 'favoriteChange' },\n  },\n  args: {\n    entries,\n    favoriteEnabled: true,\n    itemClick: fn(),\n    favoriteChange: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"width: min(100%, 620px); padding: 10px; border: 1px solid #e0e4eb; border-radius: 10px; background: #fff;\">\n        <drx-card-list>\n          @for (entry of entries; track entry.id) {\n            <drx-card-list-item\n              [label]=\"entry.label\"\n              [clickable]=\"true\"\n              [showArrow]=\"true\"\n              [favoriteEnabled]=\"favoriteEnabled\"\n              [favorite]=\"entry.favorite ?? false\"\n              [disabled]=\"entry.disabled ?? false\"\n              (itemClick)=\"itemClick(entry)\"\n              (favoriteChange)=\"favoriteChange({ entry: entry, favorite: $event })\"\n            />\n          }\n        </drx-card-list>\n      </div>\n    `,\n  }),\n}"
-                },
-                {
-                    "name": "SingleItem",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "Story",
-                    "defaultValue": "{ args: { entries: [entries[0]] } }"
-                },
-                {
-                    "name": "WithDisabledItem",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "Story",
-                    "defaultValue": "{\n  args: {\n    entries: entries.map((entry) =>\n      entry.id === 3 ? { ...entry, disabled: true } : entry,\n    ),\n  },\n}"
-                },
-                {
-                    "name": "WithoutFavorites",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "Story",
@@ -19252,6 +19459,19 @@
                     "kind": 184
                 }
             ],
+            "projects/ui/src/lib/badge/badge.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "rawtype": "StoryObj<DrxBadgeComponent>",
+                    "file": "projects/ui/src/lib/badge/badge.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
             "projects/ui/src/lib/button/button.stories.ts": [
                 {
                     "name": "Story",
@@ -19278,13 +19498,13 @@
                     "kind": 184
                 }
             ],
-            "projects/ui/src/lib/badge/badge.stories.ts": [
+            "projects/ui/src/lib/card-list/card-list.stories.ts": [
                 {
                     "name": "Story",
                     "ctype": "miscellaneous",
                     "subtype": "typealias",
-                    "rawtype": "StoryObj<DrxBadgeComponent>",
-                    "file": "projects/ui/src/lib/badge/badge.stories.ts",
+                    "rawtype": "StoryObj<CardListStoryArgs>",
+                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "description": "",
@@ -19311,19 +19531,6 @@
                     "subtype": "typealias",
                     "rawtype": "StoryObj<CardListItemStoryArgs>",
                     "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "description": "",
-                    "kind": 184
-                }
-            ],
-            "projects/ui/src/lib/card-list/card-list.stories.ts": [
-                {
-                    "name": "Story",
-                    "ctype": "miscellaneous",
-                    "subtype": "typealias",
-                    "rawtype": "StoryObj<CardListStoryArgs>",
-                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "description": "",
@@ -19824,6 +20031,24 @@
                 "name": "Story",
                 "coveragePercent": 0,
                 "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/ui/src/lib/breadcrumb/breadcrumb.component.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "DrxBreadcrumbComponent",
+                "coveragePercent": 0,
+                "coverageCount": "0/4",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/ui/src/lib/breadcrumb/breadcrumb.component.ts",
+                "type": "interface",
+                "linktype": "interface",
+                "name": "DrxBreadcrumbItem",
+                "coveragePercent": 0,
+                "coverageCount": "0/3",
                 "status": "low"
             },
             {
@@ -20795,8 +21020,8 @@
                 "type": "component",
                 "linktype": "component",
                 "name": "DrxEditableTableComponent",
-                "coveragePercent": 0,
-                "coverageCount": "1/102",
+                "coveragePercent": 2,
+                "coverageCount": "3/105",
                 "status": "low"
             },
             {

@@ -178,6 +178,39 @@ export class DrxEditableTableComponent<T, D extends object> {
   readonly addLabel = input('Adicionar item');
   readonly saveLabel = input('Salvar alteração');
 
+  /** Larguras mínimas centralizadas: nunca comprimir uma coluna até quebrar letras. */
+  private columnMinimum(column: DrxEditableTableColumn<T, D>): number {
+    const key = column.key.toLowerCase();
+    const label = column.label.toLowerCase();
+    if (/action|acoes|ações/.test(key)) return 130;
+    if (/description|descricao|descrição|composition|composicao|composição|supply|insumo|servico|serviço|item/.test(key)
+        || /descrição|composição|insumo|serviço/.test(label)) return 320;
+    if (/note|observ|especifica/.test(key + label)) return 190;
+    if (/price|valor|discount|desconto|total|quant|quantity/.test(key + label)) return 155;
+    if (/bdi/.test(key)) return 145;
+    if (/unit|unidade|order|ordem/.test(key + label)) return 105;
+    return column.editor && column.editor !== 'readonly' && column.editor !== 'none' ? 150 : 130;
+  }
+
+  /** Percentuais passam a ter um piso em pixels, evitando encolhimento em notebooks. */
+  columnWidthPx(column: DrxEditableTableColumn<T, D>): number {
+    const width = column.width?.trim();
+    const minimum = this.columnMinimum(column);
+    if (width) {
+      const pixel = /^([\d.]+)px$/i.exec(width);
+      if (pixel) return Math.max(minimum, Number(pixel[1]));
+      const rem = /^([\d.]+)rem$/i.exec(width);
+      if (rem) return Math.max(minimum, Number(rem[1]) * 16);
+      const percent = /^([\d.]+)%$/.exec(width);
+      if (percent) return Math.max(minimum, Math.round(Number(percent[1]) * 12));
+    }
+    return minimum;
+  }
+
+  readonly tableMinWidthPx = computed(() => this.columns().reduce(
+    (total, column) => total + this.columnWidthPx(column), this.showActions() ? 150 : 0,
+  ));
+
   readonly responsiveLayout =
     input<DrxEditableResponsiveLayout>('scroll');
 

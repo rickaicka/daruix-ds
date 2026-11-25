@@ -1,0 +1,14 @@
+<nav class="drx-breadcrumb" [attr.aria-label]="ariaLabel()">
+  <ol class="drx-breadcrumb__list">
+    @for (item of items(); track $index) {
+      <li class="drx-breadcrumb__item">
+        @if (!$first) { <span class="drx-breadcrumb__separator" aria-hidden="true">/</span> }
+        @if (!$last && item.route) {
+          <a [routerLink]="item.route" class="drx-breadcrumb__link">{{ item.label }}</a>
+        } @else {
+          <span [attr.aria-current]="$last ? 'page' : null" [class.drx-breadcrumb__current]="$last">{{ item.label }}</span>
+        }
+      </li>
+    }
+  </ol>
+</nav>

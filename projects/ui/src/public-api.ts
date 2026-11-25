@@ -37,3 +37,4 @@ export * from './lib/drx-sidebar/drx-sidebar';
 export * from './lib/drx-sidebar/drx-sidebar.models';
 export * from './lib/textarea/textarea.component';
 export * from './lib/sidenav/sidenav.component';
+export * from './lib/breadcrumb/breadcrumb.component';

@@ -4,7 +4,8 @@ export type DrxInputMask =
   | 'cnpj'
   | 'document'
   | 'cep'
-  | 'phone';
+  | 'phone'
+  | 'rg';
 
 export function onlyDigits(value: unknown): string {
   return String(value ?? '').replace(/\D/g, '');
@@ -50,6 +51,24 @@ export function formatPostalCode(value: unknown): string {
   return `${digits.slice(0, 5)}-${digits.slice(5)}`;
 }
 
+export function formatRg(value: unknown): string {
+  const raw = String(value ?? '');
+  const compact = raw.replace(/[.\s-]/g, '');
+
+  // Aplica o formato paulista a entradas compat?veis.
+  // Preserva documentos de outros formatos, inclusive os alfanum?ricos.
+  if (!/^\d{0,9}$/.test(compact) && !/^\d{8}[xX]$/.test(compact)) {
+    return raw;
+  }
+
+  const rg = compact.toUpperCase();
+  if (rg.length <= 2) return rg;
+  if (rg.length <= 5) return rg.slice(0, 2) + '.' + rg.slice(2);
+
+  const base = rg.slice(0, 2) + '.' + rg.slice(2, 5) + '.' + rg.slice(5, 8);
+  return rg.length === 9 ? base + '-' + rg.slice(8) : base;
+}
+
 export function formatPhone(value: unknown): string {
   const digits = onlyDigits(value).slice(0, 11);
 
@@ -83,6 +102,8 @@ export function applyBrazilianMask(
       return formatPostalCode(value);
     case 'phone':
       return formatPhone(value);
+    case 'rg':
+      return formatRg(value);
     case 'none':
     default:
       return String(value ?? '');

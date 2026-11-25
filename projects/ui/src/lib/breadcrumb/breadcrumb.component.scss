@@ -1,0 +1,9 @@
+:host { display: block; min-width: 0; }
+.drx-breadcrumb { color: var(--drx-color-text-secondary, #68728e); font-family: var(--drx-font-quicksand, 'Quicksand', sans-serif); font-size: .875rem; margin-bottom: 16px;}
+.drx-breadcrumb__list { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; padding: 0; margin: 0; list-style: none; }
+.drx-breadcrumb__item { display: inline-flex; gap: .4rem; align-items: center; min-width: 0; }
+.drx-breadcrumb__separator { color: var(--drx-color-text-muted, #9ba3b8); }
+.drx-breadcrumb__link { color: inherit; text-decoration: none; }
+.drx-breadcrumb__link:hover { text-decoration: underline; }
+.drx-breadcrumb__link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+.drx-breadcrumb__current { color: var(--drx-color-text-primary, #20253b); font-weight: 700; }
