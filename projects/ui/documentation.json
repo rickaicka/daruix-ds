@@ -14974,16 +14974,6 @@
                 "name": "Default",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Story",
-                "defaultValue": "{}"
-            },
-            {
-                "name": "Default",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
@@ -14994,7 +14984,7 @@
                 "name": "Default",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/ui/src/lib/icons/hub-icon.stories.ts",
+                "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Story",
@@ -15015,6 +15005,16 @@
                 "ctype": "miscellaneous",
                 "subtype": "variable",
                 "file": "projects/ui/src/lib/input/input.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{}"
+            },
+            {
+                "name": "Default",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/ui/src/lib/icons/hub-icon.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Story",
@@ -15408,21 +15408,31 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Meta<CardListStoryArgs>",
-                "defaultValue": "{\n  title: 'Components/Card List',\n  component: CardListComponent,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [CardListComponent, CardListItemComponent],\n    }),\n  ],\n  argTypes: {\n    entries: { control: 'object' },\n    favoriteEnabled: { control: 'boolean' },\n    itemClick: { action: 'itemClick' },\n    favoriteChange: { action: 'favoriteChange' },\n  },\n  args: {\n    entries,\n    favoriteEnabled: true,\n    itemClick: fn(),\n    favoriteChange: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"width: min(100%, 620px); padding: 10px; border: 1px solid #e0e4eb; border-radius: 10px; background: #fff;\">\n        <drx-card-list>\n          @for (entry of entries; track entry.id) {\n            <drx-card-list-item\n              [label]=\"entry.label\"\n              [clickable]=\"true\"\n              [showArrow]=\"true\"\n              [favoriteEnabled]=\"favoriteEnabled\"\n              [favorite]=\"entry.favorite ?? false\"\n              [disabled]=\"entry.disabled ?? false\"\n              (itemClick)=\"itemClick(entry)\"\n              (favoriteChange)=\"favoriteChange({ entry: entry, favorite: $event })\"\n            />\n          }\n        </drx-card-list>\n      </div>\n    `,\n  }),\n}"
-            },
-            {
-                "name": "meta",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/ui/src/lib/card/card.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Meta<CardComponent>",
                 "defaultValue": "{\n  title: 'Components/Card',\n  component: CardComponent,\n  tags: ['autodocs'],\n\n  argTypes: {\n    size: {\n      control: 'select',\n      options: ['small', 'medium', 'large'],\n    },\n\n    moduloColor: {\n      control: 'color',\n    },\n\n    favorite: {\n      control: 'boolean',\n      table: {\n        category: 'Estado',\n      },\n    },\n\n    favoritable: {\n      control: 'boolean',\n      table: {\n        category: 'Comportamento',\n      },\n    },\n\n    navigable: {\n      control: 'boolean',\n      table: {\n        category: 'Comportamento',\n      },\n    },\n\n    navigate: {\n      control: false,\n      description: 'Emitido quando a navegação é acionada.',\n      table: {\n        category: 'Eventos',\n        type: {\n          summary: '() => void',\n        },\n      },\n    },\n\n    favoriteChange: {\n      control: false,\n      description: 'Emitido quando o favorito é alterado.',\n      table: {\n        category: 'Eventos',\n        type: {\n          summary: '(favorite: boolean) => void',\n        },\n      },\n    },\n\n    icon: {\n      control: 'text',\n    },\n\n    title: {\n      control: 'text',\n    },\n\n    description: {\n      control: 'text',\n    },\n\n    platform: {\n      control: 'object',\n    },\n  },\n\n  args: {\n    size: 'medium',\n    moduloColor: '#C00D0E',\n    icon: 'clipboard-list',\n    title: 'Card',\n    description: '',\n    platform: [],\n\n    favorite: false,\n    favoritable: true,\n    navigable: true,\n\n    navigate: fn().mockName('navigate'),\n    favoriteChange: fn().mockName('favoriteChange'),\n  },\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<CardListItemStoryArgs>",
+                "defaultValue": "{\n  title: 'Components/Card List Item',\n  component: CardListItemComponent,\n  tags: ['autodocs'],\n  argTypes: {\n    label: { control: 'text' },\n    clickable: { control: 'boolean' },\n    showArrow: { control: 'boolean' },\n    favoriteEnabled: { control: 'boolean' },\n    favorite: { control: 'boolean' },\n    disabled: { control: 'boolean' },\n    itemClick: { action: 'itemClick' },\n    favoriteChange: { action: 'favoriteChange' },\n  },\n  args: {\n    label: 'Composição de Serviços',\n    clickable: true,\n    showArrow: true,\n    favoriteEnabled: true,\n    favorite: false,\n    disabled: false,\n    itemClick: fn(),\n    favoriteChange: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"width: min(100%, 560px); padding: 8px; border: 1px solid #e2e6ec; border-radius: 8px; background: #fff;\">\n        <drx-card-list-item\n          [label]=\"label\"\n          [clickable]=\"clickable\"\n          [showArrow]=\"showArrow\"\n          [favoriteEnabled]=\"favoriteEnabled\"\n          [favorite]=\"favorite\"\n          [disabled]=\"disabled\"\n          (itemClick)=\"itemClick()\"\n          (favoriteChange)=\"favoriteChange($event)\"\n        />\n      </div>\n    `,\n  }),\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<CardListStoryArgs>",
+                "defaultValue": "{\n  title: 'Components/Card List',\n  component: CardListComponent,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [CardListComponent, CardListItemComponent],\n    }),\n  ],\n  argTypes: {\n    entries: { control: 'object' },\n    favoriteEnabled: { control: 'boolean' },\n    itemClick: { action: 'itemClick' },\n    favoriteChange: { action: 'favoriteChange' },\n  },\n  args: {\n    entries,\n    favoriteEnabled: true,\n    itemClick: fn(),\n    favoriteChange: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"width: min(100%, 620px); padding: 10px; border: 1px solid #e0e4eb; border-radius: 10px; background: #fff;\">\n        <drx-card-list>\n          @for (entry of entries; track entry.id) {\n            <drx-card-list-item\n              [label]=\"entry.label\"\n              [clickable]=\"true\"\n              [showArrow]=\"true\"\n              [favoriteEnabled]=\"favoriteEnabled\"\n              [favorite]=\"entry.favorite ?? false\"\n              [disabled]=\"entry.disabled ?? false\"\n              (itemClick)=\"itemClick(entry)\"\n              (favoriteChange)=\"favoriteChange({ entry: entry, favorite: $event })\"\n            />\n          }\n        </drx-card-list>\n      </div>\n    `,\n  }),\n}"
             },
             {
                 "name": "meta",
@@ -15448,31 +15458,11 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Meta<CardListItemStoryArgs>",
-                "defaultValue": "{\n  title: 'Components/Card List Item',\n  component: CardListItemComponent,\n  tags: ['autodocs'],\n  argTypes: {\n    label: { control: 'text' },\n    clickable: { control: 'boolean' },\n    showArrow: { control: 'boolean' },\n    favoriteEnabled: { control: 'boolean' },\n    favorite: { control: 'boolean' },\n    disabled: { control: 'boolean' },\n    itemClick: { action: 'itemClick' },\n    favoriteChange: { action: 'favoriteChange' },\n  },\n  args: {\n    label: 'Composição de Serviços',\n    clickable: true,\n    showArrow: true,\n    favoriteEnabled: true,\n    favorite: false,\n    disabled: false,\n    itemClick: fn(),\n    favoriteChange: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"width: min(100%, 560px); padding: 8px; border: 1px solid #e2e6ec; border-radius: 8px; background: #fff;\">\n        <drx-card-list-item\n          [label]=\"label\"\n          [clickable]=\"clickable\"\n          [showArrow]=\"showArrow\"\n          [favoriteEnabled]=\"favoriteEnabled\"\n          [favorite]=\"favorite\"\n          [disabled]=\"disabled\"\n          (itemClick)=\"itemClick()\"\n          (favoriteChange)=\"favoriteChange($event)\"\n        />\n      </div>\n    `,\n  }),\n}"
-            },
-            {
-                "name": "meta",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/ui/src/lib/drx-sidebar/drx-sidebar.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Meta<SidebarStoryArgs>",
                 "defaultValue": "{\n  title: 'Components/Drx Sidebar',\n  component: DrxSidebarComponent,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'fullscreen',\n    docs: {\n      description: {\n        component:\n          'Navegação em três níveis: módulo, categoria e feature. A rota atual mantém aberto somente o caminho relacionado.',\n      },\n    },\n  },\n  argTypes: {\n    items: { control: 'object' },\n    currentRoute: { control: 'text' },\n    collapsed: { control: 'boolean' },\n    logoSrc: { control: 'text' },\n    compactLogoSrc: { control: 'text' },\n    logoAlt: { control: 'text' },\n    brandSelected: { action: 'brandSelected' },\n    itemSelected: { action: 'itemSelected' },\n  },\n  args: {\n    items,\n    currentRoute: '/hub/obras/planilha-orcamentos/15?tab=itens',\n    collapsed: false,\n    logoSrc: '/logo_horz_hub_wt.png',\n    compactLogoSrc: '/D_solo.png',\n    logoAlt: 'Daruix Hub',\n    brandSelected: fn(),\n    itemSelected: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"height: 760px; min-width: 340px; background: #f5f7fa; overflow: hidden;\">\n        <drx-sidebar\n          [items]=\"items\"\n          [currentRoute]=\"currentRoute\"\n          [collapsed]=\"collapsed\"\n          [logoSrc]=\"logoSrc\"\n          [compactLogoSrc]=\"compactLogoSrc\"\n          [logoAlt]=\"logoAlt\"\n          (brandSelected)=\"brandSelected()\"\n          (itemSelected)=\"itemSelected($event)\"\n        />\n      </div>\n    `,\n  }),\n}"
-            },
-            {
-                "name": "meta",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
-                "file": "projects/ui/src/lib/icons/hub-icon.stories.ts",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Meta<HubIconStoryArgs>",
-                "defaultValue": "{\n  title: 'Components/Hub Icon',\n  component: HubIconComponent,\n  tags: ['autodocs'],\n  argTypes: {\n    name: { control: 'select', options: iconNames },\n    action: { control: 'boolean' },\n  },\n  args: {\n    name: 'dashboard',\n    action: false,\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"display: inline-flex; color: #c00d0e; --hub-icon-size: 28px;\">\n        <app-hub-icon [name]=\"name\" [action]=\"action\" />\n      </div>\n    `,\n  }),\n}"
             },
             {
                 "name": "meta",
@@ -15493,6 +15483,16 @@
                 "deprecationMessage": "",
                 "type": "Meta<InputComponent>",
                 "defaultValue": "{\n  title: 'Components/Input',\n  component: InputComponent,\n  tags: ['autodocs'],\n  argTypes: {\n    type: {\n      control: 'select',\n      options: ['text', 'email', 'password', 'number', 'tel', 'url', 'search'],\n    },\n    mask: {\n      control: 'select',\n      options: ['none', 'cpf', 'cnpj', 'document', 'cep', 'phone'],\n    },\n    inputMode: {\n      control: 'select',\n      options: ['none', 'text', 'decimal', 'numeric', 'tel', 'search', 'email', 'url'],\n    },\n    disabled: { control: 'boolean' },\n    required: { control: 'boolean' },\n    readonly: { control: 'boolean' },\n  },\n  args: {\n    label: 'Especificação',\n    placeholder: 'Preencha a especificação do insumo',\n    type: 'text',\n    mask: 'none',\n    inputMode: 'text',\n    disabled: false,\n    required: false,\n    readonly: false,\n  },\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/ui/src/lib/icons/hub-icon.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<HubIconStoryArgs>",
+                "defaultValue": "{\n  title: 'Components/Hub Icon',\n  component: HubIconComponent,\n  tags: ['autodocs'],\n  argTypes: {\n    name: { control: 'select', options: iconNames },\n    action: { control: 'boolean' },\n  },\n  args: {\n    name: 'dashboard',\n    action: false,\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"display: inline-flex; color: #c00d0e; --hub-icon-size: 28px;\">\n        <app-hub-icon [name]=\"name\" [action]=\"action\" />\n      </div>\n    `,\n  }),\n}"
             },
             {
                 "name": "meta",
@@ -17030,8 +17030,8 @@
                 "name": "Story",
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
-                "rawtype": "StoryObj<CardListStoryArgs>",
-                "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
+                "rawtype": "StoryObj<CardComponent>",
+                "file": "projects/ui/src/lib/card/card.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "description": "",
@@ -17041,8 +17041,19 @@
                 "name": "Story",
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
-                "rawtype": "StoryObj<CardComponent>",
-                "file": "projects/ui/src/lib/card/card.stories.ts",
+                "rawtype": "StoryObj<CardListItemStoryArgs>",
+                "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "description": "",
+                "kind": 184
+            },
+            {
+                "name": "Story",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "rawtype": "StoryObj<CardListStoryArgs>",
+                "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "description": "",
@@ -17074,30 +17085,8 @@
                 "name": "Story",
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
-                "rawtype": "StoryObj<CardListItemStoryArgs>",
-                "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "description": "",
-                "kind": 184
-            },
-            {
-                "name": "Story",
-                "ctype": "miscellaneous",
-                "subtype": "typealias",
                 "rawtype": "StoryObj<SidebarStoryArgs>",
                 "file": "projects/ui/src/lib/drx-sidebar/drx-sidebar.stories.ts",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "description": "",
-                "kind": 184
-            },
-            {
-                "name": "Story",
-                "ctype": "miscellaneous",
-                "subtype": "typealias",
-                "rawtype": "StoryObj<HubIconStoryArgs>",
-                "file": "projects/ui/src/lib/icons/hub-icon.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "description": "",
@@ -17120,6 +17109,17 @@
                 "subtype": "typealias",
                 "rawtype": "StoryObj<InputComponent>",
                 "file": "projects/ui/src/lib/input/input.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "description": "",
+                "kind": 184
+            },
+            {
+                "name": "Story",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "rawtype": "StoryObj<HubIconStoryArgs>",
+                "file": "projects/ui/src/lib/icons/hub-icon.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "description": "",
@@ -17895,68 +17895,6 @@
                     "defaultValue": "{\n  args: {\n    minDate: '2026-09-01',\n    maxDate: '2026-12-31',\n    hint: 'Período permitido: setembro a dezembro de 2026.',\n  },\n}"
                 }
             ],
-            "projects/ui/src/lib/card-list/card-list.stories.ts": [
-                {
-                    "name": "Default",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "Story",
-                    "defaultValue": "{}"
-                },
-                {
-                    "name": "entries",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "CardListEntry[]",
-                    "defaultValue": "[\n  { id: 1, label: 'Cadastro de CNO' },\n  { id: 2, label: 'Cadastro de Mão de Obra', favorite: true },\n  { id: 3, label: 'Cadastro de Obras' },\n  { id: 4, label: 'Cadastro de Subcontratados' },\n]"
-                },
-                {
-                    "name": "meta",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "Meta<CardListStoryArgs>",
-                    "defaultValue": "{\n  title: 'Components/Card List',\n  component: CardListComponent,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [CardListComponent, CardListItemComponent],\n    }),\n  ],\n  argTypes: {\n    entries: { control: 'object' },\n    favoriteEnabled: { control: 'boolean' },\n    itemClick: { action: 'itemClick' },\n    favoriteChange: { action: 'favoriteChange' },\n  },\n  args: {\n    entries,\n    favoriteEnabled: true,\n    itemClick: fn(),\n    favoriteChange: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"width: min(100%, 620px); padding: 10px; border: 1px solid #e0e4eb; border-radius: 10px; background: #fff;\">\n        <drx-card-list>\n          @for (entry of entries; track entry.id) {\n            <drx-card-list-item\n              [label]=\"entry.label\"\n              [clickable]=\"true\"\n              [showArrow]=\"true\"\n              [favoriteEnabled]=\"favoriteEnabled\"\n              [favorite]=\"entry.favorite ?? false\"\n              [disabled]=\"entry.disabled ?? false\"\n              (itemClick)=\"itemClick(entry)\"\n              (favoriteChange)=\"favoriteChange({ entry: entry, favorite: $event })\"\n            />\n          }\n        </drx-card-list>\n      </div>\n    `,\n  }),\n}"
-                },
-                {
-                    "name": "SingleItem",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "Story",
-                    "defaultValue": "{ args: { entries: [entries[0]] } }"
-                },
-                {
-                    "name": "WithDisabledItem",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "Story",
-                    "defaultValue": "{\n  args: {\n    entries: entries.map((entry) =>\n      entry.id === 3 ? { ...entry, disabled: true } : entry,\n    ),\n  },\n}"
-                },
-                {
-                    "name": "WithoutFavorites",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "Story",
-                    "defaultValue": "{ args: { favoriteEnabled: false } }"
-                }
-            ],
             "projects/ui/src/lib/card-list-item/card-list-item.stories.ts": [
                 {
                     "name": "Default",
@@ -18013,6 +17951,68 @@
                     "ctype": "miscellaneous",
                     "subtype": "variable",
                     "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{ args: { favoriteEnabled: false } }"
+                }
+            ],
+            "projects/ui/src/lib/card-list/card-list.stories.ts": [
+                {
+                    "name": "Default",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{}"
+                },
+                {
+                    "name": "entries",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "CardListEntry[]",
+                    "defaultValue": "[\n  { id: 1, label: 'Cadastro de CNO' },\n  { id: 2, label: 'Cadastro de Mão de Obra', favorite: true },\n  { id: 3, label: 'Cadastro de Obras' },\n  { id: 4, label: 'Cadastro de Subcontratados' },\n]"
+                },
+                {
+                    "name": "meta",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Meta<CardListStoryArgs>",
+                    "defaultValue": "{\n  title: 'Components/Card List',\n  component: CardListComponent,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [CardListComponent, CardListItemComponent],\n    }),\n  ],\n  argTypes: {\n    entries: { control: 'object' },\n    favoriteEnabled: { control: 'boolean' },\n    itemClick: { action: 'itemClick' },\n    favoriteChange: { action: 'favoriteChange' },\n  },\n  args: {\n    entries,\n    favoriteEnabled: true,\n    itemClick: fn(),\n    favoriteChange: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"width: min(100%, 620px); padding: 10px; border: 1px solid #e0e4eb; border-radius: 10px; background: #fff;\">\n        <drx-card-list>\n          @for (entry of entries; track entry.id) {\n            <drx-card-list-item\n              [label]=\"entry.label\"\n              [clickable]=\"true\"\n              [showArrow]=\"true\"\n              [favoriteEnabled]=\"favoriteEnabled\"\n              [favorite]=\"entry.favorite ?? false\"\n              [disabled]=\"entry.disabled ?? false\"\n              (itemClick)=\"itemClick(entry)\"\n              (favoriteChange)=\"favoriteChange({ entry: entry, favorite: $event })\"\n            />\n          }\n        </drx-card-list>\n      </div>\n    `,\n  }),\n}"
+                },
+                {
+                    "name": "SingleItem",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{ args: { entries: [entries[0]] } }"
+                },
+                {
+                    "name": "WithDisabledItem",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n  args: {\n    entries: entries.map((entry) =>\n      entry.id === 3 ? { ...entry, disabled: true } : entry,\n    ),\n  },\n}"
+                },
+                {
+                    "name": "WithoutFavorites",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "Story",
@@ -19552,19 +19552,6 @@
                     "kind": 184
                 }
             ],
-            "projects/ui/src/lib/card-list/card-list.stories.ts": [
-                {
-                    "name": "Story",
-                    "ctype": "miscellaneous",
-                    "subtype": "typealias",
-                    "rawtype": "StoryObj<CardListStoryArgs>",
-                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "description": "",
-                    "kind": 184
-                }
-            ],
             "projects/ui/src/lib/card/card.stories.ts": [
                 {
                     "name": "Story",
@@ -19572,6 +19559,32 @@
                     "subtype": "typealias",
                     "rawtype": "StoryObj<CardComponent>",
                     "file": "projects/ui/src/lib/card/card.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
+            "projects/ui/src/lib/card-list-item/card-list-item.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "rawtype": "StoryObj<CardListItemStoryArgs>",
+                    "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
+            "projects/ui/src/lib/card-list/card-list.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "rawtype": "StoryObj<CardListStoryArgs>",
+                    "file": "projects/ui/src/lib/card-list/card-list.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "description": "",
@@ -19604,19 +19617,6 @@
                     "kind": 184
                 }
             ],
-            "projects/ui/src/lib/card-list-item/card-list-item.stories.ts": [
-                {
-                    "name": "Story",
-                    "ctype": "miscellaneous",
-                    "subtype": "typealias",
-                    "rawtype": "StoryObj<CardListItemStoryArgs>",
-                    "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "description": "",
-                    "kind": 184
-                }
-            ],
             "projects/ui/src/lib/drx-sidebar/drx-sidebar.stories.ts": [
                 {
                     "name": "Story",
@@ -19624,19 +19624,6 @@
                     "subtype": "typealias",
                     "rawtype": "StoryObj<SidebarStoryArgs>",
                     "file": "projects/ui/src/lib/drx-sidebar/drx-sidebar.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "description": "",
-                    "kind": 184
-                }
-            ],
-            "projects/ui/src/lib/icons/hub-icon.stories.ts": [
-                {
-                    "name": "Story",
-                    "ctype": "miscellaneous",
-                    "subtype": "typealias",
-                    "rawtype": "StoryObj<HubIconStoryArgs>",
-                    "file": "projects/ui/src/lib/icons/hub-icon.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "description": "",
@@ -19663,6 +19650,19 @@
                     "subtype": "typealias",
                     "rawtype": "StoryObj<InputComponent>",
                     "file": "projects/ui/src/lib/input/input.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
+            "projects/ui/src/lib/icons/hub-icon.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "rawtype": "StoryObj<HubIconStoryArgs>",
+                    "file": "projects/ui/src/lib/icons/hub-icon.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "description": "",
