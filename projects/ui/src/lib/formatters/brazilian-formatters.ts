@@ -52,21 +52,20 @@ export function formatPostalCode(value: unknown): string {
 }
 
 export function formatRg(value: unknown): string {
-  const raw = String(value ?? '');
-  const compact = raw.replace(/[.\s-]/g, '');
+  const input = String(value ?? '')
+    .toUpperCase()
+    .replace(/[^0-9X]/g, '');
+  let rg = '';
 
-  // Aplica o formato paulista a entradas compat?veis.
-  // Preserva documentos de outros formatos, inclusive os alfanum?ricos.
-  if (!/^\d{0,9}$/.test(compact) && !/^\d{8}[xX]$/.test(compact)) {
-    return raw;
+  for (const char of input) {
+    if (rg.length === 9) break;
+    if (char !== 'X' || rg.length === 8) rg += char;
   }
 
-  const rg = compact.toUpperCase();
-  if (rg.length <= 2) return rg;
-  if (rg.length <= 5) return rg.slice(0, 2) + '.' + rg.slice(2);
-
-  const base = rg.slice(0, 2) + '.' + rg.slice(2, 5) + '.' + rg.slice(5, 8);
-  return rg.length === 9 ? base + '-' + rg.slice(8) : base;
+  return rg
+    .replace(/^(\d{2})(\d)/, '$1.$2')
+    .replace(/^(\d{2}\.\d{3})(\d)/, '$1.$2')
+    .replace(/^(\d{2}\.\d{3}\.\d{3})([\dX])/, '$1-$2');
 }
 
 export function formatPhone(value: unknown): string {

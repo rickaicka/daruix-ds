@@ -14994,7 +14994,7 @@
                 "name": "Default",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/ui/src/lib/editable-table/editable-table.stories.ts",
+                "file": "projects/ui/src/lib/icons/hub-icon.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Story",
@@ -15004,7 +15004,7 @@
                 "name": "Default",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/ui/src/lib/icons/hub-icon.stories.ts",
+                "file": "projects/ui/src/lib/editable-table/editable-table.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Story",
@@ -15428,16 +15428,6 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Meta<CardListItemStoryArgs>",
-                "defaultValue": "{\n  title: 'Components/Card List Item',\n  component: CardListItemComponent,\n  tags: ['autodocs'],\n  argTypes: {\n    label: { control: 'text' },\n    clickable: { control: 'boolean' },\n    showArrow: { control: 'boolean' },\n    favoriteEnabled: { control: 'boolean' },\n    favorite: { control: 'boolean' },\n    disabled: { control: 'boolean' },\n    itemClick: { action: 'itemClick' },\n    favoriteChange: { action: 'favoriteChange' },\n  },\n  args: {\n    label: 'Composição de Serviços',\n    clickable: true,\n    showArrow: true,\n    favoriteEnabled: true,\n    favorite: false,\n    disabled: false,\n    itemClick: fn(),\n    favoriteChange: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"width: min(100%, 560px); padding: 8px; border: 1px solid #e2e6ec; border-radius: 8px; background: #fff;\">\n        <drx-card-list-item\n          [label]=\"label\"\n          [clickable]=\"clickable\"\n          [showArrow]=\"showArrow\"\n          [favoriteEnabled]=\"favoriteEnabled\"\n          [favorite]=\"favorite\"\n          [disabled]=\"disabled\"\n          (itemClick)=\"itemClick()\"\n          (favoriteChange)=\"favoriteChange($event)\"\n        />\n      </div>\n    `,\n  }),\n}"
-            },
-            {
-                "name": "meta",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/ui/src/lib/card-square/card-square.component.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
@@ -15458,6 +15448,16 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
+                "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<CardListItemStoryArgs>",
+                "defaultValue": "{\n  title: 'Components/Card List Item',\n  component: CardListItemComponent,\n  tags: ['autodocs'],\n  argTypes: {\n    label: { control: 'text' },\n    clickable: { control: 'boolean' },\n    showArrow: { control: 'boolean' },\n    favoriteEnabled: { control: 'boolean' },\n    favorite: { control: 'boolean' },\n    disabled: { control: 'boolean' },\n    itemClick: { action: 'itemClick' },\n    favoriteChange: { action: 'favoriteChange' },\n  },\n  args: {\n    label: 'Composição de Serviços',\n    clickable: true,\n    showArrow: true,\n    favoriteEnabled: true,\n    favorite: false,\n    disabled: false,\n    itemClick: fn(),\n    favoriteChange: fn(),\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"width: min(100%, 560px); padding: 8px; border: 1px solid #e2e6ec; border-radius: 8px; background: #fff;\">\n        <drx-card-list-item\n          [label]=\"label\"\n          [clickable]=\"clickable\"\n          [showArrow]=\"showArrow\"\n          [favoriteEnabled]=\"favoriteEnabled\"\n          [favorite]=\"favorite\"\n          [disabled]=\"disabled\"\n          (itemClick)=\"itemClick()\"\n          (favoriteChange)=\"favoriteChange($event)\"\n        />\n      </div>\n    `,\n  }),\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
                 "file": "projects/ui/src/lib/drx-sidebar/drx-sidebar.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
@@ -15468,21 +15468,21 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/ui/src/lib/editable-table/editable-table.stories.ts",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Meta<EditableTableStoryArgs>",
-                "defaultValue": "{\n  title: 'Components/Editable Table',\n  component: DrxEditableTableComponent,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'fullscreen',\n    docs: {\n      description: {\n        component:\n          'Tabela para lançamento em linha. Enter avança entre campos e confirma somente no último editor; Escape cancela a edição.',\n      },\n    },\n  },\n  args: {\n    rows,\n    rowChildren: null,\n    draft: createDraft(),\n    columns,\n    duplicateStrategy: 'reject',\n    responsiveLayout: 'scroll',\n    rowsChange: fn(),\n    draftChange: fn(),\n    committed: fn(),\n    duplicateFound: fn(),\n    rowRemoved: fn(),\n  },\n  argTypes: {\n    columns: { control: false },\n    rowChildren: { control: false },\n    duplicateStrategy: {\n      control: 'select',\n      options: ['allow', 'reject', 'replace', 'merge'],\n    },\n    responsiveLayout: {\n      control: 'select',\n      options: ['scroll', 'stack'],\n    },\n    rowsChange: { action: 'rowsChange' },\n    draftChange: { action: 'draftChange' },\n    committed: { action: 'committed' },\n    duplicateFound: { action: 'duplicateFound' },\n    rowRemoved: { action: 'rowRemoved' },\n  },\n  render: (args) => ({\n    props: {\n      ...args,\n      rowKey: (row: BudgetItem) => row.clientId,\n      createDraft,\n      toDraft: (row: BudgetItem): BudgetItemDraft => ({\n        description: row.description,\n        unit: row.unit,\n        quantity: row.quantity,\n        unitValue: row.unitValue,\n      }),\n      createRow: (draft: BudgetItemDraft): BudgetItem => ({\n        clientId: `row-${Date.now()}`,\n        ...draft,\n        quantity: draft.quantity!,\n        unitValue: draft.unitValue!,\n        total: draft.quantity! * draft.unitValue!,\n        state: 'inserted',\n      }),\n      updateRow: (row: BudgetItem, draft: BudgetItemDraft): BudgetItem => ({\n        ...row,\n        ...draft,\n        quantity: draft.quantity!,\n        unitValue: draft.unitValue!,\n        total: draft.quantity! * draft.unitValue!,\n        state: row.state === 'inserted' ? 'inserted' : 'updated',\n      }),\n      validate,\n      findDuplicate: (currentRows: readonly BudgetItem[], draft: BudgetItemDraft) =>\n        currentRows.find(\n          (row) =>\n            row.description.trim().toLocaleLowerCase('pt-BR') ===\n            draft.description.trim().toLocaleLowerCase('pt-BR'),\n        ),\n      rowState: (row: BudgetItem) => row.state,\n    },\n    template: `\n      <div style=\"box-sizing: border-box; min-height: 520px; padding: 24px; background: #f5f7fa;\">\n        <drx-editable-table\n          ariaLabel=\"Itens do orçamento\"\n          [columns]=\"columns\"\n          [rows]=\"rows\"\n          [rowChildren]=\"rowChildren\"\n          treeColumn=\"description\"\n          [draft]=\"draft\"\n          [rowKey]=\"rowKey\"\n          [createDraft]=\"createDraft\"\n          [toDraft]=\"toDraft\"\n          [createRow]=\"createRow\"\n          [updateRow]=\"updateRow\"\n          [validate]=\"validate\"\n          [findDuplicate]=\"findDuplicate\"\n          [duplicateStrategy]=\"duplicateStrategy\"\n          [rowState]=\"rowState\"\n          [responsiveLayout]=\"responsiveLayout\"\n          (rowsChange)=\"rows = $event; rowsChange($event)\"\n          (draftChange)=\"draft = $event; draftChange($event)\"\n          (committed)=\"committed($event)\"\n          (duplicateFound)=\"duplicateFound($event)\"\n          (rowRemoved)=\"rowRemoved($event)\"\n        />\n      </div>\n    `,\n  }),\n}"
-            },
-            {
-                "name": "meta",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/ui/src/lib/icons/hub-icon.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Meta<HubIconStoryArgs>",
                 "defaultValue": "{\n  title: 'Components/Hub Icon',\n  component: HubIconComponent,\n  tags: ['autodocs'],\n  argTypes: {\n    name: { control: 'select', options: iconNames },\n    action: { control: 'boolean' },\n  },\n  args: {\n    name: 'dashboard',\n    action: false,\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <div style=\"display: inline-flex; color: #c00d0e; --hub-icon-size: 28px;\">\n        <app-hub-icon [name]=\"name\" [action]=\"action\" />\n      </div>\n    `,\n  }),\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/ui/src/lib/editable-table/editable-table.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<EditableTableStoryArgs>",
+                "defaultValue": "{\n  title: 'Components/Editable Table',\n  component: DrxEditableTableComponent,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'fullscreen',\n    docs: {\n      description: {\n        component:\n          'Tabela para lançamento em linha. Enter avança entre campos e confirma somente no último editor; Escape cancela a edição.',\n      },\n    },\n  },\n  args: {\n    rows,\n    rowChildren: null,\n    draft: createDraft(),\n    columns,\n    duplicateStrategy: 'reject',\n    responsiveLayout: 'scroll',\n    rowsChange: fn(),\n    draftChange: fn(),\n    committed: fn(),\n    duplicateFound: fn(),\n    rowRemoved: fn(),\n  },\n  argTypes: {\n    columns: { control: false },\n    rowChildren: { control: false },\n    duplicateStrategy: {\n      control: 'select',\n      options: ['allow', 'reject', 'replace', 'merge'],\n    },\n    responsiveLayout: {\n      control: 'select',\n      options: ['scroll', 'stack'],\n    },\n    rowsChange: { action: 'rowsChange' },\n    draftChange: { action: 'draftChange' },\n    committed: { action: 'committed' },\n    duplicateFound: { action: 'duplicateFound' },\n    rowRemoved: { action: 'rowRemoved' },\n  },\n  render: (args) => ({\n    props: {\n      ...args,\n      rowKey: (row: BudgetItem) => row.clientId,\n      createDraft,\n      toDraft: (row: BudgetItem): BudgetItemDraft => ({\n        description: row.description,\n        unit: row.unit,\n        quantity: row.quantity,\n        unitValue: row.unitValue,\n      }),\n      createRow: (draft: BudgetItemDraft): BudgetItem => ({\n        clientId: `row-${Date.now()}`,\n        ...draft,\n        quantity: draft.quantity!,\n        unitValue: draft.unitValue!,\n        total: draft.quantity! * draft.unitValue!,\n        state: 'inserted',\n      }),\n      updateRow: (row: BudgetItem, draft: BudgetItemDraft): BudgetItem => ({\n        ...row,\n        ...draft,\n        quantity: draft.quantity!,\n        unitValue: draft.unitValue!,\n        total: draft.quantity! * draft.unitValue!,\n        state: row.state === 'inserted' ? 'inserted' : 'updated',\n      }),\n      validate,\n      findDuplicate: (currentRows: readonly BudgetItem[], draft: BudgetItemDraft) =>\n        currentRows.find(\n          (row) =>\n            row.description.trim().toLocaleLowerCase('pt-BR') ===\n            draft.description.trim().toLocaleLowerCase('pt-BR'),\n        ),\n      rowState: (row: BudgetItem) => row.state,\n    },\n    template: `\n      <div style=\"box-sizing: border-box; min-height: 520px; padding: 24px; background: #f5f7fa;\">\n        <drx-editable-table\n          ariaLabel=\"Itens do orçamento\"\n          [columns]=\"columns\"\n          [rows]=\"rows\"\n          [rowChildren]=\"rowChildren\"\n          treeColumn=\"description\"\n          [draft]=\"draft\"\n          [rowKey]=\"rowKey\"\n          [createDraft]=\"createDraft\"\n          [toDraft]=\"toDraft\"\n          [createRow]=\"createRow\"\n          [updateRow]=\"updateRow\"\n          [validate]=\"validate\"\n          [findDuplicate]=\"findDuplicate\"\n          [duplicateStrategy]=\"duplicateStrategy\"\n          [rowState]=\"rowState\"\n          [responsiveLayout]=\"responsiveLayout\"\n          (rowsChange)=\"rows = $event; rowsChange($event)\"\n          (draftChange)=\"draft = $event; draftChange($event)\"\n          (committed)=\"committed($event)\"\n          (duplicateFound)=\"duplicateFound($event)\"\n          (rowRemoved)=\"rowRemoved($event)\"\n        />\n      </div>\n    `,\n  }),\n}"
             },
             {
                 "name": "meta",
@@ -16344,6 +16344,33 @@
                 ]
             },
             {
+                "name": "formatRg",
+                "file": "projects/ui/src/lib/formatters/brazilian-formatters.ts",
+                "ctype": "miscellaneous",
+                "subtype": "function",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "description": "",
+                "args": [
+                    {
+                        "name": "value",
+                        "deprecated": false,
+                        "deprecationMessage": ""
+                    }
+                ],
+                "returnType": "string",
+                "jsdoctags": [
+                    {
+                        "name": "value",
+                        "deprecated": false,
+                        "deprecationMessage": "",
+                        "tagName": {
+                            "text": "param"
+                        }
+                    }
+                ]
+            },
+            {
                 "name": "getHubIcon",
                 "file": "projects/ui/src/lib/icons/hub-icon.mapper.ts",
                 "ctype": "miscellaneous",
@@ -16794,7 +16821,7 @@
                 "name": "DrxInputMask",
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
-                "rawtype": "\"none\" | \"cpf\" | \"cnpj\" | \"document\" | \"cep\" | \"phone\"",
+                "rawtype": "\"none\" | \"cpf\" | \"cnpj\" | \"document\" | \"cep\" | \"phone\" | \"rg\"",
                 "file": "projects/ui/src/lib/formatters/brazilian-formatters.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
@@ -17025,17 +17052,6 @@
                 "name": "Story",
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
-                "rawtype": "StoryObj<CardListItemStoryArgs>",
-                "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "description": "",
-                "kind": 184
-            },
-            {
-                "name": "Story",
-                "ctype": "miscellaneous",
-                "subtype": "typealias",
                 "rawtype": "StoryObj<CardSquareComponent>",
                 "file": "projects/ui/src/lib/card-square/card-square.component.stories.ts",
                 "deprecated": false,
@@ -17058,6 +17074,17 @@
                 "name": "Story",
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
+                "rawtype": "StoryObj<CardListItemStoryArgs>",
+                "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "description": "",
+                "kind": 184
+            },
+            {
+                "name": "Story",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
                 "rawtype": "StoryObj<SidebarStoryArgs>",
                 "file": "projects/ui/src/lib/drx-sidebar/drx-sidebar.stories.ts",
                 "deprecated": false,
@@ -17069,8 +17096,8 @@
                 "name": "Story",
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
-                "rawtype": "StoryObj<EditableTableStoryArgs>",
-                "file": "projects/ui/src/lib/editable-table/editable-table.stories.ts",
+                "rawtype": "StoryObj<HubIconStoryArgs>",
+                "file": "projects/ui/src/lib/icons/hub-icon.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "description": "",
@@ -17080,8 +17107,8 @@
                 "name": "Story",
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
-                "rawtype": "StoryObj<HubIconStoryArgs>",
-                "file": "projects/ui/src/lib/icons/hub-icon.stories.ts",
+                "rawtype": "StoryObj<EditableTableStoryArgs>",
+                "file": "projects/ui/src/lib/editable-table/editable-table.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "description": "",
@@ -18781,6 +18808,33 @@
                     ]
                 },
                 {
+                    "name": "formatRg",
+                    "file": "projects/ui/src/lib/formatters/brazilian-formatters.ts",
+                    "ctype": "miscellaneous",
+                    "subtype": "function",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "description": "",
+                    "args": [
+                        {
+                            "name": "value",
+                            "deprecated": false,
+                            "deprecationMessage": ""
+                        }
+                    ],
+                    "returnType": "string",
+                    "jsdoctags": [
+                        {
+                            "name": "value",
+                            "deprecated": false,
+                            "deprecationMessage": "",
+                            "tagName": {
+                                "text": "param"
+                            }
+                        }
+                    ]
+                },
+                {
                     "name": "isValidCnpj",
                     "file": "projects/ui/src/lib/formatters/brazilian-formatters.ts",
                     "ctype": "miscellaneous",
@@ -19294,7 +19348,7 @@
                     "name": "DrxInputMask",
                     "ctype": "miscellaneous",
                     "subtype": "typealias",
-                    "rawtype": "\"none\" | \"cpf\" | \"cnpj\" | \"document\" | \"cep\" | \"phone\"",
+                    "rawtype": "\"none\" | \"cpf\" | \"cnpj\" | \"document\" | \"cep\" | \"phone\" | \"rg\"",
                     "file": "projects/ui/src/lib/formatters/brazilian-formatters.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
@@ -19524,19 +19578,6 @@
                     "kind": 184
                 }
             ],
-            "projects/ui/src/lib/card-list-item/card-list-item.stories.ts": [
-                {
-                    "name": "Story",
-                    "ctype": "miscellaneous",
-                    "subtype": "typealias",
-                    "rawtype": "StoryObj<CardListItemStoryArgs>",
-                    "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "description": "",
-                    "kind": 184
-                }
-            ],
             "projects/ui/src/lib/card-square/card-square.component.stories.ts": [
                 {
                     "name": "Story",
@@ -19563,6 +19604,19 @@
                     "kind": 184
                 }
             ],
+            "projects/ui/src/lib/card-list-item/card-list-item.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "rawtype": "StoryObj<CardListItemStoryArgs>",
+                    "file": "projects/ui/src/lib/card-list-item/card-list-item.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
             "projects/ui/src/lib/drx-sidebar/drx-sidebar.stories.ts": [
                 {
                     "name": "Story",
@@ -19576,19 +19630,6 @@
                     "kind": 184
                 }
             ],
-            "projects/ui/src/lib/editable-table/editable-table.stories.ts": [
-                {
-                    "name": "Story",
-                    "ctype": "miscellaneous",
-                    "subtype": "typealias",
-                    "rawtype": "StoryObj<EditableTableStoryArgs>",
-                    "file": "projects/ui/src/lib/editable-table/editable-table.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "description": "",
-                    "kind": 184
-                }
-            ],
             "projects/ui/src/lib/icons/hub-icon.stories.ts": [
                 {
                     "name": "Story",
@@ -19596,6 +19637,19 @@
                     "subtype": "typealias",
                     "rawtype": "StoryObj<HubIconStoryArgs>",
                     "file": "projects/ui/src/lib/icons/hub-icon.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
+            "projects/ui/src/lib/editable-table/editable-table.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "rawtype": "StoryObj<EditableTableStoryArgs>",
+                    "file": "projects/ui/src/lib/editable-table/editable-table.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "description": "",
@@ -21484,6 +21538,16 @@
                 "linktype": "miscellaneous",
                 "linksubtype": "function",
                 "name": "formatPostalCode",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/ui/src/lib/formatters/brazilian-formatters.ts",
+                "type": "function",
+                "linktype": "miscellaneous",
+                "linksubtype": "function",
+                "name": "formatRg",
                 "coveragePercent": 0,
                 "coverageCount": "0/1",
                 "status": "low"
