@@ -2,8 +2,11 @@ name: Publish NPM
 
 on:
   push:
-    tags:
-      - 'v*.*.*'
+    branches: [main]
+
+concurrency:
+  group: publish-daruix-ui-main
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -28,15 +31,31 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Check tag and package version
-        shell: bash
-        run: |
-          PACKAGE_VERSION=$(node -p "require('./projects/ui/package.json').version")
-          test "v$PACKAGE_VERSION" = "$GITHUB_REF_NAME"
-
       - name: Validate library
         run: npm run validate
 
-      - name: Publish to npm
+      - name: Publish next patch
         working-directory: dist/ui
-        run: npm publish --access public
+        shell: bash
+        run: |
+          set -euo pipefail
+          # A newer push has its own release run.
+          head=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            echo "A main já recebeu outro push."
+            exit 0
+          fi
+
+          name=$(node -p "require('./package.json').name")
+          [[ "$name" == "@daruix/hub-ui" ]]
+          metadata=$(npm view "$name@latest" --json)
+          latest=$(jq -er '.version' <<< "$metadata")
+          if [[ "$(jq -r '.daruixCommit // empty' <<< "$metadata")" == "$GITHUB_SHA" ]]; then
+            echo "Este commit já foi publicado."
+            exit 0
+          fi
+
+          [[ "$latest" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          npm pkg set "version=$latest" "daruixCommit=$GITHUB_SHA"
+          npm version patch --no-git-tag-version --ignore-scripts
+          npm publish --access public --tag latest
