@@ -92,6 +92,35 @@ jobs:
           latest=$(npm view "$name@latest" version)
           [[ "$latest" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           IFS=. read -r major minor patch <<< "$latest"
-          version="$major.$minor.$((patch + 1))-homol.$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT"
+          base="$major.$minor.$((patch + 1))"
+          prefix="$base-homol."
+
+          # Count only short prereleases for this base. Previously published
+          # homol.RUN_ID.ATTEMPT versions remain available but are not counted.
+          versions=$(npm view "$name" versions --json)
+          next=$(jq -er --arg prefix "$prefix" '
+            (if type == "array" then . else [.] end)
+            | map(select(type == "string" and startswith($prefix))
+                  | ltrimstr($prefix)
+                  | select(test("^[1-9][0-9]*$"))
+                  | tonumber)
+            | (max // 0) + 1
+          ' <<< "$versions")
+          [[ "$next" =~ ^[1-9][0-9]*$ ]]
+          version="$prefix$next"
+
+          # A retry of an already published commit need not create a new version.
+          if metadata=$(npm view "$name@homol" --json); then
+            previous=$(jq -r '.version // empty' <<< "$metadata")
+            if [[ "$previous" == "$prefix"* ]]; then
+              suffix="${previous#"$prefix"}"
+              if [[ "$suffix" =~ ^[1-9][0-9]*$ ]] &&
+                 [[ "$(jq -r '.daruixCommit // empty' <<< "$metadata")" == "$GITHUB_SHA" ]]; then
+                echo "Este commit ja foi publicado: $previous"
+                exit 0
+              fi
+            fi
+          fi
+          echo "Publicando $name@$version (tag homol)"
           npm pkg set "version=$version" "daruixCommit=$GITHUB_SHA"
           npm publish --access public --tag homol
