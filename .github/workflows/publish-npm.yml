@@ -2,10 +2,10 @@ name: Publish NPM
 
 on:
   push:
-    branches: [main]
+    branches: [main, homol]
 
 concurrency:
-  group: publish-daruix-ui-main
+  group: publish-daruix-ui-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:
@@ -14,6 +14,7 @@ permissions:
 
 jobs:
   publish:
+    if: github.ref == 'refs/heads/main'
     name: Build and publish package
     runs-on: ubuntu-latest
 
@@ -59,3 +60,38 @@ jobs:
           npm pkg set "version=$latest" "daruixCommit=$GITHUB_SHA"
           npm version patch --no-git-tag-version --ignore-scripts
           npm publish --access public --tag latest
+
+  publish-homol:
+    name: Build and publish prerelease (homol)
+    if: github.ref == 'refs/heads/homol'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: npm-homol-${{ github.repository }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: 'https://registry.npmjs.org/'
+          cache: npm
+      - run: npm ci
+      - run: npm run validate
+      - name: Publish HML prerelease
+        working-directory: dist/ui
+        shell: bash
+        run: |
+          set -euo pipefail
+          head=$(git ls-remote --exit-code origin refs/heads/homol | cut -f1)
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            echo "A homol ja recebeu outro push."
+            exit 0
+          fi
+          name=$(node -p "require('./package.json').name")
+          [[ "$name" == "@daruix/hub-ui" ]]
+          latest=$(npm view "$name@latest" version)
+          [[ "$latest" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          IFS=. read -r major minor patch <<< "$latest"
+          version="$major.$minor.$((patch + 1))-homol.$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT"
+          npm pkg set "version=$version" "daruixCommit=$GITHUB_SHA"
+          npm publish --access public --tag homol
